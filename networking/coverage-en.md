@@ -74,6 +74,7 @@ And a gap gets written down rather than hidden
 | 34 | A port check without a scanner | 5 | 05-port-check-without-a-scanner.md | thin | N+ 5.0 |
 | 35 | Ping when it goes silent | 5 | 06-ping-silent-failure.md | thin | N+ 5.0 |
 | 36 | VLANs on one link | 3 | 09-vlan.md | covered | CCNA 2.1 |
+| 37 | Trunking between two ends | 3 | 10-trunk.md | covered | CCNA 2.2 |
 
 ## Theory-only topics on this machine
 
@@ -94,11 +95,11 @@ An objective that is only mentioned, with no chapter, is counted as uncovered an
 
 | Certification | Covered | Total | Percentage | The uncovered numbers |
 | --- | --- | --- | --- | --- |
-| CCNA 200-301 | 13 | 53 | 25% | 1.1 1.2 1.3 1.4 1.11 1.12 1.13 2.2 2.3 2.4 2.5 2.6 2.7 2.8 2.9 3.4 3.5 4.2 4.3 4.4 4.5 4.6 4.7 4.8 4.9 5.2 5.3 5.4 5.5 5.7 5.8 5.9 5.10 6.1 6.2 6.3 6.4 6.5 6.6 6.7 |
+| CCNA 200-301 | 14 | 53 | 26% | 1.1 1.2 1.3 1.4 1.11 1.12 1.13 2.3 2.4 2.5 2.6 2.7 2.8 2.9 3.4 3.5 4.2 4.3 4.4 4.5 4.6 4.7 4.8 4.9 5.2 5.3 5.4 5.5 5.7 5.8 5.9 5.10 6.1 6.2 6.3 6.4 6.5 6.6 6.7 |
 | Network+ N10-009 | 12 | 25 | 48% | 1.2 1.3 1.5 1.6 1.8 2.2 2.3 2.4 3.1 3.2 3.3 3.5 5.2 |
 
 The headline in one line  
-Networking: 25 objectives of 78 across the two blueprints  
+Networking: 26 objectives of 78 across the two blueprints  
 
 What explains that figure  
 The chapters so far are built around diagnosis and measurement  
@@ -115,7 +116,6 @@ And a percentage from an incomplete parse is not worth printing
 
 | # | Topic | The source that requires it | Status |
 | --- | --- | --- | --- |
-| 37 | Spanning Tree | CCNA 2.5 | missing |
 | 38 | EtherChannel | CCNA 2.4 | missing |
 | 39 | Wireless and 802.11 | CCNA 1.11 | missing |
 | 40 | Dynamic routing and OSPF | CCNA 3.4 | missing |

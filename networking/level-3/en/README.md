@@ -29,6 +29,7 @@ And it ends with an exercise whose answer sits hidden below it
 - 7 [Browser headers](07-browser-headers.md): read the headers the browser sends and what they mean
 - 8 [Request bodies](08-request-bodies.md): see what goes out in the request and what comes back
 - 9 [VLANs on one link](09-vlan.md): split two networks on one link and show that it is not isolation — [chapter lab](09-vlan-lab.md)
+- 10 [Trunking](10-trunk.md): carry more than one VLAN over one link and see the tag on both ends — [chapter lab](10-trunk-lab.md)
 
 ## Chapter status
 
