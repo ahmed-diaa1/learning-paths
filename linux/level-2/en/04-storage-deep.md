@@ -1,91 +1,74 @@
-# 4 Storage from the inside: options and moving numbers
+# 4 A disk reporting space while mount options block something
 
-The first level gave you `df` and `du` and the difference between them. Here we go into the options and the numbers that move.  
+## The situation
 
-A disk does not write at the same speed all the time, and there are moments when it is busier than the CPU. That difference is what you feel on a slow machine.  
+A file is written to a disk and refuses to execute from another place  
+And the first question is the mount options, not the space  
 
-## The lab
-
-### Step 1: read the mount options
-
-```
-mount | head -2
-```
-
-Real output:  
+## The command and its output
 
 ```
+df -T / | tail -1; mount | grep " / " | head -1
+```
+
+Real output  
+
+```
+/dev/root      ext4 528443064 13092172 515334508   3% /
 /dev/vda on / type ext4 (rw,noatime,discard,prjquota)
-devtmpfs on /dev type devtmpfs (rw,relatime,size=493072k,nr_inodes=123268,mode=755)
 ```
 
-What this proves: `noatime` stops the last read time being recorded and `discard` sends deletes to the disk immediately.  
+## What it proves and what it does not
 
-Another option worth knowing is `ro`. On a disk it means read only, and if the system suddenly goes read only then the disk hit a problem and was remounted to protect the data.  
+What it proves  
+The filesystem is `ext4`  
+Three percent is used  
+And the options are `rw`, `noatime`, `discard` and `prjquota`  
 
-### Step 2: measure disk activity
+What it does not prove  
+It does not prove every directory sits on this disk  
+And it does not prove no `noexec` exists on another mount  
 
-```
-iostat 2>&1 | head -8
-```
+And the options that matter  
+`noexec` blocks execution  
+`nosuid` blocks the high bits  
+And `nodev` blocks devices from that mount  
 
-Real output:  
+## What breaks it
 
-```
-Linux 7.3.4 (modal) 	12/15/26 	_x86_64_	(1 CPU)
+`df -T` reports the filesystem type but not all its options  
+For the options you need `mount` or `/proc/mounts`  
 
-avg-cpu:  %user   %nice %system %iowait  %steal   %idle
-           0.26    0.01    0.27    0.31    0.08   99.07
+And the case where the command lies  
+If a mount sits on top of a directory  
+`df` shows the topmost mount  
+And whoever assumes the directory is on the original disk is wrong  
 
-Device             tps    kB_read/s    kB_wrtn/s    kB_dscd/s    kB_read    kB_wrtn    kB_dscd
-vda              24.94       335.89        22.56       404.40     193424      12992     232880
-```
+## Exercise
 
-`tps` is operations per second on the disk, `kB_dscd/s` is data discarded, and `%iowait` is the share of time the CPU waited for the disk.  
+Read the filesystem type and its options  
+Say whether `noexec` is present  
+And compare available space with the usage percentage  
 
-What this proves: the disk runs 25 operations per second with half a percent of waiting.  
-
-If `%iowait` goes above 20 alongside a high `load average`, the problem is the disk and not the CPU, and that is the most important conclusion in diagnosing slow machines.  
-
-What will differ on your machine: the device names and the numbers.  
-
-### Step 3: look for deleted files still held open
-
-```
-lsof +L1 2>/dev/null | head -3
-```
-
-`+L1` lists files whose link count is below one, meaning they were removed from the tree while a process still holds them.  
-
-Real output:  
+<details>
+<summary>Answer</summary>
 
 ```
+findmnt -no FSTYPE,OPTIONS / 2>/dev/null || mount | grep " / " | head -1
+df -h / | tail -1
 ```
 
-No lines.  
+Real output  
 
-What this proves: no deleted file is still open on this machine right now, and if there were one you would get a line with the process name and the file size.  
+```
+ext4 rw,noatime,discard,prjquota
+/dev/root       504G   13G  492G   3% /
+```
 
-That state is the most common reason space does not come back after a delete. The delete removed the name, the process still holds the file, and the space returns when the process closes it or stops.  
+The type is `ext4` and the options carry no `noexec`  
+And three percent of 504 GB is in use  
 
-### Step 4: understand how deletes meet the disk
+So execution is allowed on the root  
+And to block execution from a directory you need a separate mount with `noexec`  
 
-On a spinning disk a delete only removes the name and the data stays until overwritten. On an SSD there is `TRIM`, which tells the disk those blocks are free.  
-
-You saw `discard` in the options above, which sends that command with every delete. The other way is running `fstrim` on a schedule instead of sending continuously.  
-
-What this proves: one mount option changes the disk's whole behaviour and performance, and knowing it is the difference between a disk that lasts years and one that dies early.  
-
-## Wrong ideas
-
-A slow disk means a broken disk. Sometimes the disk is fast and the program writes far too much, and `sar` and `iostat` separate the two cases.  
-
-Free space means the disk is actually free. If `lsof +L1` has lines, space is held by files with no name.  
-
-## What will differ on your machine
-
-The mount options and the device names. What stays is the columns you read.  
-
-## Something that makes a difference
-
-Before you call a disk broken, look at `%iowait`, `tps` and `lsof +L1`. Together they say whether the disk is busy, full, or holding files that were deleted.  
+</details>

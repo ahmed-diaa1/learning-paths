@@ -1,131 +1,80 @@
-# 5 High load: the number and what is behind it
+# 5 A high load figure on a machine that is not busy
 
-`load average` is the most famous number in Linux and the most misread.  
+## The situation
 
-The number is the average count of processes waiting to run, not a percentage of CPU use.  
+A dashboard says the load is high  
+The machine answers normally  
+And the question is the difference between the load figure and real work  
 
-That difference matters, because ten processes waiting on the disk produce a load of 10 while using no CPU at all.  
-
-## Three numbers
-
-```
-cat /proc/loadavg
-```
-
-Real output:  
+## The command and its output
 
 ```
-0.00 0.00 0.00 1/73 1253
+cat /proc/loadavg; nproc; cat /proc/pressure/cpu
 ```
 
-The three numbers are the average load over one minute, five minutes and fifteen minutes, and the fraction after them is runnable processes out of all processes.  
-
-The rule for comparing: load is compared against the CPU count. A machine with one CPU at load 1 is fully busy, and the same load on four CPUs is a quarter busy.  
-
-Real output for the CPU count on my box:  
+Real output  
 
 ```
+0.00 0.00 0.00 2/76 1540
 1
-```
-
-What this proves: any number above 1 on this machine means a queue.  
-
-## The lab
-
-### Step 1: read the right columns
-
-```
-vmstat 1 3
-```
-
-Real output:  
-
-```
- r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st
- 1  0      0 1596732  90020 268312    0    0   308    21  173  178  0  0 99  0  0
- 0  0      0 1596732  90020 268320    0    0     0     0  134  134  0  0 100  0  0
-```
-
-`r` is runnable processes, `b` is processes blocked on the disk, `wa` is the share of time the CPU waited, and `id` is idle time.  
-
-What this proves: `r` is the load that matters to you, while `b` and `wa` say the cause is the disk.  
-
-### Step 2: see the pressure from the system side
-
-```
-cat /proc/pressure/cpu
-cat /proc/pressure/io
-```
-
-Real output:  
-
-```
-some avg10=0.00 avg60=0.00 avg300=0.00 total=739278
+some avg10=0.00 avg60=0.00 avg300=0.00 total=2056750
 full avg10=0.00 avg60=0.00 avg300=0.00 total=0
 ```
 
-```
-some avg10=0.00 avg60=0.00 avg300=0.06 total=2005811
-full avg10=0.00 avg60=0.00 avg300=0.06 total=1940655
-```
+## What it proves and what it does not
 
-What this proves: the CPU is not under pressure and the disk carries a little.  
+What it proves  
+The load average over one, five and fifteen minutes is zero  
+There is one core  
+Two processes of 76 are in a runnable state  
+And processor pressure is zero in the averages  
 
-The difference between `some` and `full` is that `some` means some processes stalled while `full` means all of them stalled at once, and the second is the dangerous one.  
+What it does not prove  
+It does not prove the machine will not struggle shortly  
+This figure is an average, not a forecast  
 
-### Step 3: find out who is actually consuming
+And what load means  
+It is the count of processes waiting for the processor or running on it  
+A figure of 1 means one core fully busy  
+And `2/76` means two runnable out of 76 present  
 
-```
-ps -eo pid,user,pcpu,pmem,stat,comm --sort=-pcpu | head -5
-```
+## What breaks it
 
-Real output:  
+Load is compared against the core count  
+A load of 4 on one core is heavy pressure  
+The same figure on four cores is half the pressure  
 
-```
-   PID USER     %CPU %MEM STAT COMMAND
-    11 root      0.1  0.0 I    kworker/0:1-events_freezable
-     1 root      0.0  0.1 S    runch-agent
-     2 root      0.0  0.0 S    kthreadd
-```
+And the case where the command lies  
+Processes waiting on disk add to load  
+So a machine running a backup shows high load while its processor is idle  
 
-What this proves: nothing is eating the CPU, and the `I` state on the first line is a kernel thread.  
+## Exercise
 
-Find a process you do not recognise burning the CPU at the top and you have something worth investigating, not just slowness.  
+Read the load figure and the core count  
+Compare with the pressure file  
+And say whether the load is really high  
 
-### Step 4: read the calls the program makes
-
-```
-strace -c -f ls /tmp >/dev/null 2>/tmp/st.txt
-head -5 /tmp/st.txt
-```
-
-`-c` collects a summary instead of printing every call, and `-f` follows child processes.  
-
-Real output:  
+<details>
+<summary>Answer</summary>
 
 ```
-% time     seconds  usecs/call     calls    errors syscall
------- ----------- ----------- --------- --------- ----------------
-  0.00    0.000000           0         5           read
-  0.00    0.000000           0         1           write
-  0.00    0.000000           0         8           close
-  0.00    0.000000           0        17           mmap
+cat /proc/loadavg | cut -d" " -f1-3; nproc; grep "^some" /proc/pressure/cpu
 ```
 
-What this proves: that simple command called `read` five times and `mmap` seventeen times. A slow program shows one call repeated with large numbers, and that is what tells you where the time goes inside the program itself.  
+Real output  
 
-What will differ on your machine: the numbers and the call counts, and sometimes `strace` refuses on processes that are not yours.  
+```
+0.00 0.00 0.00
+1
+some avg10=0.00 avg60=0.00 avg300=0.00 total=2056750
+```
 
-## Wrong ideas
+Load is zero across all three windows  
+There is one core  
+And processor pressure is zero in the averages  
 
-High load means the CPU is busy. Load counts the waiting, and processes waiting on the disk go into the number.  
+The verdict is that load is not high  
+And had the dashboard shown a high figure its source would be something else, such as waiting on disk  
+And reading pressure rather than load alone is what separates them  
 
-A slow machine needs a faster CPU. It may need a faster disk or more memory, and the numbers say which.  
-
-## What will differ on your machine
-
-Every number. What stays is comparing load against the CPU count and reading `r`, `b` and `wa` before any conclusion.  
-
-## Something that makes a difference
-
-The difference between a diagnosis in a minute and one in an hour is reading `r`, `b`, `wa` and `si` together. Each one alone misleads you, and the four together draw the whole picture.  
+</details>

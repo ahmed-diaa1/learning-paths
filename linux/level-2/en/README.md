@@ -8,6 +8,14 @@ The second level after [linux from zero](https://github.com/ahmed-diaa1/linux-fr
 
 Someone who finished the first level or has the same background: they can move in a terminal and know what a process, a permission and a mount are, and they want the mechanism underneath the commands they type.  
 
+## Chapter shape
+
+Every chapter opens with a situation from real work  
+Then the command and its real output  
+Then what that output proves and what it does not  
+Then the case where the same command lies  
+And it closes with an exercise whose answer sits hidden underneath  
+
 ## Chapters
 
 - 1 [The kernel and the hardware](01-kernel.md): read the kernel version, the boot log, the mount options and the CPU count
@@ -15,6 +23,10 @@ Someone who finished the first level or has the same background: they can move i
 - 3 [A process from the inside](03-proc.md): read a process directory in proc and find its limits and its group
 - 4 [Storage from the inside](04-storage-deep.md): read the mount options, measure disk activity, and find a deleted file still open
 - 5 [High load](05-load.md): read load average correctly, read r, b and wa, and see what a program calls with strace
+
+## The lab
+
+- [Level two lab: a job that falls over every night](lab-01-the-crashing-job.md): four measurements and a three line answer
 
 ## How to use it
 

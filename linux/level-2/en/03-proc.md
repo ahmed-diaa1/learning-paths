@@ -1,121 +1,76 @@
-# 3 A process from the inside: one directory per process
+# 3 A process using resources and its details unknown
 
-Every process has a directory in `/proc` named after its number, and that directory is not real files. It is an interface showing the process state at that moment.  
+## The situation
 
-Inside you find everything about it: its state, its memory, its thread count and the files it has open.  
+A process shows in the list and the number beside it says nothing  
+And the question is where its details are before deciding to kill it or not  
 
-## The lab
-
-### Step 1: read a process's state
-
-```
-grep -E 'Name|State|VmRSS|Threads|FDSize' /proc/1/status
-```
-
-`grep` filters the lines carrying those names.  
-
-Real output:  
+## The command and its output
 
 ```
-Name:	runch-agent
-State:	S (sleeping)
-FDSize:	64
-VmRSS:	    2532 kB
-Threads:	5
+ls /proc/self | head -5; cat /proc/self/stat | cut -d' ' -f1-5
 ```
 
-`FDSize` is the number of entries reserved in the file table, and `Threads` is the number of threads inside the one process.  
-
-What this proves: a process is not one thing, it is a set of threads working inside the same memory.  
-
-What will differ on your machine: the numbers, and `State` may be `R` or `D` depending on what it is doing.  
-
-### Step 2: try reading the files of a process that is not yours
+Real output  
 
 ```
-ls /proc/1/fd | wc -l
+arch_status
+attr
+autogroup
+auxv
+cgroup
+1533 (cat) R 1520 1519
 ```
 
-Real output:  
+## What it proves and what it does not
+
+What it proves  
+Every process has a directory holding files  
+And the first five fields of `stat` are the number, the name, the state, and the parent and group numbers  
+
+State `R` means running  
+And `1520` and `1519` are the process that started it and its group  
+
+What it does not prove  
+It does not prove the process is harmful  
+And it does not prove it consumes much  
+This file is a description, not a verdict  
+
+## What breaks it
+
+`/proc` is not a disk  
+It is a view of kernel state  
+And when the process closes the directory vanishes and there is nothing left to read  
+
+And the case where the command lies  
+If the process became a zombie  
+it stays in the list with state `Z` and holds no executable files  
+And whoever assumes every listed process is running is wrong  
+
+## Exercise
+
+Read the state of a running process  
+Compare the state field with the memory field  
+And say whether the state alone is enough for a verdict  
+
+<details>
+<summary>Answer</summary>
 
 ```
-ls: cannot open directory '/proc/1/fd': Permission denied
-0
+cat /proc/self/stat | cut -d" " -f3; grep VmRSS /proc/self/status
 ```
 
-The refusal is deliberate. The `fd` directory holds links to every file the process has open, and reading it means you can see everything the process touches, so the system closes it to anyone but the owner.  
-
-What this proves: `/proc` is a very powerful interface, which is exactly why it is protected rather than open.  
-
-As root you would see the open file count, and that number exposes file leaks in programs that open and never close.  
-
-### Step 3: find the limits of a process
+Real output  
 
 ```
-ulimit -n
-ulimit -a | head -5
+R
+VmRSS:	    1932 kB
 ```
 
-`ulimit -n` prints the maximum open files for the current session.  
+State `R` and memory 1932 kilobytes, and that figure changes every time you run the command  
 
-Real output:  
+The state alone is not enough  
+`R` means running at this instant and says nothing about consumption or duration  
+And whoever reads only the state sees an incomplete picture  
 
-```
-1024
-```
-
-```
-real-time non-blocking time  (microseconds, -R) unlimited
-core file size              (blocks, -c) 0
-data seg size               (kbytes, -d) unlimited
-scheduling priority                 (-e) 0
-file size                   (blocks, -f) unlimited
-```
-
-What this proves: 1024 open files is the ceiling for this session, and a program needing more fails with `Too many open files` while you wonder why. That is one of the most common failures on servers handling many connections.  
-
-What will differ on your machine: the number. Many servers set it to 65535.  
-
-### Step 4: see which group the process belongs to
-
-```
-cat /proc/self/cgroup
-```
-
-Real output:  
-
-```
-0::/
-```
-
-What this proves: this process is not inside any limited group. Inside a container you would see a path carrying the group name.  
-
-Now try the limit:  
-
-```
-cat /sys/fs/cgroup/memory.max
-```
-
-Real output:  
-
-```
-cat: /sys/fs/cgroup/memory.max: No such file or directory
-```
-
-What this proves: my cgroup version is not the full v2, and the file is missing so no memory limit is imposed.  
-
-What you do on a system with cgroup v2: that file gives the maximum memory for the group, and a program exceeding it gets killed by the kernel, which is the **OOM kill**.  
-
-## Wrong ideas
-
-`/proc` is an ordinary directory holding files. It is an interface, and copying a file out of it gives you a snapshot of one moment.  
-
-The open file count is the number of files on disk. It is the number of open entries, which includes sockets, pipes and devices, not only files.  
-
-## What will differ on your machine
-
-The numbers and process names. The rule stays: every process has a directory named after its number.  
-
-## Something that makes a difference
-
-When a program fails with `Too many open files`, check `ulimit -n` first and then the actual open count. The gap between the two tells you whether the ceiling is low or the program is leaking files.  
+</details>
