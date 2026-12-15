@@ -8,6 +8,14 @@ The second level after [networking from zero](https://github.com/ahmed-diaa1/net
 
 Someone who finished the first level or has the same background: they know what an address, a port, a route and a certificate are, and they want to understand what happens inside a connection once it opens.  
 
+## Chapter shape
+
+Every chapter opens with a situation from real work  
+Then the command and its real output  
+Then what that output proves and what it does not  
+Then the case where the same command lies  
+And it closes with an exercise whose answer sits hidden underneath  
+
 ## Chapters
 
 - 1 [The connection from the inside](01-tcp-inside.md): read the send window, the round trip time and the retransmissions without a packet analyser
@@ -18,6 +26,10 @@ Someone who finished the first level or has the same background: they know what 
 - 6 [Ports from outside](06-port-forwarding.md): how a service inside the house shows up on the internet and why sometimes it cannot
 - 7 [Filtering](07-filtering.md): the difference between a closed port and dropped packets
 - 8 [Advanced triage](08-advanced-triage.md): every tool in one case
+
+## The lab
+
+- [Level two lab: thirty seconds before the page opens](lab-01-thirty-seconds.md): one ticket, four measurements, a three line answer
 
 ## How to use it
 

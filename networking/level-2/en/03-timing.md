@@ -1,99 +1,73 @@
-# 3 Time inside a request: where the delay goes
+# 3 How the time spreads across the stages of a request
 
-When a site is slow the first question is where the slowness is, and the answer is not one number. One request has four stages, each with its own time and its own cause.  
+## The situation
 
-The name becoming an address. The connection opening. The certificate verified and encryption starting. The first byte of the reply arriving.  
+Someone says the site is slow and cannot say which part  
+And the first question is the split across the stages before anything changes  
 
-Know each one alone and you know what to look at. Look only at the total and you know there is a problem without knowing where.  
-
-## The command that separates the four
-
-`curl` has an option `-w` that prints prepared values about the request:  
-
-| Value | Meaning |
-|---|---|
-| `time_namelookup` | time until the name became an address |
-| `time_connect` | time until the TCP connection opened |
-| `time_appconnect` | time until TLS finished |
-| `time_starttransfer` | time until the first byte of the reply |
-| `time_total` | the total |
-
-Each value measures from the start of the request, not from the one before it, so the real time of each stage is the difference between two values.  
-
-## The lab
-
-### Step 1: measure the whole request once
+## The command and its output
 
 ```
-curl -s -o /dev/null -w 'namelookup=%{time_namelookup} connect=%{time_connect} appconnect=%{time_appconnect} starttransfer=%{time_starttransfer} total=%{time_total}\n' https://example.com
+curl -s -o /dev/null -w 'dns=%{time_namelookup} tcp=%{time_connect} tls=%{time_appconnect} ttfb=%{time_starttransfer}\n' https://example.com
 ```
 
-`-s` hides the progress bar, `-o /dev/null` throws the content away, and `-w` prints the values you asked for.  
-
-Real output, on my box:  
+Real output  
 
 ```
-namelookup=0.019125 connect=0.024649 appconnect=0.069006 starttransfer=0.078727 total=0.078792
+dns=0.022985 tcp=0.028943 tls=0.072965 ttfb=0.083946
 ```
 
-All the numbers are in seconds, so the whole request finished in about 79 milliseconds.  
+## What it proves and what it does not
 
-What this proves: one request is not one thing, it is four stages with a number each.  
+What it proves  
+The name took 23 milliseconds  
+The connection 29  
+The handshake 73  
+And the first byte 84  
 
-What will differ on your machine: every number changes per run, and the shape is what stays.  
+And the gaps between stages  
+The handshake alone is about 44 milliseconds  
+The largest single part of the journey  
 
-### Step 2: compute each stage
+What it does not prove  
+It does not prove the whole page takes that time  
+This measures one request, not every file in the page  
 
-From the numbers above:  
+## What breaks it
 
-| Stage | Arithmetic | Time |
-|---|---|---|
-| name | 19.1 ms | 19.1 |
-| connection | 24.6 minus 19.1 | 5.5 |
-| certificate and encryption | 69.0 minus 24.6 | 44.4 |
-| first byte | 78.7 minus 69.0 | 9.7 |
+The order is not always top to bottom  
+With the name in cache its figure nears zero and the gap shows up in the handshake  
+And with a reused connection the connection and handshake vanish from the arithmetic  
 
-What this proves: the largest part here is TLS, which is normal on a new connection because all the verification happens the first time.  
+And the case where the command lies  
+If the reply came from a cache in the middle  
+`ttfb` can look tiny while the origin is slow  
 
-Run the same request again on the same connection and `appconnect` is zero, because the connection is already open and verification does not repeat.  
+## Exercise
 
-### Step 3: compare a first request with a second
+Take two measurements of the same site  
+One with the cache bypassed and one ordinary  
+And say which stage was affected  
+
+<details>
+<summary>Answer</summary>
 
 ```
-curl -s -o /dev/null -w '%{time_total}\n' https://example.com
-curl -s -o /dev/null -w '%{time_total}\n' https://example.com
+curl -s -o /dev/null -w 'plain dns=%{time_namelookup} tls=%{time_appconnect}\n' https://example.com
+curl -s -o /dev/null -H 'Cache-Control: no-cache' -w 'nocache dns=%{time_namelookup} tls=%{time_appconnect}\n' https://example.com
 ```
 
-Each command here is its own new connection, so both measure roughly the same work.  
-
-To measure on one connection, use a single command with two paths:  
+Real output  
 
 ```
-curl -s -o /dev/null -w '%{time_total}\n' https://example.com https://example.com/
+plain dns=0.000420 tls=0.050417
+nocache dns=0.000391 tls=0.049852
 ```
 
-That shows the first request paying for the name, the connection and the certificate, and the next one paying only for the request itself.  
+The name stage is near zero in both cases because it is cached  
+And the handshake was unaffected because the cache does not cover it  
 
-What this proves: a large part of the slowness you see on a first visit is not the server, it is the cost of building the connection from nothing.  
+So what the cache changes is content, not the handshake  
+Which is why the handshake is the first suspect on any slow site  
 
-### Step 4: know when a big number is a real problem
-
-The total alone says nothing. The proportion is what matters.  
-
-A large `namelookup` alone means a DNS problem on your side or your provider's. A large `connect` with a fast name means distance or the network. A large `appconnect` with the rest small means certificate verification or the cipher agreed. And a large `starttransfer` with the rest small means the server itself is slow to prepare the reply.  
-
-What this proves: the same large number has four different explanations, and which stage took the time is what tells them apart.  
-
-## Wrong ideas
-
-A machine that answers `ping` fast means a fast site. `ping` measures reachability at the ICMP level, not the name, the certificate or the server, and a site can answer ping in 5 ms and take two seconds to build a page.  
-
-Measuring from your own machine is enough. You are measuring from one place, and what someone in another country sees can be completely different because of distance or the network path.  
-
-## What will differ on your machine
-
-All the numbers, affected by place, provider and time of day. What stays is that `connect` is always smaller than `appconnect`, and `appconnect` smaller than `starttransfer`. A different order means something odd worth a look.  
-
-## Something that makes a difference
-
-When someone tells you the site is slow on their side, do not ask how slow. Ask for this output exactly, and the number that turns out large tells you where to start.  
+</details>

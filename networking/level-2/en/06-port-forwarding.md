@@ -1,129 +1,73 @@
-# 6 Ports from outside: why a service inside the house shows up on the internet
+# 6 A service inside the house showing up on the internet, and how
 
-A service runs on your machine inside the network and someone outside wants to reach it. Between you and them is a router translating addresses, called NAT, and that translation is what keeps the service hidden or makes it visible.  
+## The situation
 
-The step that makes it visible is **port forwarding**, and the step that keeps it hidden is the default. Which is why any service you open to the world should be a deliberate decision.  
+A service runs on an internal machine and people outside reach it  
+And the question is who performs the translation and where that is read  
 
-## The address the service listens on
-
-Before any talk about the router there is a decision inside the machine: which address the service listens on.  
-
-| Address | What listening on it means |
-|---|---|
-| `127.0.0.1` | from inside the machine only |
-| `0.0.0.0` | every address on the machine |
-| the machine's own address | that address only |
-
-The difference between the first two is the difference between a service nobody can see and one anyone on the network can see.  
-
-## The lab
-
-### Step 1: run a service on loopback only
+## The command and its output
 
 ```
-python3 -m http.server 8765 --bind 127.0.0.1
+cat /proc/sys/net/ipv4/ip_forward; ls -l /proc/net/nf_conntrack 2>&1
 ```
 
-That runs a simple file server, and `--bind 127.0.0.1` keeps it on loopback only.  
-
-Leave it running in another window while you continue, and this is the real output from `ss` in a third window:  
+Real output  
 
 ```
-LISTEN 0      5          127.0.0.1:8765      0.0.0.0:*    users:(("python3",pid=1124,fd=4))
+0
+-r--r----- 1 root root 0 Dec 15 15:49 /proc/net/nf_conntrack
 ```
 
-What this proves: the service is running and waiting, but on one address only.  
+## What it proves and what it does not
 
-### Step 2: try reaching it from outside the machine
+What it proves  
+Forwarding packets between interfaces is off on this machine  
+And the connection tracking table exists, readable by root only  
 
-```
-nc -vz -w 3 your-machine-address 8765
-```
+What it does not prove  
+It does not prove no translation happens elsewhere  
+The translation may live on the router or on an intermediary outside this machine  
 
-Real output, on my box:  
+And the difference between forwarding and translation  
+Forwarding lets the machine carry packets that are not its own  
+Translation rewrites the source or destination address inside the packet  
 
-```
-nc: connect to 172.20.179.58 port 8765 (tcp) failed: Connection refused
-```
+## What breaks it
 
-Refused, even though the service is running.  
+Reading state from one machine is not enough  
+If the translation lives on the router  
+the internal machine keeps reporting `ip_forward = 0` while the service stays exposed  
 
-What this proves: the service is running and the port is closed at the same time, because it listens on a different address than the one you came in on.  
+And the case where the command lies  
+If translation happens on this machine through nftables  
+those files will not show the rules  
+And you need that tool's own command  
 
-Try from inside the machine:  
+## Exercise
 
-```
-nc -vz -w 3 127.0.0.1 8765
-```
+Read the forwarding state and try to read the tracking table  
+And say what you could prove and what needs rights  
 
-Real output:  
-
-```
-Connection to 127.0.0.1 8765 port [tcp/*] succeeded!
-```
-
-What this proves: the same service succeeded from inside and failed from the other address, so the decision is not in the port, it is in the address.  
-
-### Step 3: run the same service on every address
-
-```
-python3 -m http.server 8766 --bind 0.0.0.0
-```
-
-Real output from `ss`:  
+<details>
+<summary>Answer</summary>
 
 ```
-LISTEN 0      5            0.0.0.0:8766      0.0.0.0:*    users:(("python3",pid=1125,fd=4))
+cat /proc/sys/net/ipv4/ip_forward
+head -1 /proc/net/nf_conntrack 2>&1
 ```
 
-And from the machine's own address:  
+Real output  
 
 ```
-nc -vz -w 3 your-machine-address 8766
+0
+head: cannot open '/proc/net/nf_conntrack' for reading: Permission denied
 ```
 
-```
-Connection to 172.20.179.58 8766 port [tcp/*] succeeded!
-```
+Forwarding is off  
+And the tracking table is readable by root only  
 
-What this proves: same command, same service, the only difference is `--bind`, and that is what decides whether the service is visible to the network.  
+What you could prove is that this machine does not forward packets  
+What needs rights is reading the connections passing through it  
+And to see the real translation you need the configuration on the machine performing it  
 
-### Step 4: understand the router's part
-
-The service is now visible to the internal network and invisible to the internet.  
-
-Two things are needed to make it visible outside. The router needs a port forwarding rule saying that connections arriving on a given port from outside go to your machine's address and port. And the provider has to allow it, since some providers put you behind another NAT you do not control, called CGNAT, and then port forwarding cannot work however hard you try.  
-
-What this proves: opening a port to the world is not one step. It is a chain from the machine to the router to the provider, and a link you do not control means it does not open.  
-
-### Step 5: find out whether you are behind CGNAT
-
-```
-curl -s https://api.ipify.org
-echo
-ip route get 1.1.1.1
-```
-
-Real output for the second, on my box:  
-
-```
-1.1.1.1 via 172.20.0.1 dev eth0 src 172.20.179.58 uid 1000 
-```
-
-If the address from `curl` differs greatly from the one in `ip route` there is translation in between, and if it also differs from the router's address you are behind another layer.  
-
-What this proves: the question is not whether you have an open port, it is where you sit in that chain.  
-
-## Wrong ideas
-
-An open port in the firewall means it works. The firewall is one thing and listening is another, and a service on `127.0.0.1` will not appear even with every rule in place.  
-
-Forwarding a port on the router means the service runs. The router moves the packet, and with no service waiting on the machine the packet is refused, and the difference between those two states is the first thing to look at.  
-
-## What will differ on your machine
-
-The addresses and the interface names. What stays is the order: check what the service listens on, then the internal network, then the router, then the provider.  
-
-## Something that makes a difference
-
-Before opening any port to the world ask two questions: does this service really need someone from outside, and if it does, does it have strong authentication. The port you open does not close itself, and it is the same port you will find in an audit report two years later.  
+</details>
