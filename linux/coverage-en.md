@@ -1,0 +1,124 @@
+# Coverage map: Linux
+
+This file says every topic that belongs to Linux in a complete course  
+Where each one is covered across the five levels  
+What has no chapter is written here as it is  
+And what was not run on this machine is marked as theory  
+
+## How the map was built
+
+From published sources that were read, not from my own sense of the subject  
+A full university operating systems sequence  
+The certification blueprints that define what the field tests  
+And the workforce framework that names the work  
+
+The rule  
+Anything that appears in two of those sources and does not appear here is a gap  
+And a gap gets written down  
+
+## The five levels
+
+| Level | The capability you leave with |
+| --- | --- |
+| 1 | Open a terminal, read output, use the tools |
+| 2 | Someone says the server is down or slow and you reach the cause by measurement |
+| 3 | You see a real weakness in the machine and prove it |
+| 4 | You fix it and show before and after |
+| 5 | You run the whole assessment and write a report someone else can act on |
+
+## Status
+
+- covered: the chapter is in the full shape with real output
+- thin: the chapter exists in the older, shorter shape
+- missing: no chapter at all
+- theory: explained with an exercise, not run on this machine
+
+## The map
+
+| # | Topic | Level | Chapter | Status | Source |
+| --- | --- | --- | --- | --- | --- |
+| 1 | The terminal and basic commands | 1 | 01-terminal.md | covered | LFCS Essential Commands |
+| 2 | Permissions and ownership | 1 | 02-permissions.md | covered | LFCS Users and Groups |
+| 3 | Processes | 1 | 03-processes.md | covered | CS162 LEC 3 |
+| 4 | Users and groups | 1 | 04-users.md | covered | Linux+ 2.0 |
+| 5 | Packages | 1 | 05-packages.md | covered | Linux+ 1.0 |
+| 6 | Services and systemd | 1 | 06-systemd.md | covered | LFCS Operations |
+| 7 | Storage from the outside | 1 | 07-storage.md | covered | LFCS Storage |
+| 8 | Text processing | 1 | 08-text.md | covered | Linux+ 3.0 |
+| 9 | Scripting | 1 | 09-scripting.md | covered | Linux+ 3.0 |
+| 10 | Troubleshooting method | 1 | 10-troubleshooting.md | covered | Linux+ 4.0 |
+| 11 | The kernel and its version | 2 | 01-kernel.md | covered | LFCS Operations |
+| 12 | Memory | 2 | 02-memory.md | covered | CS162 LEC 14 |
+| 13 | proc files | 2 | 03-proc.md | covered | LFCS Operations |
+| 14 | Storage in detail | 2 | 04-storage-deep.md | covered | LFCS Storage |
+| 15 | Load | 2 | 05-load.md | covered | Linux+ 4.0 |
+| 16 | Wall clock against processor time | 2 | 06-real-time-vs-cpu-time.md | covered | CS162 LEC 10 |
+| 17 | Services without systemd | 2 | 07-services-without-systemd.md | covered | LFCS Operations |
+| 18 | One core and parallelism | 2 | 08-one-core-parallelism.md | covered | CS162 LEC 7 |
+| 19 | File descriptors | 2 | 09-file-descriptors.md | covered | CS162 LEC 5 |
+| 20 | Signals and exit codes | 2 | 10-signals-and-exit-codes.md | covered | CS162 LEC 4 |
+| 21 | sysctl | 3 | 01-sysctl.md | thin | Linux+ 1.0 |
+| 22 | proc statistics | 3 | 02-procstat.md | thin | CS162 LEC 14 |
+| 23 | Namespaces | 3 | 03-namespaces.md | thin | Linux+ 3.0 |
+| 24 | Packages from the inside | 3 | 04-packages-inside.md | thin | Linux+ 1.0 |
+| 25 | sar and the archive | 4 | 01-sar.md | thin | Linux+ 4.0 |
+| 26 | Running out of memory | 4 | 02-oom.md | thin | CS162 LEC 16 |
+| 27 | cgroup limits | 5 | 01-cgroup-limits.md | thin | Linux+ 3.0 |
+| 28 | The open file limit | 5 | 02-open-file-limit.md | thin | Linux+ 1.0 |
+| 29 | When memory runs out | 5 | 03-memory-running-out.md | thin | CS162 LEC 16 |
+| 30 | Disk and cache | 5 | 04-disk-and-cache.md | thin | LFCS Storage |
+| 31 | Read a process | 5 | 05-read-a-process.md | thin | CS162 LEC 3 |
+| 32 | Where the time comes from | 5 | 06-where-time-comes-from.md | thin | Linux+ 4.0 |
+
+## Gaps with no chapter
+
+| # | Topic | The source that requires it | Status |
+| --- | --- | --- | --- |
+| 33 | Boot and GRUB | LFCS Operations | missing |
+| 34 | Writing a systemd unit | LFCS Operations | missing |
+| 35 | journald and logs | Linux+ 1.0 | missing |
+| 36 | Log rotation | Linux+ 1.0 | missing |
+| 37 | LVM | LFCS Storage | missing |
+| 38 | RAID | LFCS Storage | missing |
+| 39 | Filesystem types and fstab | LFCS Storage | missing |
+| 40 | Quotas | LFCS Storage | missing |
+| 41 | NFS and sharing | LFCS Storage | missing |
+| 42 | SELinux and AppArmor | Linux+ 2.0 | missing |
+| 43 | Containers | Linux+ 3.0 | missing |
+| 44 | Ansible and automation | Linux+ 3.0 | missing |
+| 45 | cron and at | LFCS Operations | missing |
+| 46 | Time synchronisation | LFCS Operations | missing |
+| 47 | Network configuration from the host | LFCS Networking | missing |
+| 48 | SSH server configuration | Linux+ 2.0 | missing |
+| 49 | sudo and PAM on Linux | Linux+ 2.0 | missing |
+| 50 | Kernel modules | LFCS Operations | missing |
+| 51 | Backup and restore | Linux+ 1.0 | missing |
+| 52 | perf and deeper performance work | Linux+ 4.0 | missing |
+| 53 | Virtualisation | Linux+ 3.0 | missing |
+| 54 | Advanced bash | Linux+ 3.0 | missing |
+| 55 | Managing concurrency | CS162 LEC 8 | missing |
+
+## Theory-only topics on this machine
+
+| # | Topic | Why it is theory | The exercise you run on your machine |
+| --- | --- | --- | --- |
+| 56 | cgroup v2 without root | I could not create a cgroup | create one and cap its memory |
+| 57 | systemd as PID 1 | this machine does not boot with systemd | list units on your machine |
+| 58 | strace | the tool is not installed | trace the syscalls of one process |
+| 59 | Booting | it needs a restart | stop a service and watch what changes |
+| 60 | RAID and LVM | they need disks | build a volume group on your machine |
+
+## Sources
+
+- CompTIA Linux+ XK0-005 Objectives: https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-linux-xk0-005-exam-objectives-(3-0).pdf
+- CompTIA A+ 220-1102 Objectives: https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-a-220-1102-exam-objectives-(4-0).pdf
+- LPI LFCS domains: https://www.stephane-robert.info/en/docs/linux/certifications/lfcs/essential-skills/
+- Berkeley CS162 Operating Systems: https://cs162.org/
+- MIT 6.033 Computer System Engineering: https://web.mit.edu/6.033/www/
+- NIST NICE Framework: https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center
+
+## What this map says plainly
+
+The gaps here are the things that separate a reader from a working administrator  
+LVM, RAID, SELinux, containers and automation  
+And the map is updated as each level is written  

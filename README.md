@@ -31,6 +31,15 @@ security/
 الرابع: تصلحه وتورّي قبل وبعد  
 الخامس: تعمل التقييم كله وتكتب تقرير حد تاني يقدر ينفذ منه  
 
+## خريطة التغطية
+
+كل موضوع في كل مادة له ملف بيقول فين متغطي وفين لسه فجوة  
+والفجوة بتتكتب مش بتتخبي  
+
+- الشبكات: [coverage-ar.md](networking/coverage-ar.md)
+- لينكس: [coverage-ar.md](linux/coverage-ar.md)
+- الأمن: [coverage-ar.md](security/coverage-ar.md)
+
 ## الترتيب اللي بتحتاجه
 
 المستوى الأول في أي مسار بيبدأ من الصفر تماماً  
@@ -56,6 +65,15 @@ security/
 الأمر وكل جزء فيه بيعمل إيه والمخرجات واللي المخرجات دي بتثبته  
 
 ولو المخرجات اختلفت عندك في سطر بيقولك أنهي جزء هيتغير وليه  
+
+## Coverage maps
+
+Every topic in every subject has a map saying where it is covered and where the gap still is  
+And the gap is written down rather than hidden  
+
+- Networking: [coverage-en.md](networking/coverage-en.md)
+- Linux: [coverage-en.md](linux/coverage-en.md)
+- Security: [coverage-en.md](security/coverage-en.md)
 
 ## English
 
