@@ -107,6 +107,32 @@ And a gap gets written down rather than hidden
 | 57 | VLANs and switching | it needs a switch | build a VLAN on your switch or a simulator |
 | 58 | Firewall rules with iptables | it needs root | write one rule and try to cross it |
 
+## Coverage per certification
+
+This table counts the numbered objectives from the certification document itself, not from memory  
+The count is done by a script over the text extracted from the publisher's PDF  
+An objective counts as covered only if a chapter teaches it with a command and real output  
+An objective that is only mentioned, with no chapter, is counted as uncovered and named by number  
+
+| Certification | Covered | Total | Percentage | The uncovered numbers |
+| --- | --- | --- | --- | --- |
+| CCNA 200-301 | 12 | 53 | 23% | 1.1 1.2 1.3 1.4 1.11 1.12 1.13 2.1 2.2 2.3 2.4 2.5 2.6 2.7 2.8 2.9 3.4 3.5 4.2 4.3 4.4 4.5 4.6 4.7 4.8 4.9 5.2 5.3 5.4 5.5 5.7 5.8 5.9 5.10 6.1 6.2 6.3 6.4 6.5 6.6 6.7 |
+| Network+ N10-009 | 12 | 25 | 48% | 1.2 1.3 1.5 1.6 1.8 2.2 2.3 2.4 3.1 3.2 3.3 3.5 5.2 |
+
+The headline in one line  
+Networking: 24 objectives of 78 across the two blueprints  
+
+What explains that figure  
+The chapters so far are built around diagnosis and measurement  
+What is missing is the part taught in a lab with switches and routers  
+VLANs, OSPF, wireless and automation  
+And each one is named above by its objective number  
+
+The other certifications  
+The text extraction from the Security+ and Linux+ files came out incomplete  
+Their tables are written once the extraction is fixed  
+And a percentage from an incomplete parse is not worth printing  
+
 ## Sources
 
 - Cisco CCNA 200-301 Exam Topics: https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf
