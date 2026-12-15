@@ -2,7 +2,7 @@
 
 تلات مسارات في مكان واحد  
 الشبكات ولينكس والأمن  
-وكل مسار فيه أربع مستويات بالترتيب  
+وكل مسار فيه خمس مستويات بالترتيب  
 
 وكل مستوى موجود بالعربي والإنجليزي  
 والعربي هو الأصل والإنجليزي مرايته مش ترجمة حرفية  
@@ -15,11 +15,21 @@ networking/
   level-2/ar  level-2/en
   level-3/ar  level-3/en
   level-4/ar  level-4/en
+  level-5/ar  level-5/en
 linux/
   ...
 security/
   ...
 ```
+
+## الخمس مستويات
+
+كل مستوى معرّف بالقدرة اللي بتطلع بيها مش بعدد الفصول  
+الأول: تقدر تفتح terminal وتقرا المخرجات وتستخدم الأدوات  
+التاني: حد يقولك الموقع بطيء أو السيرفر وقع وانت توصل للسبب بالقياس  
+التالت: تشوف ضعف حقيقي في جهاز أو شبكة وتثبته  
+الرابع: تصلحه وتورّي قبل وبعد  
+الخامس: تعمل التقييم كله وتكتب تقرير حد تاني يقدر ينفذ منه  
 
 ## الترتيب اللي بتحتاجه
 
@@ -50,7 +60,7 @@ security/
 ## English
 
 Three paths in one place: networking, Linux and security  
-Each path runs level 1 to level 4 in order  
+Each path runs level 1 to level 5 in order  
 
 Every level exists in Arabic and in English  
 The Arabic is the original, the English is its mirror, written as English rather than translated word for word  
