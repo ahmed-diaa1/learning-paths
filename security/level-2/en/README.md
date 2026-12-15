@@ -1,28 +1,45 @@
-# Security level two
+# Security, level two
 
-Arabic version: [الأمن المستوى التاني](https://github.com/ahmed-diaa1/security-level-two)  
+## What you can do at the end of this level
 
-The second level after [security from zero](https://github.com/ahmed-diaa1/security-from-zero). That one gave you asset, threat, vulnerability and risk; this one goes inside authentication, permissions, file integrity and a repeating audit.  
+You can take a complaint about a login and answer it by reading the machine  
+Who may hold privilege, how the password was judged, whether the files are the ones installed, and whether the check happens at all  
+And you can write the verdict as four lines, each carrying a figure from a command that ran  
+
+This is level two after [Security from zero](https://github.com/ahmed-diaa1/security-from-zero)  
+That one gave you the asset, the threat, the weakness and the risk  
+This one takes you inside authentication, privilege, file integrity and the periodic check  
+
+Plain Egyptian Arabic in the Arabic tree and this English mirror written as English  
+And every command output here is real, from a machine I ran it on  
 
 ## Who this is for
 
-Someone who finished the first level or has the same background: they know what SUID, a hash, sudo and a process are, and they want the mechanism underneath the commands.  
+Someone who finished level one or is already at that level  
+Who knows what SUID, a hash, sudo and a process are  
+And wants the mechanism underneath those words  
+
+## Chapter shape
+
+Every chapter opens with a situation from real work  
+Then the command and its real output  
+Then what the output proves and what it does not prove  
+Then the case where the command itself lies  
+And it ends with an exercise whose answer sits hidden below it  
 
 ## Chapters
 
-- 1 [Privilege from the inside](01-sudo.md): read the sudo rules and know who gets the power and when
-- 2 [Authentication from the inside](02-pam.md): read the PAM files, the order of the steps, and what nullok means
-- 3 [File integrity](03-integrity.md): take hashes, keep them off the machine, compare later
-- 4 [A repeating audit](04-cadence.md): an audit recorded in numbers you compare every month
+- 1 [Privilege from the inside](01-sudo.md): read the rules and know who holds privilege and when
+- 2 [Authentication from the inside](02-pam.md): read the authentication files and understand the order of steps
+- 3 [File integrity](03-integrity.md): take fingerprints, keep them off the machine, compare later
+- 4 [The periodic check](04-cadence.md): a recorded check with figures you compare every month
+
+## The lab
+
+- [Level two lab: after a login incident](lab-01-after-the-incident.md): four items and a report of four lines
 
 ## How to use it
 
-Read the whole chapter before you run the lab. Every lab is written out in full: the command, what each part does, the output you should see, and what that output proves.  
-
-## About the output
-
-Every command output here is real output from a machine I ran the exercises on. Where something could not run, its failure output is in the chapter because the failure is itself a lesson: `sudo -l` refused by a flag set on the process, `sha256sum` refused on the password file, and tools that are not installed such as `auditctl`, `fail2ban-client`, `crontab` and `nmap`.  
-
-## After this level
-
-Finish the four chapters and you can read the authentication and permission mechanism, prove that a file changed without trusting its date, and run a repeating audit in numbers you compare.  
+Read the whole chapter before the exercise  
+The exercise is full steps with the command, the output, and what the output proves  
+And anywhere I could not run something on my machine, the chapter says so and you run it on yours  
