@@ -1,12 +1,22 @@
 # Networking level three
 
-Arabic version: [الشبكات المستوى التالت](https://github.com/ahmed-diaa1/networking-level-three)  
+## What you can do at the end of this level
 
-The third level after [level two](https://github.com/ahmed-diaa1/networking-level-two-en). That one measured the connection from outside; this one goes into the handshake, the counters, repeated measurement and the session.  
+You can see a real weakness in a network and prove it by measurement  
+Not say the connection is slow  
+You read the handshake, the counters, the cookies and the headers  
+And you split a VLAN on one link and show the difference  
 
-## Who this is for
+Plain Egyptian Arabic in the Arabic tree and this English mirror written as English  
+And every command output here is real, from a machine I ran it on  
 
-Someone who finished the second level or has the same background: they know what a certificate, DNS, TCP and a cookie are, and they want to understand what happens inside the handshake and how to measure and verify.  
+## Chapter shape
+
+Every chapter opens with a situation from real work  
+Then the command and its real output  
+Then what the output proves and what it does not prove  
+Then the case where the command itself lies  
+And it ends with an exercise whose answer sits hidden below it  
 
 ## Chapters
 
@@ -15,11 +25,19 @@ Someone who finished the second level or has the same background: they know what
 - 3 [Repeated measurement](03-measuring.md): measure ten times and summarise with the median and the worst case
 - 4 [The same name, different answers](04-same-name.md): understand why the order changes and the cache time moves
 - 5 [The session and cookies](05-cookies.md): see the cookie as it is stored and read its three attributes
+- 6 [Compression and caching](06-compression-and-cache.md): read the headers and see what is stored and what is sent
+- 7 [Browser headers](07-browser-headers.md): read the headers the browser sends and what they mean
+- 8 [Request bodies](08-request-bodies.md): see what goes out in the request and what comes back
+- 9 [VLANs on one link](09-vlan.md): split two networks on one link and show that it is not isolation
+
+## Chapter status
+
+Chapter nine is written in the full shape with real output  
+Chapters one to eight are still in the older, shorter shape and are being rewritten one after another  
+And anything I could not run on this machine says so inside the chapter  
 
 ## How to use it
 
-Read the whole chapter before the lab. Every lab is written out in full with the command, the output and what that output proves.  
-
-## About the output
-
-Every output here is real, from a machine I ran the exercises on. Your numbers will differ, and what matters is the shape of the output and the meaning of each column, not that the numbers match.  
+Read the whole chapter before the exercise  
+The exercise is full steps with the command, the output and what the output proves  
+And your figures will differ, because no two machines are the same  

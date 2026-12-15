@@ -73,29 +73,7 @@ And a gap gets written down rather than hidden
 | 33 | Who sees your query | 5 | 04-who-sees-your-query.md | thin | 6.858 LEC 15 |
 | 34 | A port check without a scanner | 5 | 05-port-check-without-a-scanner.md | thin | N+ 5.0 |
 | 35 | Ping when it goes silent | 5 | 06-ping-silent-failure.md | thin | N+ 5.0 |
-
-## Gaps with no chapter
-
-| # | Topic | The source that requires it | Status |
-| --- | --- | --- | --- |
-| 36 | VLANs and trunking | CCNA 2.1 | missing |
-| 37 | Spanning Tree | CCNA 2.5 | missing |
-| 38 | EtherChannel | CCNA 2.4 | missing |
-| 39 | Wireless and 802.11 | CCNA 1.11 | missing |
-| 40 | Dynamic routing and OSPF | CCNA 3.4 | missing |
-| 41 | First hop redundancy | CCNA 3.5 | missing |
-| 42 | DHCP end to end | CCNA 4.6 | missing |
-| 43 | QoS | CCNA 4.7 | missing |
-| 44 | SNMP, syslog and flow data | CCNA 4.4 | missing |
-| 45 | Load balancers and CDNs | N+ 1.2 | missing |
-| 46 | VPN and IPsec | CCNA 5.5 | missing |
-| 47 | Cloud networking and VPCs | N+ 1.3 | missing |
-| 48 | Automation, APIs and JSON | CCNA 6.5 | missing |
-| 49 | SDN and controllers | CCNA 6.3 | missing |
-| 50 | Segmentation | N+ 4.0 | missing |
-| 51 | HTTP/3 and QUIC | CS144 | missing |
-| 52 | DNSSEC, DoH and DoT | 6.858 LEC 15 | missing |
-| 53 | Cabling and the physical layer | CCNA 1.3 | missing |
+| 36 | VLANs on one link | 3 | 09-vlan.md | covered | CCNA 2.1 |
 
 ## Theory-only topics on this machine
 
@@ -116,11 +94,11 @@ An objective that is only mentioned, with no chapter, is counted as uncovered an
 
 | Certification | Covered | Total | Percentage | The uncovered numbers |
 | --- | --- | --- | --- | --- |
-| CCNA 200-301 | 12 | 53 | 23% | 1.1 1.2 1.3 1.4 1.11 1.12 1.13 2.1 2.2 2.3 2.4 2.5 2.6 2.7 2.8 2.9 3.4 3.5 4.2 4.3 4.4 4.5 4.6 4.7 4.8 4.9 5.2 5.3 5.4 5.5 5.7 5.8 5.9 5.10 6.1 6.2 6.3 6.4 6.5 6.6 6.7 |
+| CCNA 200-301 | 13 | 53 | 25% | 1.1 1.2 1.3 1.4 1.11 1.12 1.13 2.2 2.3 2.4 2.5 2.6 2.7 2.8 2.9 3.4 3.5 4.2 4.3 4.4 4.5 4.6 4.7 4.8 4.9 5.2 5.3 5.4 5.5 5.7 5.8 5.9 5.10 6.1 6.2 6.3 6.4 6.5 6.6 6.7 |
 | Network+ N10-009 | 12 | 25 | 48% | 1.2 1.3 1.5 1.6 1.8 2.2 2.3 2.4 3.1 3.2 3.3 3.5 5.2 |
 
 The headline in one line  
-Networking: 24 objectives of 78 across the two blueprints  
+Networking: 25 objectives of 78 across the two blueprints  
 
 What explains that figure  
 The chapters so far are built around diagnosis and measurement  
@@ -132,6 +110,28 @@ The other certifications
 The text extraction from the Security+ and Linux+ files came out incomplete  
 Their tables are written once the extraction is fixed  
 And a percentage from an incomplete parse is not worth printing  
+
+## Gaps with no chapter
+
+| # | Topic | The source that requires it | Status |
+| --- | --- | --- | --- |
+| 37 | Spanning Tree | CCNA 2.5 | missing |
+| 38 | EtherChannel | CCNA 2.4 | missing |
+| 39 | Wireless and 802.11 | CCNA 1.11 | missing |
+| 40 | Dynamic routing and OSPF | CCNA 3.4 | missing |
+| 41 | First hop redundancy | CCNA 3.5 | missing |
+| 42 | DHCP end to end | CCNA 4.6 | missing |
+| 43 | QoS | CCNA 4.7 | missing |
+| 44 | SNMP, syslog and flow data | CCNA 4.4 | missing |
+| 45 | Load balancers and CDNs | N+ 1.2 | missing |
+| 46 | VPN and IPsec | CCNA 5.5 | missing |
+| 47 | Cloud networking and VPCs | N+ 1.3 | missing |
+| 48 | Automation, APIs and JSON | CCNA 6.5 | missing |
+| 49 | SDN and controllers | CCNA 6.3 | missing |
+| 50 | Segmentation | N+ 4.0 | missing |
+| 51 | HTTP/3 and QUIC | CS144 | missing |
+| 52 | DNSSEC, DoH and DoT | 6.858 LEC 15 | missing |
+| 53 | Cabling and the physical layer | CCNA 1.3 | missing |
 
 ## Sources
 
@@ -150,7 +150,9 @@ And a percentage from an incomplete parse is not worth printing
 
 ## What this map says plainly
 
-Topics with no chapter outnumber topics with one  
-That is not a flaw in the map  
-It is the work still to do  
-And the map is updated as each level is written  
+This map is the path itself  
+The five levels and their capability come first  
+Then what is actually covered with a command and real output  
+Then the figures that make the promise checkable  
+And the work list sits at the bottom  
+Whatever gets written leaves the list and appears above  
