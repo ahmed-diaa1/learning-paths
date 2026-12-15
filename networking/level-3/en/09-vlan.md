@@ -1,5 +1,7 @@
 # 9 VLANs: splitting a network on the same cable
 
+Chapter lab: [09-vlan-lab.md](09-vlan-lab.md)  
+
 ## The situation
 
 Two departments on one switch  

@@ -28,7 +28,7 @@ And it ends with an exercise whose answer sits hidden below it
 - 6 [Compression and caching](06-compression-and-cache.md): read the headers and see what is stored and what is sent
 - 7 [Browser headers](07-browser-headers.md): read the headers the browser sends and what they mean
 - 8 [Request bodies](08-request-bodies.md): see what goes out in the request and what comes back
-- 9 [VLANs on one link](09-vlan.md): split two networks on one link and show that it is not isolation
+- 9 [VLANs on one link](09-vlan.md): split two networks on one link and show that it is not isolation — [chapter lab](09-vlan-lab.md)
 
 ## Chapter status
 
