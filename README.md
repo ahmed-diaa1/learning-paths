@@ -31,6 +31,21 @@ security/
 الرابع: تصلحه وتورّي قبل وبعد  
 الخامس: تعمل التقييم كله وتكتب تقرير حد تاني يقدر ينفذ منه  
 
+## الطبقتين
+
+الطبقة الأولى هي الكورس نفسه  
+خمس مستويات في كل مادة بتعلّم المادة كاملة  
+واللي بيتبني دلوقتي هو ده  
+
+والطبقة التانية مسارات الشهادات  
+وبتتبني بعد ما الكورس يخلص  
+والمسار ملف رفيع بيقول أرقام أهداف الامتحان وأنهي فصل في الكورس بيغطي كل هدف  
+وأنهي فصول زيادة موجودة للامتحان ده بس  
+والامتحان بتاع الشركة اللي عاملة الشهادة مش بتاعنا  
+
+والشهادات المتقاعدة ما بتظهرش في أي مسار  
+زي MCSA و MCSD اللي مايكروسوفت قفلتهم في يناير 2021  
+
 ## خريطة التغطية
 
 كل موضوع في كل مادة له ملف بيقول فين متغطي وفين لسه فجوة  
@@ -65,6 +80,20 @@ security/
 الأمر وكل جزء فيه بيعمل إيه والمخرجات واللي المخرجات دي بتثبته  
 
 ولو المخرجات اختلفت عندك في سطر بيقولك أنهي جزء هيتغير وليه  
+
+## The two layers
+
+Layer one is the course itself  
+Five levels per subject teaching the subject completely  
+And that is what is being built now  
+
+Layer two is certification tracks  
+Built after the core is complete  
+A track is a thin file naming the exam's objective numbers, which core chapter covers each, and which extra chapters exist only for that exam  
+The exam belongs to the company that owns the certificate, not to this course  
+
+And retired certificates never appear in a track  
+Such as MCSA and MCSD, which Microsoft retired in January 2021  
 
 ## Coverage maps
 
