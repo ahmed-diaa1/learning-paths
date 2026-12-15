@@ -81,7 +81,7 @@ And a gap gets written down
 | 35 | Secure channels | 6.858 LEC 16 | missing |
 | 36 | Certificates and PKI | 6.858 LEC 17 | missing |
 | 37 | User authentication and MFA | 6.858 LEC 18 | missing |
-| 38 | Symmetric and asymmetric cryptography | S+ 1.4 | missing |
+| 38 | Symmetric and asymmetric cryptography | 3 | 08-crypto-in-your-hands.md | covered |
 | 39 | Key management | S+ 1.4 | missing |
 | 40 | Identity and access management | S+ 4.6 | missing |
 | 41 | Vulnerability management and scanning | S+ 4.3 | missing |

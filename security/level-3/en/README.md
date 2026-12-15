@@ -1,19 +1,47 @@
 # Security level three
 
-Arabic version: [الأمن المستوى التالت](https://github.com/ahmed-diaa1/security-level-three)  
+## What you can do at the end of this level
 
-The third level after [level two](https://github.com/ahmed-diaa1/security-level-two-en). That one read permissions and authentication; this one encrypts a file, reads a log fast, and follows outbound connections.  
+You can see a real weakness in a machine and prove it with figures  
+Not state an opinion about it  
+You can encrypt, sign and verify  
+Turn a large log into one number  
+And follow an outbound connection back to the program that opened it  
+
+Plain Egyptian Arabic in the Arabic tree and this English mirror written as English  
+And every command output here is real, from a machine I ran it on  
+
+## Chapter shape
+
+Every chapter opens with a situation from real work  
+Then the command and its real output  
+Then what the output proves and what it does not prove  
+Then the case where the command itself lies  
+And it ends with an exercise whose answer sits hidden below it  
 
 ## Chapters
 
 - 1 [Practical encryption](01-encryption.md): lock a file, open it, and see what a wrong password does
 - 2 [Reading logs fast](02-logs-fast.md): turn a large log into a number and answer one specific question
 - 3 [Outbound connections](03-outbound.md): tie each connection to a program and a path, and tell odd from ordinary
+- 4 [Is the file what was installed](04-is-the-file-what-was-installed.md): compare installed files against their fingerprints
+- 5 [Mount options](05-mount-options.md): read the mount options and say what they leave open
+- 6 [A checksum is not identity](06-checksum-is-not-identity.md): separate a fingerprint from a signature
+- 7 [Who can become root](07-who-can-become-root.md): follow the privilege path to its end
+- 8 [Cryptography in your hands](08-crypto-in-your-hands.md): fingerprint, sign, verify, and see what one changed byte does
+
+## The lab
+
+- [Level three lab: three claims about one machine](lab-01-three-claims.md): five steps and a six line report
+
+## Chapter status
+
+Chapter eight is written in the full shape  
+Chapters one to seven are still in the older, shorter shape and are being rewritten one after another  
+And anything I could not run on this machine says so inside the chapter  
 
 ## How to use it
 
-Read the whole chapter before the lab. Every lab is written out in full with the command, the output and what that output proves.  
-
-## About the output
-
-Every output here is real, from a machine I ran the exercises on, and the failure output is there as it came, such as the `bad decrypt` message, because the failure is a lesson.  
+Read the whole chapter before the exercise  
+The exercise is full steps with the command, the output and what the output proves  
+And your figures will differ, because no two machines are the same  
