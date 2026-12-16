@@ -1,5 +1,7 @@
 # 5 Mount options rule over files before permissions do
 
+Chapter lab: [05-mount-options-lab.md](05-mount-options-lab.md)  
+
 Permissions decide who reads and writes  
 Mount options decide whether a file may execute from there at all  
 

@@ -1,5 +1,7 @@
 # 4 Is the file on disk what was installed
 
+Chapter lab: [04-is-the-file-what-was-installed-lab.md](04-is-the-file-what-was-installed-lab.md)  
+
 The executable you use every day can change  
 And the question a review asks is whether it still matches what came from the package  
 

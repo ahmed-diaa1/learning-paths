@@ -1,5 +1,7 @@
 # 3 Outbound connections: who is talking to whom
 
+Chapter lab: [03-outbound-lab.md](03-outbound-lab.md)  
+
 All the auditing in the first level was about what listens, and the second question is what leaves. A compromised machine usually sends rather than receives.  
 
 ## The difference

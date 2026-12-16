@@ -1,5 +1,7 @@
 # 2 Reading logs fast
 
+Chapter lab: [02-logs-fast-lab.md](02-logs-fast-lab.md)  
+
 A long log is not a problem once you know how to ask it a specific question, and the tools you need are on any Linux.  
 
 The idea is to turn a large text file into a number, and the number is what tells you whether something is odd.  

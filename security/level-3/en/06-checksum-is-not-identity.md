@@ -1,5 +1,7 @@
 # 6 A checksum says whether the file changed, not who sent it
 
+Chapter lab: [06-checksum-is-not-identity-lab.md](06-checksum-is-not-identity-lab.md)  
+
 A checksum is like a fingerprint  
 If the file changes by a single byte the whole checksum changes  
 

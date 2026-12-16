@@ -1,5 +1,7 @@
 # 1 Practical encryption: locking a file and opening it
 
+Chapter lab: [01-encryption-lab.md](01-encryption-lab.md)  
+
 Encryption in the first level was an idea. Here you lock a file yourself, open it, and see what happens when the password is wrong.  
 
 The value is understanding the difference between encryption, encoding and a hash from an experiment rather than a definition.  

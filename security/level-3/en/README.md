@@ -30,6 +30,19 @@ And it ends with an exercise whose answer sits hidden below it
 - 7 [Who can become root](07-who-can-become-root.md): follow the privilege path to its end
 - 8 [Cryptography in your hands](08-crypto-in-your-hands.md): fingerprint, sign, verify, and see what one changed byte does
 
+## Chapter labs
+
+Every chapter has a lab of its own in the same folder: the commands, the output, and what to do when your output differs
+
+- [Chapter 1 lab: lock a file, open it, and read what a wrong password says](01-encryption-lab.md)
+- [Chapter 2 lab: a large log turned into one number](02-logs-fast-lab.md)
+- [Chapter 3 lab: one outbound connection, traced to its program](03-outbound-lab.md)
+- [Chapter 4 lab: the check that compares files to what was installed](04-is-the-file-what-was-installed-lab.md)
+- [Chapter 5 lab: the options that decide before the permissions do](05-mount-options-lab.md)
+- [Chapter 6 lab: a fingerprint and a signature are not the same claim](06-checksum-is-not-identity-lab.md)
+- [Chapter 7 lab: follow every path to root to its end](07-who-can-become-root-lab.md)
+- [Chapter 8 lab: fingerprint, sign, verify, and one changed byte](08-crypto-in-your-hands-lab.md)
+
 ## The lab
 
 - [Level three lab: three claims about one machine](lab-01-three-claims.md): five steps and a six line report

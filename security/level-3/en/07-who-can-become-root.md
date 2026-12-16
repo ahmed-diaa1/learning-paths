@@ -1,5 +1,7 @@
 # 7 Who can become root
 
+Chapter lab: [07-who-can-become-root-lab.md](07-who-can-become-root-lab.md)  
+
 High privilege does not live in one place  
 It lives in every account that can reach it  
 

@@ -1,5 +1,7 @@
 # 8 Cryptography in your hands, not on a slide
 
+Chapter lab: [08-crypto-in-your-hands-lab.md](08-crypto-in-your-hands-lab.md)  
+
 ## The situation
 
 A payments file moves from one system to another  
