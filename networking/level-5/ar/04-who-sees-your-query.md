@@ -1,5 +1,7 @@
 # 4 مين بيشوف سؤالك
 
+معمل الفصل: [04-who-sees-your-query-lab.md](04-who-sees-your-query-lab.md)  
+
 سؤال DNS مش بيسافر لوحده من جهازك للسيرفر المسؤول  
 بيمر على resolver واحد على الأقل  
 والـ resolver ده بيشوف كل اسم بتطلبه  

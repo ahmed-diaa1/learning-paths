@@ -1,5 +1,7 @@
 # 5 Finding out whether a port is open, without a scanner
 
+Chapter lab: [05-port-check-without-a-scanner-lab.md](05-port-check-without-a-scanner-lab.md)  
+
 A scanner is not magic  
 It opens a connection to the port and reads the answer  
 

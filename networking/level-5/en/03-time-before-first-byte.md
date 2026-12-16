@@ -1,5 +1,7 @@
 # 3 The time spent before the first byte
 
+Chapter lab: [03-time-before-first-byte-lab.md](03-time-before-first-byte-lab.md)  
+
 Before any connection starts, one question has to be answered  
 Which address  
 

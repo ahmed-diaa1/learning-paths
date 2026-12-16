@@ -1,5 +1,7 @@
 # 1 A name to an address is not one step
 
+Chapter lab: [01-dns-chain-lab.md](01-dns-chain-lab.md)  
+
 When you type a name into a browser the machine asks one resolver  
 That resolver does not know everything  
 It can only get you an answer by asking someone above it  

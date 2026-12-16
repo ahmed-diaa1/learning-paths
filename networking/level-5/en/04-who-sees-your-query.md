@@ -1,5 +1,7 @@
 # 4 Who sees your query
 
+Chapter lab: [04-who-sees-your-query-lab.md](04-who-sees-your-query-lab.md)  
+
 A DNS query does not travel alone from your machine to the server that owns the name  
 It passes at least one resolver  
 And that resolver sees every name you ask for  

@@ -1,5 +1,7 @@
 # 5 تعرف المنفذ مفتوح ولا لأ من غير ماسح
 
+معمل الفصل: [05-port-check-without-a-scanner-lab.md](05-port-check-without-a-scanner-lab.md)  
+
 الماسح مش سحر  
 هو بيفتح اتصال على المنفذ ويشوف الرد  
 

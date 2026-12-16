@@ -1,5 +1,7 @@
 # 6 A tool that returns a failure code and nothing else
 
+Chapter lab: [06-ping-silent-failure-lab.md](06-ping-silent-failure-lab.md)  
+
 The hardest failure is the one with no message  
 The tool returns an error number and tells you nothing  
 

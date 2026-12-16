@@ -1,5 +1,7 @@
 # 2 The answer that does not fit
 
+Chapter lab: [02-truncation-lab.md](02-truncation-lab.md)  
+
 DNS usually asks over UDP  
 UDP has no agreed size other than the one you state in the query  
 
