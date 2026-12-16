@@ -1,5 +1,7 @@
 # 4 A check run once and then forgotten by everyone
 
+Chapter lab: [04-cadence-lab.md](04-cadence-lab.md)  
+
 ## The situation
 
 A team ran a review once and it came back clean  

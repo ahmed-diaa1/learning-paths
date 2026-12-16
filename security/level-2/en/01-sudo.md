@@ -1,5 +1,7 @@
 # 1 A file that says who may hold privilege and that you cannot read
 
+Chapter lab: [01-sudo-lab.md](01-sudo-lab.md)  
+
 ## The situation
 
 You need to know who may run commands as root  

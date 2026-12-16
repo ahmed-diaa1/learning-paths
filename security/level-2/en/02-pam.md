@@ -1,5 +1,7 @@
 # 2 The login decision is written in files, not in the program
 
+Chapter lab: [02-pam-lab.md](02-pam-lab.md)  
+
 ## The situation
 
 The question after any login incident is who decides the password was right  

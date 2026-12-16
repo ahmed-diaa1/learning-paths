@@ -1,5 +1,7 @@
 # 3 A file that changed and nobody knows when
 
+Chapter lab: [03-integrity-lab.md](03-integrity-lab.md)  
+
 ## The situation
 
 A review asks whether the executables are the ones installed  

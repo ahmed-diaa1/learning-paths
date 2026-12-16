@@ -45,6 +45,15 @@ And it ends with an exercise whose answer sits hidden below it
 - 3 [File integrity](03-integrity.md): take fingerprints, keep them off the machine, compare later
 - 4 [The periodic check](04-cadence.md): a recorded check with figures you compare every month
 
+## Chapter labs
+
+Every chapter has a lab of its own in the same folder: the commands, the output, and what to do when your output differs
+
+- [Chapter 1 lab: who holds privilege, and where that is written](01-sudo-lab.md)
+- [Chapter 2 lab: the login decision is in a file, not in a program](02-pam-lab.md)
+- [Chapter 3 lab: fingerprints you keep, and one file you change](03-integrity-lab.md)
+- [Chapter 4 lab: a check you run again, not a check you ran once](04-cadence-lab.md)
+
 ## The lab
 
 - [Level two lab: after a login incident](lab-01-after-the-incident.md): four items and a report of four lines
