@@ -1,5 +1,7 @@
 # 2 The open file limit when it closes in on you
 
+Chapter lab: [02-open-file-limit-lab.md](02-open-file-limit-lab.md)  
+
 Every open file and every network connection takes a number in the process's table  
 That table has a maximum  
 

@@ -1,5 +1,7 @@
 # 1 What limits your resources is not what the files show
 
+Chapter lab: [01-cgroup-limits-lab.md](01-cgroup-limits-lab.md)  
+
 When you run a process on a server that runs other processes  
 the resources you get are not decided by what the whole machine has  
 
