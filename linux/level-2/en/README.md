@@ -39,6 +39,11 @@ And it closes with an exercise whose answer sits hidden underneath
 - 3 [A process from the inside](03-proc.md): read a process directory in proc and find its limits and its group
 - 4 [Storage from the inside](04-storage-deep.md): read the mount options, measure disk activity, and find a deleted file still open
 - 5 [High load](05-load.md): read load average correctly, read r, b and wa, and see what a program calls with strace
+- 6 [Real time and processor time](06-real-time-vs-cpu-time.md): tell the wall clock from the work done, and read both for one process
+- 7 [Services that start themselves without systemd](07-services-without-systemd.md): run a service from a pid file and find the weakness in that file
+- 8 [One core and the parallelism that saves nothing](08-one-core-parallelism.md): run four jobs in a row and four at once on one processor
+- 9 [The numbers every process talks through](09-file-descriptors.md): read 0, 1 and 2, open a fourth yourself, and read the limit
+- 10 [Signals and exit codes](10-signals-and-exit-codes.md): catch a signal, refuse the one that cannot be caught, and read what the process left behind
 
 ## Chapter labs
 

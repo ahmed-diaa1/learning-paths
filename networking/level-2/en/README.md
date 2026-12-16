@@ -39,6 +39,8 @@ And it closes with an exercise whose answer sits hidden underneath
 - 6 [Ports from outside](06-port-forwarding.md): how a service inside the house shows up on the internet and why sometimes it cannot
 - 7 [Filtering](07-filtering.md): the difference between a closed port and dropped packets
 - 8 [Advanced triage](08-advanced-triage.md): every tool in one case
+- 9 [Page time broken into its parts](09-page-time-broken-down.md): measure five times and reduce them to a middle and a worst case
+- 10 [One connection is worth six](10-connection-reuse.md): send two requests on one command and read how many connections were opened
 
 ## Chapter labs
 
