@@ -108,9 +108,8 @@ VLANs, OSPF, wireless and automation
 And each one is named above by its objective number  
 
 The other certifications  
-The text extraction from the Security+ and Linux+ files came out incomplete  
-Their tables are written once the extraction is fixed  
-And a percentage from an incomplete parse is not worth printing  
+Linux+ and LPIC-1 are counted on the Linux map and Security+ on the security map  
+Each of those tables says which document its objective list came from and names the numbers the path does not cover  
 
 ## Gaps with no chapter
 

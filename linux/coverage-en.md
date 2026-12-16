@@ -108,10 +108,61 @@ And a gap gets written down
 | 59 | Booting | it needs a restart | stop a service and watch what changes |
 | 60 | RAID and LVM | they need disks | build a volume group on your machine |
 
+## Coverage per certification
+
+Two certifications are counted here: Linux+ from CompTIA and both exams of LPIC-1
+Both lists were read from the publisher's own document rather than from memory
+The CompTIA list comes from the exam objectives PDF, extracted with `pdftotext` and the numbering checked against the domain table printed in the same file
+The LPIC-1 topics come from LPI's published objectives page for exam 101 and exam 102, version 5.0
+
+The rule for counting: an objective counts as covered only when a chapter in this path teaches it with a command and output you can run
+A topic that is only mentioned does not count, and an objective with no chapter is named by its number
+
+### CompTIA Linux+ XK0-005
+
+| Domain | Objectives | Covered |
+| --- | --- | --- |
+| 1.0 System Management | 7 | 6 |
+| 2.0 Security | 5 | 3 |
+| 3.0 Scripting, Containers and Automation | 5 | 3 |
+| 4.0 Troubleshooting | 5 | 4 |
+| Total | 22 | 16 |
+
+| Certification | Covered | Total | Percentage | The uncovered numbers |
+| --- | --- | --- | --- | --- |
+| Linux+ XK0-005 | 16 | 22 | 73% | 1.5 2.3 2.4 3.3 3.4 4.2 |
+
+What each uncovered number needs
+- 1.5 networking tools: the networking path covers this one, the Linux path has no chapter for it
+- 2.3 firewalls: needs root, and there is no chapter
+- 2.4 remote connectivity: the security path has the SSH chapter, this path does not
+- 3.3 Git: no chapter
+- 3.4 infrastructure as code: no chapter
+- 4.2 network resource troubleshooting: the networking path covers this one
+
+### LPIC-1 101-500 and 102-500
+
+Counted at topic granularity, which is the level LPI publishes weights at, so one row is one numbered topic
+Objective 104.4 is listed by LPI as removed and is not counted
+
+| Exam | Topics | Covered | Percentage | The uncovered topics |
+| --- | --- | --- | --- | --- |
+| 101-500 | 23 | 12 | 52% | 101.1 101.3 102.2 102.3 102.5 102.6 103.6 103.7 103.8 104.2 104.7 |
+| 102-500 | 19 | 7 | 37% | 105.1 106.1 106.2 106.3 107.3 108.3 108.4 109.1 109.2 109.3 109.4 110.3 |
+
+The figures in one line
+Linux+ 16 of 22 objectives, LPIC-1 exam 101 12 of 23 topics, exam 102 7 of 19 topics
+
+What explains the shape
+The path is built on diagnosis and measurement, so it covers files, permissions, processes, packages, storage, services, time and logging well
+What it does not cover is the administration around them: boot managers, printers, mail, X11, RPM on a Debian machine, and the network configuration the networking path owns
+
 ## Sources
 
 - CompTIA Linux+ XK0-005 Objectives: https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-linux-xk0-005-exam-objectives-(3-0).pdf
 - CompTIA A+ 220-1102 Objectives: https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-a-220-1102-exam-objectives-(4-0).pdf
+- LPI LPIC-1 Exam 101 Objectives: https://www.lpi.org/our-certifications/exam-101-objectives/
+- LPI LPIC-1 Exam 102 Objectives: https://www.lpi.org/our-certifications/exam-102-objectives/
 - LPI LFCS domains: https://www.stephane-robert.info/en/docs/linux/certifications/lfcs/essential-skills/
 - Berkeley CS162 Operating Systems: https://cs162.org/
 - MIT 6.033 Computer System Engineering: https://web.mit.edu/6.033/www/

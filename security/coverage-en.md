@@ -113,6 +113,48 @@ And a gap gets written down
 | 62 | Firewalling the host | it needs root | write one rule and test it |
 | 63 | Intercepting the network | it needs rights on the interface | take a capture and read it |
 
+## Coverage per certification
+
+One certification is counted here: CompTIA Security+ SY0-701
+The list was read from CompTIA's own exam objectives PDF, extracted with `pdftotext` and the numbering checked against the domain table in the same file
+Twenty eight objectives across five domains
+
+The rule for counting is the one the rest of this map uses: an objective counts as covered only when a chapter in this path teaches it with a command and output you can run
+This path is built around reading a machine and proving what it says, so the objectives about running a security programme are the ones left uncovered, and they are named by number rather than described
+
+| Domain | Objectives | Covered |
+| --- | --- | --- |
+| 1.0 General Security Concepts | 4 | 1 |
+| 2.0 Threats, Vulnerabilities and Mitigations | 5 | 1 |
+| 3.0 Security Architecture | 4 | 2 |
+| 4.0 Security Operations | 9 | 5 |
+| 5.0 Security Program Management and Oversight | 6 | 2 |
+| Total | 28 | 11 |
+
+| Certification | Covered | Total | Percentage | The uncovered numbers |
+| --- | --- | --- | --- | --- |
+| Security+ SY0-701 | 11 | 28 | 39% | 1.1 1.2 1.3 2.1 2.2 2.3 2.4 3.1 3.4 4.1 4.2 4.5 4.7 5.1 5.3 5.4 5.6 |
+
+What the covered ones are
+- 1.4 cryptography: the encryption chapter, the signature chapter, and two hashes of one password
+- 2.5 mitigation: closing what is not needed and finding what is open without your knowledge
+- 3.2 security principles applied to infrastructure: the hardening values read straight off the machine
+- 3.3 protecting data: encryption at rest and the mount options that decide before permissions do
+- 4.3 vulnerability management activities: the periodic check and the package verification
+- 4.4 alerting and monitoring: the two log chapters
+- 4.6 identity and access management: the sudoers and PAM chapters
+- 4.8 incident response: four steps in order on a small incident
+- 4.9 data sources for an investigation: the log chapters again
+- 5.2 risk management: asset, threat, weakness and risk in the first chapter
+- 5.5 audits and assessments: the audit chapter and the permission audit
+
+What the uncovered ones are about, one line each
+- 1.1 control categories, 1.2 fundamental concepts, 1.3 change management: policy, and this path has no chapter on policy
+- 2.1 threat actors, 2.2 vectors, 2.3 vulnerability types, 2.4 indicators of malicious activity: the vocabulary of threats, which needs a detection lab this path does not have
+- 3.1 architecture models, 3.4 resilience and recovery: design rather than measurement
+- 4.1 securing computing resources, 4.2 hardware and data implications, 4.5 modifying enterprise capabilities, 4.7 automation and orchestration: enterprise tools, none of which exist on the machine this path was written on
+- 5.1 governance, 5.3 third party risk, 5.4 compliance, 5.6 awareness: the programme around security rather than the machine
+
 ## Sources
 
 - CompTIA Security+ SY0-701 Objectives: https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-701-exam-objectives-(6-0).pdf
