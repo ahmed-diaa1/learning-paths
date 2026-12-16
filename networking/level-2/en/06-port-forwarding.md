@@ -1,5 +1,7 @@
 # 6 A service inside the house showing up on the internet, and how
 
+Chapter lab: [06-port-forwarding-lab.md](06-port-forwarding-lab.md)  
+
 ## The situation
 
 A service runs on an internal machine and people outside reach it  

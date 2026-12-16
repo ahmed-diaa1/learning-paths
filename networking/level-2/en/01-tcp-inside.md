@@ -1,5 +1,7 @@
 # 1 A slow connection whose cause is a window, not the wire
 
+Chapter lab: [01-tcp-inside-lab.md](01-tcp-inside-lab.md)  
+
 ## The situation
 
 A connection between your machine and a server moves data slowly  

@@ -40,6 +40,21 @@ And it closes with an exercise whose answer sits hidden underneath
 - 7 [Filtering](07-filtering.md): the difference between a closed port and dropped packets
 - 8 [Advanced triage](08-advanced-triage.md): every tool in one case
 
+## Chapter labs
+
+Every chapter has a lab of its own in the same folder: the commands, the output, and what to do when your output differs
+
+- [Chapter 1 lab: the counters that stand in for a packet analyser](01-tcp-inside-lab.md)
+- [Chapter 2 lab: from the root servers down to the name](02-dns-deep-lab.md)
+- [Chapter 3 lab: split one request into its parts](03-timing-lab.md)
+- [Chapter 4 lab: the chain, not just the certificate](04-chain-lab.md)
+- [Chapter 5 lab: the machine has an IPv6 address and still cannot use it](05-ipv6-lab.md)
+- [Chapter 6 lab: the service inside and the address outside](06-port-forwarding-lab.md)
+- [Chapter 7 lab: closed and dropped are not the same answer](07-filtering-lab.md)
+- [Chapter 8 lab: one complaint, every tool on the same question](08-advanced-triage-lab.md)
+- [Chapter 9 lab: five measurements, one number you can defend](09-page-time-broken-down-lab.md)
+- [Chapter 10 lab: one connection, two requests](10-connection-reuse-lab.md)
+
 ## The lab
 
 - [Level two lab: thirty seconds before the page opens](lab-01-thirty-seconds.md): one ticket, four measurements, a three line answer

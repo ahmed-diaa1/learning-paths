@@ -1,5 +1,7 @@
 # 7 A closed port and a dropped port, and the time tells them apart
 
+Chapter lab: [07-filtering-lab.md](07-filtering-lab.md)  
+
 ## The situation
 
 Someone says the service is not open  

@@ -1,5 +1,7 @@
 # 4 A certificate that looks valid while the chain is incomplete
 
+Chapter lab: [04-chain-lab.md](04-chain-lab.md)  
+
 ## The situation
 
 A tool refuses a connection on one machine  

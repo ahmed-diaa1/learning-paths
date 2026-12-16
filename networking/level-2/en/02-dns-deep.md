@@ -1,5 +1,7 @@
 # 2 A name answered from the root while nobody saw the walk
 
+Chapter lab: [02-dns-deep-lab.md](02-dns-deep-lab.md)  
+
 ## The situation
 
 A question repeats: where does a name get resolved  

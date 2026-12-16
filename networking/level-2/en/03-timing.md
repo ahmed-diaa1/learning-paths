@@ -1,5 +1,7 @@
 # 3 How the time spreads across the stages of a request
 
+Chapter lab: [03-timing-lab.md](03-timing-lab.md)  
+
 ## The situation
 
 Someone says the site is slow and cannot say which part  

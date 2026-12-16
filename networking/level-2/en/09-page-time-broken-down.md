@@ -1,5 +1,7 @@
 # 9 Page time broken into its parts
 
+Chapter lab: [09-page-time-broken-down-lab.md](09-page-time-broken-down-lab.md)  
+
 When a page takes a long time, the first question is where the time goes  
 Not in the reply  
 Four stages come before the first byte arrives  

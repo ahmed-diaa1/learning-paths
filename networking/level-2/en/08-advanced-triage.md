@@ -1,5 +1,7 @@
 # 8 One case and every tool on the same question
 
+Chapter lab: [08-advanced-triage-lab.md](08-advanced-triage-lab.md)  
+
 ## The situation
 
 A vague complaint that the connection to the service is slow  

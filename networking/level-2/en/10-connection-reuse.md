@@ -1,5 +1,7 @@
 # 10 One connection is worth six
 
+Chapter lab: [10-connection-reuse-lab.md](10-connection-reuse-lab.md)  
+
 The handshake is the most expensive part of a first request  
 And if every request opens a new connection the handshake repeats each time  
 
