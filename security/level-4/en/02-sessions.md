@@ -1,5 +1,7 @@
 # 2 Sessions: who is in now and who came before you
 
+Chapter lab: [02-sessions-lab.md](02-sessions-lab.md)  
+
 The question after any incident is who was logged in to the machine, and the answer is in small tools every Linux has.  
 
 ## The tools

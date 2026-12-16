@@ -1,5 +1,7 @@
 # 1 A baseline: fingerprints you compare later
 
+Chapter lab: [01-baseline-lab.md](01-baseline-lab.md)  
+
 The third level took a fingerprint of one file. Here you build a baseline for every file in a directory and compare later with one command.  
 
 The difference is that the comparison prints a line per changed file instead of you opening files and comparing by hand.  
