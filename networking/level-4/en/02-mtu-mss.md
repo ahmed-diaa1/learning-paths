@@ -1,5 +1,7 @@
 # 2 The largest size: why one connection hangs on some sites
 
+Chapter lab: [02-mtu-mss-lab.md](02-mtu-mss-lab.md)  
+
 Every interface has a maximum packet size called **MTU**, and every connection agrees a maximum data size called **MSS**.  
 
 The difference is simple: MTU measures the whole packet including headers, and MSS measures the data alone.  

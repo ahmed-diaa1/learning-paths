@@ -1,5 +1,7 @@
 # 1 One address, several names
 
+Chapter lab: [01-sni-vhost-lab.md](01-sni-vhost-lab.md)  
+
 One server serves many sites, and two things separate them: the name in SNI during the handshake, and the Host header once encryption has started.  
 
 When either does not match what the server expects, the answer is a 403 or a wrong certificate.  

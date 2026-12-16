@@ -1,5 +1,7 @@
 # 3 Concurrency: ten requests at once
 
+Chapter lab: [03-concurrency-lab.md](03-concurrency-lab.md)  
+
 One question measures something important. When a page carries ten images, does the client ask for them one after another or together? The difference shows in the total time.  
 
 ## The lab
