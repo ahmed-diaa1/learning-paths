@@ -1,5 +1,7 @@
 # 1 Packets and layers when one machine opens a site and another does not
 
+Chapter lab: [01-layers-lab.md](01-layers-lab.md)  
+
 ## The situation
 
 Someone calls and says the site opens on the laptop and stalls on the server  

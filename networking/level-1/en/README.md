@@ -41,6 +41,13 @@ And it closes with an exercise whose answer sits hidden underneath
 - 7 [HTTP and TLS](07-http-tls.md): what happens once the connection is open, and how to read a certificate
 - 8 [Troubleshooting](08-troubleshooting.md): a bottom up ladder that settles one layer at a time
 
+## Chapter labs
+
+Every chapter has a lab of its own in the same folder: the commands, the output, and what to do when your output differs
+
+- [Chapter 1 lab: the same packet seen at three layers](01-layers-lab.md)
+- [Chapter 2 lab: work out the network by hand, then check it](02-ip-and-subnets-lab.md)
+
 ## How to use it
 
 Read the chapter before you run the lab. The lab is not a quiz you are hunting an answer for. It is written out in full: the command, what each part of it does, the output you should see, and what that output proves.  

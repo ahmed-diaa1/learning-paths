@@ -1,5 +1,7 @@
 # 2 Two addresses that look alike and one of them is far away
 
+Chapter lab: [02-ip-and-subnets-lab.md](02-ip-and-subnets-lab.md)  
+
 ## The situation
 
 Two machines hold similar addresses and one cannot reach the other  
