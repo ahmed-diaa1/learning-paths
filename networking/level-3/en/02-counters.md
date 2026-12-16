@@ -1,5 +1,7 @@
 # 2 The counters that climb on their own
 
+Chapter lab: [02-counters-lab.md](02-counters-lab.md)  
+
 Every network interface has counters, and the system increases them by itself with every packet. You can read them at any moment.  
 
 Those counters are the fastest way to know whether packets are being lost on the wire, without any packet analyser.  

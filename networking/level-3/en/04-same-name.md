@@ -1,5 +1,7 @@
 # 4 The same name, different answers
 
+Chapter lab: [04-same-name-lab.md](04-same-name-lab.md)  
+
 One name yields more than one address, and the address you get is not necessarily the one someone else gets.  
 
 That is not a bug, it is the design, and misunderstanding it makes people think DNS is lying.  

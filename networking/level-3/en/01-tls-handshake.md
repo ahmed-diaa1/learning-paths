@@ -1,5 +1,7 @@
 # 1 The TLS handshake, step by step
 
+Chapter lab: [01-tls-handshake-lab.md](01-tls-handshake-lab.md)  
+
 The second level showed you that the certificate gets verified and that encryption starts. Here we go inside the handshake itself: the version both sides agree, the cipher, and the exchange that builds the key.  
 
 And the value is practical. When a site fails with an old browser or with a specific tool, the cause is always one line of the handshake.  

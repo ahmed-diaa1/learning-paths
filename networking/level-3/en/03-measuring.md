@@ -1,5 +1,7 @@
 # 3 Repeated measurement: one number lies
 
+Chapter lab: [03-measuring-lab.md](03-measuring-lab.md)  
+
 One measurement is not evidence. The internet changes from second to second, and the number you see once can be much better or much worse than the truth.  
 
 Which is why a proper measurement repeats and summarises, and the summary that matters is not the average. It is the median and the worst case.  

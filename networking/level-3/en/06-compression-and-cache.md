@@ -1,5 +1,7 @@
 # 6 Compression and caching decide size and time
 
+Chapter lab: [06-compression-and-cache-lab.md](06-compression-and-cache-lab.md)  
+
 The file coming down does not always arrive at its original size  
 The server may send it compressed, or tell you not to send it at all  
 

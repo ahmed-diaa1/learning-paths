@@ -1,5 +1,7 @@
 # 5 The session and cookies on the wire
 
+Chapter lab: [05-cookies-lab.md](05-cookies-lab.md)  
+
 Once the connection is open and the certificate verified, the request itself begins, and what carries your identity in that request is the cookie.  
 
 The cookie is what separates a request from someone signed in from one by a visitor, which makes it the most important thing in any web application from a security point of view.  

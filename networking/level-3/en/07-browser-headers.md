@@ -1,5 +1,7 @@
 # 7 Headers that protect the browser, not the server
 
+Chapter lab: [07-browser-headers-lab.md](07-browser-headers-lab.md)  
+
 Some headers never affect the server  
 They reach the browser and tell it to do this or not that  
 

@@ -1,5 +1,7 @@
 # 8 The body that gets sent and the limit that stops it
 
+Chapter lab: [08-request-bodies-lab.md](08-request-bodies-lab.md)  
+
 Not every request is a read  
 Some requests send data in a body  
 
