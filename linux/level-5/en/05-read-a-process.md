@@ -1,5 +1,7 @@
 # 5 Read a running process from inside
 
+Chapter lab: [05-read-a-process-lab.md](05-read-a-process-lab.md)  
+
 Every process has a directory named after its number under `/proc`  
 And that directory is not an ordinary file  
 It is an interface onto the process itself  

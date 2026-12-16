@@ -1,5 +1,7 @@
 # 6 Where the time comes from
 
+Chapter lab: [06-where-time-comes-from-lab.md](06-where-time-comes-from-lab.md)  
+
 The time shown in any log is the most important thing in an investigation  
 And if the clock is wrong the whole log is wrong  
 
