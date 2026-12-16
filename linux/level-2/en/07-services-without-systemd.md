@@ -1,5 +1,7 @@
 # 7 Services that start themselves without systemd
 
+Chapter lab: [07-services-without-systemd-lab.md](07-services-without-systemd-lab.md)  
+
 On any machine some services run without anyone starting them  
 And the question is who started them  
 

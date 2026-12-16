@@ -1,5 +1,7 @@
 # 2 Memory reported as free while the machine kills processes
 
+Chapter lab: [02-memory-lab.md](02-memory-lab.md)  
+
 ## The situation
 
 A command falls over on a server with no message  

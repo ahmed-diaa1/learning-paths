@@ -1,5 +1,7 @@
 # 3 A process using resources and its details unknown
 
+Chapter lab: [03-proc-lab.md](03-proc-lab.md)  
+
 ## The situation
 
 A process shows in the list and the number beside it says nothing  

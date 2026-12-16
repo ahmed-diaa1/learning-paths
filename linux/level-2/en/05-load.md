@@ -1,5 +1,7 @@
 # 5 A high load figure on a machine that is not busy
 
+Chapter lab: [05-load-lab.md](05-load-lab.md)  
+
 ## The situation
 
 A dashboard says the load is high  

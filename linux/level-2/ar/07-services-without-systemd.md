@@ -1,5 +1,7 @@
 # 7 الخدمات اللي بتقوم لوحدها من غير systemd
 
+معمل الفصل: [07-services-without-systemd-lab.md](07-services-without-systemd-lab.md)  
+
 على أي جهاز فيه خدمات بتشتغل من غير ما حد يشغلها  
 والسؤال هو مين شغلها  
 

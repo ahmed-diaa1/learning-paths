@@ -1,5 +1,7 @@
 # 4 A disk reporting space while mount options block something
 
+Chapter lab: [04-storage-deep-lab.md](04-storage-deep-lab.md)  
+
 ## The situation
 
 A file is written to a disk and refuses to execute from another place  

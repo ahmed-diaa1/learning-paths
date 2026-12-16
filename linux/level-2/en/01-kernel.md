@@ -1,5 +1,7 @@
 # 1 A machine that reports a kernel version and nothing else of the story
 
+Chapter lab: [01-kernel-lab.md](01-kernel-lab.md)  
+
 ## The situation
 
 A problem happens on one server and not another  

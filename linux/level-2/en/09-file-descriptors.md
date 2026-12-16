@@ -1,5 +1,7 @@
 # 9 The numbers every process talks through
 
+Chapter lab: [09-file-descriptors-lab.md](09-file-descriptors-lab.md)  
+
 A process does not deal with files by name  
 It deals with small numbers starting at zero  
 

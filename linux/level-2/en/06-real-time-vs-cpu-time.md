@@ -1,5 +1,7 @@
 # 6 Real time and processor time
 
+Chapter lab: [06-real-time-vs-cpu-time-lab.md](06-real-time-vs-cpu-time-lab.md)  
+
 When you say a command took a second, one question has to follow  
 A second of what  
 

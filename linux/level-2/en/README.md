@@ -40,6 +40,21 @@ And it closes with an exercise whose answer sits hidden underneath
 - 4 [Storage from the inside](04-storage-deep.md): read the mount options, measure disk activity, and find a deleted file still open
 - 5 [High load](05-load.md): read load average correctly, read r, b and wa, and see what a program calls with strace
 
+## Chapter labs
+
+Every chapter has a lab of its own in the same folder: the commands, the output, and what to do when your output differs
+
+- [Chapter 1 lab: the kernel tells you what it is running on](01-kernel-lab.md)
+- [Chapter 2 lab: the memory is free and the machine still kills processes](02-memory-lab.md)
+- [Chapter 3 lab: read one process out of proc](03-proc-lab.md)
+- [Chapter 4 lab: the mount options decide before the permissions do](04-storage-deep-lab.md)
+- [Chapter 5 lab: the load number is high and nothing is working](05-load-lab.md)
+- [Chapter 6 lab: one second of wall clock and one second of processor](06-real-time-vs-cpu-time-lab.md)
+- [Chapter 7 lab: a service that comes up without systemd](07-services-without-systemd-lab.md)
+- [Chapter 8 lab: four jobs on one processor](08-one-core-parallelism-lab.md)
+- [Chapter 9 lab: the three numbers every process starts with](09-file-descriptors-lab.md)
+- [Chapter 10 lab: what a process leaves behind when it ends](10-signals-and-exit-codes-lab.md)
+
 ## The lab
 
 - [Level two lab: a job that falls over every night](lab-01-the-crashing-job.md): four measurements and a three line answer
