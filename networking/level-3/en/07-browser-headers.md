@@ -1,4 +1,4 @@
-# 4 Headers that protect the browser, not the server
+# 7 Headers that protect the browser, not the server
 
 Some headers never affect the server  
 They reach the browser and tell it to do this or not that  

@@ -1,4 +1,4 @@
-# 2 Mount options rule over files before permissions do
+# 5 Mount options rule over files before permissions do
 
 Permissions decide who reads and writes  
 Mount options decide whether a file may execute from there at all  

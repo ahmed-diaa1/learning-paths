@@ -1,4 +1,4 @@
-# 3 One core and the parallelism that saves nothing
+# 8 One core and the parallelism that saves nothing
 
 Parallelism saves time when there is more than one core  
 With one core two processes share the same time  

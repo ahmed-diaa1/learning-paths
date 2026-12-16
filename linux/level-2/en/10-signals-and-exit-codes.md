@@ -1,4 +1,4 @@
-# 5 Signals and exit codes
+# 10 Signals and exit codes
 
 When you kill a process a message is sent, not a command executed  
 That message is called a signal  

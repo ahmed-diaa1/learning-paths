@@ -1,4 +1,4 @@
-# 2 One connection is worth six
+# 10 One connection is worth six
 
 The handshake is the most expensive part of a first request  
 And if every request opens a new connection the handshake repeats each time  

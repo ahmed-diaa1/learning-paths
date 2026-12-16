@@ -1,4 +1,4 @@
-# 1 Real time and processor time
+# 6 Real time and processor time
 
 When you say a command took a second, one question has to follow  
 A second of what  

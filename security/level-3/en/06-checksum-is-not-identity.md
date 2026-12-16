@@ -1,4 +1,4 @@
-# 3 A checksum says whether the file changed, not who sent it
+# 6 A checksum says whether the file changed, not who sent it
 
 A checksum is like a fingerprint  
 If the file changes by a single byte the whole checksum changes  

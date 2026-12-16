@@ -1,4 +1,4 @@
-# 4 Who can become root
+# 7 Who can become root
 
 High privilege does not live in one place  
 It lives in every account that can reach it  

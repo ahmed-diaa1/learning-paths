@@ -1,4 +1,4 @@
-# 1 Is the file on disk what was installed
+# 4 Is the file on disk what was installed
 
 The executable you use every day can change  
 And the question a review asks is whether it still matches what came from the package  
