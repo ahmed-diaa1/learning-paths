@@ -1,5 +1,7 @@
 # 1 The kernel, tuned from files
 
+Chapter lab: [01-sysctl-lab.md](01-sysctl-lab.md)  
+
 The kernel holds hundreds of settings, each with a file in `/proc/sys`, and those files read and write like any other file. The tool that gathers them is `sysctl`, which reads the same files under clearer names.  
 
 ## Why this matters

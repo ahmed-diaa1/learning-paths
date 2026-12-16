@@ -1,5 +1,7 @@
 # 2 The numbers in proc stat
 
+Chapter lab: [02-procstat-lab.md](02-procstat-lab.md)  
+
 One line in `/proc/stat` holds all CPU time split by type, and what separates a busy machine from an idle one is the share of one of those types.  
 
 ## The lines that matter

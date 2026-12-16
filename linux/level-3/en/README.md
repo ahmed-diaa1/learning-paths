@@ -23,6 +23,15 @@ The third level after [level two](https://github.com/ahmed-diaa1/linux-level-two
 - 3 [Isolation: containers from the inside](03-namespaces.md): see the namespaces and know the difference from a virtual machine
 - 4 [Packages from the inside](04-packages-inside.md): verify system files and know the limits of that check
 
+## Chapter labs
+
+Every chapter has a lab of its own in the same folder: the commands, the output, and what to do when your output differs
+
+- [Chapter 1 lab: a setting, the file behind it, and what survives](01-sysctl-lab.md)
+- [Chapter 2 lab: the numbers in proc stat, read as numbers](02-procstat-lab.md)
+- [Chapter 3 lab: the same machine seen from inside a namespace](03-namespaces-lab.md)
+- [Chapter 4 lab: is this file the one that was installed](04-packages-inside-lab.md)
+
 ## How to use it
 
 Read the whole chapter before the lab. Every lab is written out in full with the command, the output and what that output proves, and anything that could not run in my environment says so.  

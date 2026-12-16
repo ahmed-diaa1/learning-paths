@@ -1,5 +1,7 @@
 # 4 Packages from the inside: who changed a system file
 
+Chapter lab: [04-packages-inside-lab.md](04-packages-inside-lab.md)  
+
 An administrator installs packages and removes them, and the question after any incident is whether a system file was changed after installation.  
 
 The answer lives in the package manager's database, because it stores a fingerprint for every file in a package.  

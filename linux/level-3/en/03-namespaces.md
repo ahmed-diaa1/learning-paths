@@ -1,5 +1,7 @@
 # 3 Isolation: containers from the inside
 
+Chapter lab: [03-namespaces-lab.md](03-namespaces-lab.md)  
+
 A container is not a small machine. It is an ordinary process on the same kernel that simply cannot see certain things, and those things are called **namespaces**, each isolating one kind of resource.  
 
 ## The types that matter
