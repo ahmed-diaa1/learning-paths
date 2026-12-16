@@ -1,5 +1,7 @@
 # 1 Measuring performance over time
 
+Chapter lab: [01-sar-lab.md](01-sar-lab.md)  
+
 The second level measured a moment. The real question is what happens across a day.  
 
 The tool that answers that is `sar`, and it reads from files collected automatically at intervals.  

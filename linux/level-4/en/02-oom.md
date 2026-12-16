@@ -1,5 +1,7 @@
 # 2 Who the kernel kills when memory runs out
 
+Chapter lab: [02-oom-lab.md](02-oom-lab.md)  
+
 When memory runs out the kernel does not stop. It picks a process and kills it, and the pick is not random: each process has a score computed from how much memory it holds.  
 
 ## The numbers
