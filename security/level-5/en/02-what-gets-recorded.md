@@ -1,5 +1,7 @@
 # 2 What gets recorded and what does not
 
+Chapter lab: [02-what-gets-recorded-lab.md](02-what-gets-recorded-lab.md)  
+
 The first question in any investigation is who got in and when  
 And the answer comes from files written on the machine  
 

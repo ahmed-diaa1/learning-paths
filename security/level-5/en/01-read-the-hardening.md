@@ -1,5 +1,7 @@
 # 1 The machine tells you how open it is
 
+Chapter lab: [01-read-the-hardening-lab.md](01-read-the-hardening-lab.md)  
+
 Hardening is not a tool you install  
 It is a set of decisions, each one written somewhere you can read  
 

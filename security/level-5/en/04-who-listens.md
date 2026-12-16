@@ -1,5 +1,7 @@
 # 4 Who listens on the network
 
+Chapter lab: [04-who-listens-lab.md](04-who-listens-lab.md)  
+
 A machine running a service opens a port  
 And that port is a door that opens when someone knocks  
 

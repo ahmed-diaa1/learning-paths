@@ -1,5 +1,7 @@
 # 6 The secrets that sit on disk
 
+Chapter lab: [06-secrets-on-disk-lab.md](06-secrets-on-disk-lab.md)  
+
 The keys you use to reach a server live in a directory in your home  
 And the permissions on that directory are the difference between a protected key and an exposed one  
 

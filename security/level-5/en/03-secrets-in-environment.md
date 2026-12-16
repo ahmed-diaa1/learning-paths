@@ -1,5 +1,7 @@
 # 3 The secrets that sit in the environment
 
+Chapter lab: [03-secrets-in-environment-lab.md](03-secrets-in-environment-lab.md)  
+
 Any key you place in an environment variable is readable by everything inside that process  
 And it sits in a file on disk for as long as the process runs  
 

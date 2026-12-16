@@ -1,5 +1,7 @@
 # 5 Auditing permissions on disk
 
+Chapter lab: [05-permission-audit-lab.md](05-permission-audit-lab.md)  
+
 A permission in Linux has three parts  
 The file's owner, the group, and everyone else  
 
