@@ -1,5 +1,7 @@
 # 4 Disk, cache, and the difference that misleads
 
+Chapter lab: [04-disk-and-cache-lab.md](04-disk-and-cache-lab.md)  
+
 When you write a file and time it you can get very high numbers  
 Those numbers are not the disk's speed  
 They are the speed of the memory that took the write  

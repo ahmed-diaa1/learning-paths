@@ -1,5 +1,7 @@
 # 3 When memory runs out
 
+Chapter lab: [03-memory-running-out-lab.md](03-memory-running-out-lab.md)  
+
 When memory nears exhaustion the kernel picks a process to kill  
 And the choice is not random  
 Every process carries a number saying how likely it is to be chosen  
