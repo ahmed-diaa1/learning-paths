@@ -1,5 +1,18 @@
 # Linux level five
 
+## What you can do at the end of this level
+
+You can find what actually limits your resources when the files say one thing and the machine does another  
+Read the cgroup layer, tie a process's memory to the group's own count, and read the pressure figures  
+Reach the open file limit yourself, see where the failure lands, and tell soft from hard  
+Read the kill score and tell a ceiling that was set from a machine that is full  
+Measure a write with the cache and without it, then read the kernel counters  
+Read a running process from inside without extra tools  
+And tell the machine clock from the timezone and read the boot instant
+
+Plain Egyptian Arabic in the Arabic tree and this English mirror written as English  
+And every command output here is real, from a machine I ran it on
+
 This is level five, after [level four](../level-4/en/README.md)  
 That one read the machine's own files and sessions  
 This one goes to the layer that decides how much of the machine you are allowed to use  

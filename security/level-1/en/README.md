@@ -1,5 +1,21 @@
 # Security from zero
 
+## What you can do at the end of this level
+
+You can look at a machine and see where it is exposed  
+Understand the asset, the threat, the weakness and the risk before any command  
+See what you give away from outside before anyone else looks  
+Know who is listening on your machine and why that is the first question  
+Tell encryption from a hash and see both with your own eyes  
+Close what you do not need and find what is open without your knowledge  
+Read headers and cookies and know the common kinds of weakness  
+Know what gets logged and how to look at it  
+Walk the steps of an incident in order when something real happens  
+And run one full review of your own machine in one file
+
+Plain Egyptian Arabic in the Arabic tree and this English mirror written as English  
+And every command output here is real, from a machine I ran it on
+
 Arabic version: [الأمن من الصفر](https://github.com/ahmed-diaa1/security-from-zero)  
 
 A full path for someone starting from nothing in cyber security. The idea first, in full, then a lab you run on your own machine and watch happen.  

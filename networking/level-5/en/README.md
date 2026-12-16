@@ -1,5 +1,18 @@
 # Networking level five
 
+## What you can do at the end of this level
+
+You can follow a name from a file on your machine to the server that owns it  
+Read TTL, CNAME and NXDOMAIN, and see whether validation happens at all  
+Truncate a reply yourself and watch the cut flag and the retry over TCP  
+Time the wait before the first byte in three different cases  
+See who actually reads your query  
+Tell an open port from a refused one from a silent one without a scanner  
+And reach the cause of a silent failure from one file under proc
+
+Plain Egyptian Arabic in the Arabic tree and this English mirror written as English  
+And every command output here is real, from a machine I ran it on
+
 This is level five, after [level four](../level-4/en/README.md)  
 That one went inside the handshake, the frame size and concurrency  
 This one drops below HTTP entirely and asks who turned the name into an address  

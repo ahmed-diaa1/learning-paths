@@ -1,5 +1,21 @@
 # Linux level two
 
+## What you can do at the end of this level
+
+You can read a machine from the inside and tell a CPU problem from a disk problem from a memory problem  
+Read the kernel version, the boot log and the mount options  
+Tell free from available, read RSS and PSI, and know when swap is the problem  
+Read a process directory in proc and find its limits and its group  
+Find a deleted file that is still open and still holding space  
+Read load average correctly and tell r, b and wa apart  
+Split time into real time and CPU time  
+See a service that comes up without systemd  
+Read file descriptors and the numbers every process talks through  
+And read the signal that killed a process and the exit code it left behind
+
+Plain Egyptian Arabic in the Arabic tree and this English mirror written as English  
+And every command output here is real, from a machine I ran it on
+
 Arabic version: [لينكس المستوى التاني](https://github.com/ahmed-diaa1/linux-level-two)  
 
 The second level after [linux from zero](https://github.com/ahmed-diaa1/linux-from-zero). That one taught you to move around the system; this one goes into the kernel, memory, disk and the numbers that move.  

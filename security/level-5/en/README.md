@@ -1,5 +1,18 @@
 # Security level five
 
+## What you can do at the end of this level
+
+You can read the hardening decisions straight off the machine  
+Read kernel values, the list of executables that run with high privilege, the umask, and the directories open to everyone  
+Tell a record that exists and is empty from one that is absent  
+See the secrets sitting in the environment and who else can read them  
+Tie every listening port to the process that opened it  
+Find the files anyone can write to and the private keys  
+And tell a test fixture from a real leak
+
+Plain Egyptian Arabic in the Arabic tree and this English mirror written as English  
+And every command output here is real, from a machine I ran it on
+
 This is level five, after [level four](../level-4/en/README.md)  
 That one looked at sessions and sensitive files  
 This one reads the hardening decisions straight off the machine  

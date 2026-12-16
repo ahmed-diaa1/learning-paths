@@ -1,5 +1,15 @@
 # Linux level four
 
+## What you can do at the end of this level
+
+You can measure a machine over time rather than at one instant  
+Take a live reading, read the interface counters, and see why the record beats the moment  
+Read a process's score at the kernel and know which one it kills when memory runs out  
+And protect a service from that kill with a decision you understand, not a guess
+
+Plain Egyptian Arabic in the Arabic tree and this English mirror written as English  
+And every command output here is real, from a machine I ran it on
+
 Arabic version: [لينكس المستوى الرابع](https://github.com/ahmed-diaa1/linux-level-four)  
 
 The fourth level after [level three](https://github.com/ahmed-diaa1/linux-level-three-en). That one went into kernel settings and isolation; this one looks at measurement over time and at how the kernel picks the process it kills.  

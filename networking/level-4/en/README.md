@@ -1,5 +1,15 @@
 # Networking level four
 
+## What you can do at the end of this level
+
+You can say why one address returns different sites  
+Read the largest size, MTU and MSS, and understand why one connection works and another hangs  
+Measure sequential and parallel requests and tell concurrency from parallelism  
+And read the name carried in SNI against the name in the Host header and see the difference
+
+Plain Egyptian Arabic in the Arabic tree and this English mirror written as English  
+And every command output here is real, from a machine I ran it on
+
 Arabic version: [الشبكات المستوى الرابع](https://github.com/ahmed-diaa1/networking-level-four)  
 
 The fourth level after [level three](https://github.com/ahmed-diaa1/networking-level-three-en). That one went inside the handshake and the counters; this one looks at the name on the server, the largest packet size, and concurrency.  

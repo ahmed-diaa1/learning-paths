@@ -1,5 +1,18 @@
 # Networking level two
 
+## What you can do at the end of this level
+
+You can go inside a connection and measure it without a packet analyser  
+Read the send window, the round trip time and the retransmissions  
+Read where the time went: the name, the connection, the certificate, the first byte  
+Read a whole certificate chain and know when verification breaks  
+See IPv6 on your machine and know why most machines still do not use it  
+Tell a closed port from one that drops the packet  
+And put every tool on one case and come out with a decision
+
+Plain Egyptian Arabic in the Arabic tree and this English mirror written as English  
+And every command output here is real, from a machine I ran it on
+
 Arabic version: [الشبكات المستوى التاني](https://github.com/ahmed-diaa1/networking-level-two)  
 
 The second level after [networking from zero](https://github.com/ahmed-diaa1/networking-from-zero-en). That one explains the idea from the start; this one goes inside the connection itself, measures it and reads the numbers.  

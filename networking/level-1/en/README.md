@@ -1,5 +1,19 @@
 # Networking from zero
 
+## What you can do at the end of this level
+
+You can open a terminal on your own machine and follow a packet from your machine to a site  
+Work out the network and the broadcast address by hand and check your own arithmetic  
+See how a machine finds the hardware address of its neighbour  
+Know the routing decision before the packet leaves  
+Read connection states and find out which program owns a port  
+Follow a name to an address and read the certificate  
+And when something fails, step down one layer at a time until you find the layer that stopped  
+Instead of saying the network is fine when you have not measured it
+
+Plain Egyptian Arabic in the Arabic tree and this English mirror written as English  
+And every command output here is real, from a machine I ran it on
+
 Arabic version: [الشبكات من الصفر](https://github.com/ahmed-diaa1/networking-from-zero)  
 
 A full path for someone starting from nothing in networking. The idea first, in full, then a lab you run on your own machine and watch happen.  

@@ -2,6 +2,17 @@
 
 ## What you can do at the end of this level
 
+You can answer a complaint about a login by reading the machine  
+Know who may hold privilege and when  
+Read how a password was judged and whether the files are the ones installed  
+Take fingerprints, keep them off the machine, and compare later  
+And write the verdict in four lines, each carrying a figure from a command that ran
+
+Plain Egyptian Arabic in the Arabic tree and this English mirror written as English  
+And every command output here is real, from a machine I ran it on
+
+## What you can do at the end of this level
+
 You can take a complaint about a login and answer it by reading the machine  
 Who may hold privilege, how the password was judged, whether the files are the ones installed, and whether the check happens at all  
 And you can write the verdict as four lines, each carrying a figure from a command that ran  

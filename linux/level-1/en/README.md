@@ -1,5 +1,19 @@
 # Linux from zero
 
+## What you can do at the end of this level
+
+You can sit down at a Linux machine and read it without memorising commands  
+Move through the file tree and read `ls -l` field by field  
+Know who owns a file and who is allowed to do what with it  
+See what is running now and stop a process without breaking anything  
+Find what is actually filling the disk  
+Pull the line you want out of a large file in one command  
+Write a script that runs on its own at a time you set  
+And reach the cause of a fault by settling one layer at a time, not by guessing
+
+Plain Egyptian Arabic in the Arabic tree and this English mirror written as English  
+And every command output here is real, from a machine I ran it on
+
 Arabic version: [لينكس من الصفر](https://github.com/ahmed-diaa1/linux-from-zero)  
 
 A full path for someone starting from nothing in Linux. The idea first, in full, then a lab you run on your own machine and watch happen.  
