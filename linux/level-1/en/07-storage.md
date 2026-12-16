@@ -1,5 +1,7 @@
 # 7 A disk that reports free space while writes fail
 
+Chapter lab: [07-storage-lab.md](07-storage-lab.md)  
+
 ## The situation
 
 Someone says the disk has plenty of room and writes fail  

@@ -1,5 +1,7 @@
 # 6 A service that should start with the machine and is not running
 
+Chapter lab: [06-systemd-lab.md](06-systemd-lab.md)  
+
 ## The situation
 
 Someone says the service starts by itself with the machine  

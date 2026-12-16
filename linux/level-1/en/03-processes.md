@@ -1,5 +1,7 @@
 # 3 A process eating the processor and nobody knows which
 
+Chapter lab: [03-processes-lab.md](03-processes-lab.md)  
+
 ## The situation
 
 A machine suddenly became slow  

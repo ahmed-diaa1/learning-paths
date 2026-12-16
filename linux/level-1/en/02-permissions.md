@@ -1,5 +1,7 @@
 # 2 A file everyone can read and a file nobody can
 
+Chapter lab: [02-permissions-lab.md](02-permissions-lab.md)  
+
 ## The situation
 
 A script reads a file on one machine and refuses on another  

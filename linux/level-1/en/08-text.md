@@ -1,5 +1,7 @@
 # 8 A big text file and the answer in one line
 
+Chapter lab: [08-text-lab.md](08-text-lab.md)  
+
 ## The situation
 
 A configuration file with thousands of lines  

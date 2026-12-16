@@ -28,14 +28,21 @@ And it ends with an exercise whose answer sits hidden below it
 - 6 [Compression and caching](06-compression-and-cache.md): read the headers and see what is stored and what is sent
 - 7 [Browser headers](07-browser-headers.md): read the headers the browser sends and what they mean
 - 8 [Request bodies](08-request-bodies.md): see what goes out in the request and what comes back
-- 9 [VLANs on one link](09-vlan.md): split two networks on one link and show that it is not isolation — [chapter lab](09-vlan-lab.md)
-- 10 [Trunking](10-trunk.md): carry more than one VLAN over one link and see the tag on both ends — [chapter lab](10-trunk-lab.md)
+- 9 [VLANs on one link](09-vlan.md): split two networks on one link and show that it is not isolation
+- 10 [Trunking](10-trunk.md): carry more than one VLAN over one link and see the tag on both ends
 
 ## Chapter status
 
 Chapter nine is written in the full shape with real output  
 Chapters one to eight are still in the older, shorter shape and are being rewritten one after another  
 And anything I could not run on this machine says so inside the chapter  
+
+## Chapter labs
+
+Every chapter has a lab of its own in the same folder: the commands, the output, and what to do when your output differs
+
+- [Chapter 9 lab: two networks on one link, and prove the difference](09-vlan-lab.md)
+- [Chapter 10 lab: two tags on one link](10-trunk-lab.md)
 
 ## How to use it
 

@@ -1,5 +1,7 @@
 # 10 A service down and four layers telling you where
 
+Chapter lab: [10-troubleshooting-lab.md](10-troubleshooting-lab.md)  
+
 ## The situation
 
 Someone says the service fell over  

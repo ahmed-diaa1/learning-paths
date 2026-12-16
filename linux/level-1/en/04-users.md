@@ -1,5 +1,7 @@
 # 4 A privilege that showed up where nobody expected
 
+Chapter lab: [04-users-lab.md](04-users-lab.md)  
+
 ## The situation
 
 Someone says they hold rights on a machine and cannot tell where from  

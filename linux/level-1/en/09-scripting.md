@@ -1,5 +1,7 @@
 # 9 A script that runs once and goes wrong the second time
 
+Chapter lab: [09-scripting-lab.md](09-scripting-lab.md)  
+
 ## The situation
 
 A small script sums numbers and returns something odd when run again  

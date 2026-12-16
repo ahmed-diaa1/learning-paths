@@ -1,5 +1,7 @@
 # 5 A package that says it is installed while the tool is missing
 
+Chapter lab: [05-packages-lab.md](05-packages-lab.md)  
+
 ## The situation
 
 Someone says the tool is installed on the server  

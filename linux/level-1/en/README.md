@@ -45,6 +45,21 @@ And it closes with an exercise whose answer sits hidden underneath
 - 9 [bash scripts and cron](09-scripting.md): write a script that runs by itself and schedule it
 - 10 [Diagnosis method](10-troubleshooting.md): a ladder that settles a Linux problem without guessing
 
+## Chapter labs
+
+Every chapter has a lab of its own in the same folder: the commands, the output, and what to do when your output differs
+
+- [Chapter 1 lab: where you are standing](01-terminal-lab.md)
+- [Chapter 2 lab: who is allowed to open this file](02-permissions-lab.md)
+- [Chapter 3 lab: start a process, stop it politely, read what it left](03-processes-lab.md)
+- [Chapter 4 lab: who you are here, and what you cannot do](04-users-lab.md)
+- [Chapter 5 lab: the program is installed and the command is still not found](05-packages-lab.md)
+- [Chapter 6 lab: a service that should be up and is not](06-systemd-lab.md)
+- [Chapter 7 lab: the disk says there is space and the write fails](07-storage-lab.md)
+- [Chapter 8 lab: one line that answers the question](08-text-lab.md)
+- [Chapter 9 lab: a script that works the first time and fails the second](09-scripting-lab.md)
+- [Chapter 10 lab: the service will not start and four layers say why](10-troubleshooting-lab.md)
+
 ## The lab
 
 - [Level one lab: a slow server and a disk filling up](lab-01-the-slow-server.md): a ticket in four steps and a four line report

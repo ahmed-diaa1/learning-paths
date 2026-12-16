@@ -1,5 +1,7 @@
 # 1 A command that works on your machine and not on your colleague's
 
+Chapter lab: [01-terminal-lab.md](01-terminal-lab.md)  
+
 ## The situation
 
 A colleague sends you a command and says it works on theirs  
