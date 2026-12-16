@@ -1,5 +1,7 @@
 # 6 A name that returns two addresses and a browser that picks one
 
+Chapter lab: [06-dns-lab.md](06-dns-lab.md)  
+
 ## The situation
 
 A site works for some people and fails for others  

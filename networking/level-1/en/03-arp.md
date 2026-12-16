@@ -1,5 +1,7 @@
 # 3 The network address that changes at every hop
 
+Chapter lab: [03-arp-lab.md](03-arp-lab.md)  
+
 ## The situation
 
 Packets leave your machine and nobody sees them on the network  

@@ -1,5 +1,7 @@
 # 5 A service running on a machine that nobody can reach
 
+Chapter lab: [05-tcp-udp-ports-lab.md](05-tcp-udp-ports-lab.md)  
+
 ## The situation
 
 Someone says the service is running and they can see it in the log  

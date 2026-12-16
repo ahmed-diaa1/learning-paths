@@ -1,5 +1,7 @@
 # 7 An encrypted connection refused and the reason is the name
 
+Chapter lab: [07-http-tls-lab.md](07-http-tls-lab.md)  
+
 ## The situation
 
 A command line tool works on one machine and refuses on another  

@@ -1,5 +1,7 @@
 # 4 The machine decides where to send before it sends
 
+Chapter lab: [04-routing-and-nat-lab.md](04-routing-and-nat-lab.md)  
+
 ## The situation
 
 A connection goes to a machine it should not reach  

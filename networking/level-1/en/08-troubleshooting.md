@@ -1,5 +1,7 @@
 # 8 A site slow for one person and fast for everyone else
 
+Chapter lab: [08-troubleshooting-lab.md](08-troubleshooting-lab.md)  
+
 ## The situation
 
 A ticket says the site is slow for one employee  
