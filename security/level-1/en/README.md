@@ -51,6 +51,21 @@ And it closes with an exercise whose answer sits hidden underneath
 - 9 [Incident response](09-incident.md): the order of steps when something real happens
 - 10 [A full systematic audit](10-audit.md): put it all into one audit of your own machine
 
+## Chapter labs
+
+Every chapter has a lab of its own in the same folder: the commands, the output, and what to do when your output differs
+
+- [Chapter 1 lab: three facts, three risks, no adjectives](01-mindset-lab.md)
+- [Chapter 2 lab: what you give away before anyone asks](02-recon-lab.md)
+- [Chapter 3 lab: what is listening, and which of it you put there](03-ports-lab.md)
+- [Chapter 4 lab: a hash is not encryption, and the salt is why](04-auth-lab.md)
+- [Chapter 5 lab: a key you make, and the mode that protects it](05-ssh-lab.md)
+- [Chapter 6 lab: the files that run with someone else's power](06-surface-lab.md)
+- [Chapter 7 lab: the headers a site sends, and the cookie it leaves](07-web-lab.md)
+- [Chapter 8 lab: what gets written down, and who was here](08-logs-lab.md)
+- [Chapter 9 lab: four steps in order, on a small incident you make yourself](09-incident-lab.md)
+- [Chapter 10 lab: one audit, five readings, five lines](10-audit-lab.md)
+
 ## The lab
 
 - [Level one lab: reviewing a server before handover](lab-01-the-review.md): a review in four items and a five line report

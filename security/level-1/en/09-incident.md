@@ -1,5 +1,7 @@
 # 9 A high privilege account nobody can account for
 
+Chapter lab: [09-incident-lab.md](09-incident-lab.md)  
+
 ## The situation
 
 A report says there is a strange account on the server  

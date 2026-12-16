@@ -1,5 +1,7 @@
 # 3 An open port and nobody knows who opened it
 
+Chapter lab: [03-ports-lab.md](03-ports-lab.md)  
+
 ## The situation
 
 A review turns up an open port on a machine  

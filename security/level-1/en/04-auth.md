@@ -1,5 +1,7 @@
 # 4 The password file and who may read it
 
+Chapter lab: [04-auth-lab.md](04-auth-lab.md)  
+
 ## The situation
 
 A question repeats in every review  

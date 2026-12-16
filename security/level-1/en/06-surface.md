@@ -1,5 +1,7 @@
 # 6 Files that run with more privilege than you hold
 
+Chapter lab: [06-surface-lab.md](06-surface-lab.md)  
+
 ## The situation
 
 A review hunts the roads that reach root  

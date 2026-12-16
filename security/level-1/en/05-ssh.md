@@ -1,5 +1,7 @@
 # 5 An SSH key in a directory whose permissions are wide open
 
+Chapter lab: [05-ssh-lab.md](05-ssh-lab.md)  
+
 ## The situation
 
 Someone logs in to a server with a key and cannot say who else could use it  

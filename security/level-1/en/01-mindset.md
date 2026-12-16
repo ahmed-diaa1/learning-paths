@@ -1,5 +1,7 @@
 # 1 Someone says we have a security problem, and where you start
 
+Chapter lab: [01-mindset-lab.md](01-mindset-lab.md)  
+
 ## The situation
 
 A manager tells you something is wrong with the server  

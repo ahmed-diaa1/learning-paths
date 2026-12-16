@@ -1,5 +1,7 @@
 # 8 A log that is not there and nobody knows who logged in
 
+Chapter lab: [08-logs-lab.md](08-logs-lab.md)  
+
 ## The situation
 
 Someone reports a suspicious login  

@@ -1,5 +1,7 @@
 # 7 A site sending incomplete headers
 
+Chapter lab: [07-web-lab.md](07-web-lab.md)  
+
 ## The situation
 
 A review of a site described as internal  

@@ -1,5 +1,7 @@
 # 2 Before anything else, know what shape this machine is
 
+Chapter lab: [02-recon-lab.md](02-recon-lab.md)  
+
 ## The situation
 
 You are asked for a report on a machine before it enters a review  

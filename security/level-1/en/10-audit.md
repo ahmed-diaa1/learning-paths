@@ -1,5 +1,7 @@
 # 10 A final check with one file that changed
 
+Chapter lab: [10-audit-lab.md](10-audit-lab.md)  
+
 ## The situation
 
 The last step of a review is confirming the files on disk are the ones installed  
