@@ -1,0 +1,43 @@
+# This file belongs at .github/workflows/labcheck.yml.
+# The token that published this repository has no workflow scope, so GitHub
+# refused to accept it there. Moving it in is one command:
+#
+#   mkdir -p .github/workflows && git mv tools/labcheck/ci.yml .github/workflows/labcheck.yml
+
+name: labcheck
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  labcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: unit tests
+        run: python3 tools/labcheck/tests/test_labcheck.py
+
+      - name: every lab parses
+        run: python3 tools/labcheck/labcheck.py list
+
+      - name: run every lab and keep the report
+        run: |
+          python3 tools/labcheck/labcheck.py run --jobs 4 --json > labcheck-report.json || true
+          python3 tools/labcheck/labcheck.py run --jobs 4 > labcheck-report.txt || true
+          sed -n '1,12p' labcheck-report.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: labcheck-report
+          path: |
+            labcheck-report.json
+            labcheck-report.txt
+
+      # The gate is that every lab parses and every test passes. It is not
+      # "zero mismatches": there are 154 today, and a check that is red from
+      # the first day is a check people learn to ignore. Tighten this to
+      # `labcheck.py run --strict` once the recorded output has been fixed.
