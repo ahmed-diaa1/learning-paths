@@ -265,7 +265,7 @@ ISOLATION_NOTE = {
 }
 
 
-def build_command(isolation, script_path, workdir):
+def build_command(isolation, script_path, workdir, image=None):
     if isolation == "bwrap":
         return [
             "bwrap",
@@ -287,13 +287,13 @@ def build_command(isolation, script_path, workdir):
     return ["bash", "--noprofile", "--norc", "-s"]
 
 
-def clean_env(workdir):
+def clean_env(workdir, image=None):
     # The timezone is passed through: a lab recorded in Cairo shows Cairo time,
     # and running the checker in another zone should reproduce that, not turn
     # every timestamp into a false mismatch.
     env = {
         "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-        "HOME": workdir,
+        "HOME": "/home/lab" if image else workdir,
         "TMPDIR": "/tmp",
         "LANG": "C.UTF-8",
         "LC_ALL": "C.UTF-8",
@@ -307,13 +307,14 @@ def clean_env(workdir):
     return env
 
 
-def run_lab(lab, isolation, timeout, root):
+def run_lab(lab, isolation, timeout, root, image=None):
     """Run one lab's command block and compare it with the recorded output."""
     started = time.time()
     # Not under /tmp: /tmp is replaced inside the sandbox, so the work
     # directory has to live somewhere that survives that.
     workdir = tempfile.mkdtemp(prefix="labcheck-", dir=os.path.expanduser("~"))
     os.makedirs(os.path.join(workdir, "tmp"), exist_ok=True)
+    os.makedirs(os.path.join(workdir, "home"), exist_ok=True)
     script = os.path.join(workdir, "lab.sh")
     with open(script, "w", encoding="utf-8") as fh:
         fh.write("set -o pipefail\n")
@@ -327,14 +328,14 @@ def run_lab(lab, isolation, timeout, root):
             fh.write("\n")
     os.chmod(script, 0o700)
 
-    argv = build_command(isolation, script, workdir)
+    argv = build_command(isolation, script, workdir, image)
     with open(script, encoding="utf-8") as fh:
         script_text = fh.read()
     try:
         proc = subprocess.run(
             argv,
             cwd=workdir,
-            env=clean_env(workdir),
+            env=clean_env(workdir, image),
             input=script_text,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
@@ -425,12 +426,14 @@ def summarise(results):
     return counts
 
 
-def render_text(results, root, isolation, elapsed):
+def render_text(results, root, isolation, elapsed, image=None):
     counts = summarise(results)
     lines = []
     lines.append("labcheck %s" % VERSION)
     lines.append("repo      %s" % root)
     lines.append("isolation %s" % isolation)
+    if image:
+        lines.append("image     %s" % image)
     lines.append("          %s" % ISOLATION_NOTE[isolation])
     lines.append("labs      %d" % len(results))
     lines.append("time      %.1fs" % elapsed)
@@ -465,13 +468,14 @@ def render_text(results, root, isolation, elapsed):
     return "\n".join(lines).rstrip("\n") + "\n"
 
 
-def render_json(results, root, isolation, elapsed):
+def render_json(results, root, isolation, elapsed, image=None):
     counts = summarise(results)
     return json.dumps({
         "version": VERSION,
         "repo": root,
         "isolation": isolation,
         "isolation_note": ISOLATION_NOTE[isolation],
+        "image": image,
         "elapsed_s": round(elapsed, 2),
         "counts": counts,
         "labs": results,
@@ -540,9 +544,9 @@ def cmd_run(args):
     elapsed = time.time() - started
 
     if args.json:
-        sys.stdout.write(render_json(results, root, isolation, elapsed))
+        sys.stdout.write(render_json(results, root, isolation, elapsed, args.image))
     else:
-        sys.stdout.write(render_text(results, root, isolation, elapsed))
+        sys.stdout.write(render_text(results, root, isolation, elapsed, args.image))
 
     counts = summarise(results)
     failed = counts.get("mismatch", 0) + counts.get("volatile", 0) + counts.get("error", 0) + counts.get("unparsed", 0)
@@ -572,6 +576,8 @@ def main(argv=None):
     p_run.add_argument("--isolation", default="auto", choices=("auto", "bwrap", "unshare", "none"),
                        help="how to isolate a lab (default: the strongest available)")
     p_run.add_argument("--strict", action="store_true", help="also fail when a lab was skipped")
+    p_run.add_argument("--image", default=os.environ.get("LABCHECK_IMAGE") or None,
+                       help="path to a root filesystem to run labs inside (see base/build-base.sh)")
     p_run.set_defaults(func=cmd_run)
 
     args = ap.parse_args(argv)
