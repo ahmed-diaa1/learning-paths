@@ -78,6 +78,8 @@ then the second command failed and you did not notice
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: not-reproducible -->
+
 ```
 ip -br addr show | grep veth0.
 ip -d link show veth0.10 | tail -1

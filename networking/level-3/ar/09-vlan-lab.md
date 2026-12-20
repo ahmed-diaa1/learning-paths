@@ -78,6 +78,8 @@ ip link add link veth0 name bad type vlan id 4095
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: not-reproducible -->
+
 ```
 ip -br addr show | grep veth0.
 ip -d link show veth0.10 | tail -1

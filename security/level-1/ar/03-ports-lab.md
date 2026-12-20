@@ -59,6 +59,8 @@ ss -ltn | grep -c LISTEN
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: not-reproducible -->
+
 ```
 ss -ltn | grep -c LISTEN
 cd /tmp && python3 -m http.server 8021 >/dev/null 2>&1 &

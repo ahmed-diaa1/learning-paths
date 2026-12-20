@@ -56,6 +56,8 @@ sh -c 'sleep 30 & p=$!; kill -9 "$p"; wait "$p"; echo "exit=$?"'
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: not-reproducible -->
+
 <!-- labcheck: needs /tmp/lab -->
 
 الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة

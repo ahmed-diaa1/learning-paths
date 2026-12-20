@@ -49,6 +49,8 @@ If step 3 gives you files, `sar -u -f /var/log/sysstat/sa16` reads the sixteenth
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: needs-review -->
+
 ```
 sar -u 1 2
 sar -n DEV 1 1

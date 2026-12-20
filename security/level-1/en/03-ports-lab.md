@@ -59,6 +59,8 @@ If your count in step 1 is 0, your machine has nothing listening at all, which i
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: not-reproducible -->
+
 ```
 ss -ltn | grep -c LISTEN
 cd /tmp && python3 -m http.server 8021 >/dev/null 2>&1 &

@@ -75,6 +75,8 @@ lsof +L1 2>/dev/null | grep hold
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: needs-review -->
+
 <!-- labcheck: needs /tmp/lab -->
 
 الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة

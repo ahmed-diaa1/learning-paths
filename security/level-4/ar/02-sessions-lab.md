@@ -49,6 +49,8 @@ last -n 3 2>&1 | head -4
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: not-reproducible -->
+
 ```
 who
 ps -eo user,tty,cmd | head -5

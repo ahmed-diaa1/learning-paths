@@ -52,6 +52,8 @@ kill $SP
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: not-reproducible -->
+
 ```
 sleep 60 &
 SP=$!

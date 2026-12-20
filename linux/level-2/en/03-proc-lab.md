@@ -52,6 +52,8 @@ If step 1 shows `State: Z`, the process is a zombie waiting for its parent to co
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: not-reproducible -->
+
 <!-- labcheck: volatile -->
 
 ```

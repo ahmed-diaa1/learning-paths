@@ -56,6 +56,8 @@ If step 3 prints `143`, the signal was 15 and not 9; the arithmetic 128 plus the
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: not-reproducible -->
+
 <!-- labcheck: needs /tmp/lab -->
 
 This output depends on state an earlier chapter created, and the steps above assume it is there

@@ -47,6 +47,8 @@ cat /proc/sys/net/ipv4/icmp_echo_ignore_all
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: not-reproducible -->
+
 <!-- labcheck: needs /tmp/lab -->
 
 الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة

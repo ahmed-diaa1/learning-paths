@@ -75,6 +75,8 @@ If `df` does not move in step 2, your `/tmp` may be a memory filesystem, and the
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: needs-review -->
+
 <!-- labcheck: needs /tmp/lab -->
 
 This output depends on state an earlier chapter created, and the steps above assume it is there

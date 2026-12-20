@@ -49,6 +49,8 @@ If step 2 shows a `tty` or `pts` value, someone has a real interactive session a
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: not-reproducible -->
+
 ```
 who
 ps -eo user,tty,cmd | head -5

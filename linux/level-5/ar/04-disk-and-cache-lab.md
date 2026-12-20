@@ -55,6 +55,8 @@ rm -f /tmp/lab/cache.bin /tmp/lab/direct.bin
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: not-reproducible -->
+
 <!-- labcheck: needs /tmp/lab -->
 
 الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة

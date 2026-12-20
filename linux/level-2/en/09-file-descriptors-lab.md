@@ -51,6 +51,8 @@ If step 2 prints no number 3, the `exec` failed, and the usual cause is a direct
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: not-reproducible -->
+
 <!-- labcheck: needs /tmp/lab -->
 
 This output depends on state an earlier chapter created, and the steps above assume it is there

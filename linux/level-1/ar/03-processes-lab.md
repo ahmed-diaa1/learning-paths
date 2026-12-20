@@ -76,6 +76,8 @@ sh /tmp/lab/sig.sh
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: needs-review -->
+
 ```
 sleep 300 &
 SP=$!

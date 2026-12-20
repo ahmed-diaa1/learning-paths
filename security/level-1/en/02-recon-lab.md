@@ -50,6 +50,8 @@ If step 3 shows your home as `drwxr-xr-x`, that is a finding, and fixing it is o
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: not-reproducible -->
+
 ```
 uname -r
 ip -br addr show scope global

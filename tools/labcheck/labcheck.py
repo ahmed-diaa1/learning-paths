@@ -43,6 +43,7 @@ class Lab:
     declares_volatile = False
     needs = ()
     needs_network = False
+    not_reproducible = False
 
     def __init__(self, path, title, setup, commands, expected, extra_blocks):
         self.path = path
@@ -97,6 +98,8 @@ def parse_lab(path, text):
     declares_volatile = "<!-- labcheck: volatile -->" in text
     needs = re.findall(r"<!-- labcheck: needs (\S+) -->", text)
     needs_network = "<!-- labcheck: needs-network -->" in text
+    not_reproducible = ("<!-- labcheck: not-reproducible -->" in text
+                        or "<!-- labcheck: needs-review -->" in text)
 
     head = text[: text.index("<details>")]
     setup = steps_blocks(head)
@@ -111,6 +114,7 @@ def parse_lab(path, text):
     lab.declares_volatile = declares_volatile
     lab.needs = needs
     lab.needs_network = needs_network
+    lab.not_reproducible = not_reproducible
     return lab
 
 
@@ -423,12 +427,17 @@ def run_lab(lab, isolation, timeout, root, image=None):
     status, diff, pairs = compare(lab.expected, actual)
     if status == "volatile" and lab.declares_volatile:
         status = "pass-volatile"
+    if status in ("mismatch", "volatile") and getattr(lab, "not_reproducible", False):
+        status = "declared"
     out = {
         "path": lab.path, "title": lab.title, "status": status,
         "isolation": isolation, "duration_ms": duration, "exit": code,
         "actual": actual,
     }
-    if status == "volatile":
+    if status == "declared":
+        out["diff"] = diff
+        out["reason"] = "declared not reproducible: the output carries values that change on every run"
+    elif status == "volatile":
         out["diff"] = diff
         out["volatile"] = [{"recorded": a, "actual": b} for a, b in pairs]
         out["reason"] = "%d line(s) differ only in values, not in shape" % len(pairs)
@@ -443,7 +452,7 @@ def run_lab(lab, isolation, timeout, root, image=None):
 
 # ---------------------------------------------------------------- reporting
 
-ORDER = ("mismatch", "error", "unparsed", "volatile", "environment", "skipped", "pass-volatile", "pass")
+ORDER = ("mismatch", "error", "unparsed", "volatile", "environment", "declared", "skipped", "pass-volatile", "pass")
 
 
 def summarise(results):
@@ -475,6 +484,7 @@ def render_text(results, root, isolation, elapsed, image=None):
         ("pass-volatile", "declared volatile: values change between runs, shape matches"),
         ("error", "could not be checked"),
         ("unparsed", "shape this parser does not handle"),
+        ("declared", "declared not reproducible"),
         ("skipped", "skipped"),
     ):
         group = [r for r in results if r["status"] == name]

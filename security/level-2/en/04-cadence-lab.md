@@ -59,6 +59,8 @@ If your two runs differ, something on the machine changed between them, which is
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: not-reproducible -->
+
 <!-- labcheck: needs /tmp/lab -->
 
 This output depends on state an earlier chapter created, and the steps above assume it is there

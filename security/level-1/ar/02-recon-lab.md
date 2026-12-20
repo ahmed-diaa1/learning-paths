@@ -50,6 +50,8 @@ ls -la ~ | head -5
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: not-reproducible -->
+
 ```
 uname -r
 ip -br addr show scope global

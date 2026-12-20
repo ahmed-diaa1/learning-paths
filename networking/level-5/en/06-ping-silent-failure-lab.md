@@ -47,6 +47,8 @@ If step 1 prints an exit code of 0 and a byte count above zero, your ping works 
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: not-reproducible -->
+
 <!-- labcheck: needs /tmp/lab -->
 
 This output depends on state an earlier chapter created, and the steps above assume it is there

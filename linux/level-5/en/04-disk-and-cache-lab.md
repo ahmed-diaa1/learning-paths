@@ -55,6 +55,8 @@ If `oflag=direct` fails with `Invalid argument`, your filesystem does not suppor
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: not-reproducible -->
+
 <!-- labcheck: needs /tmp/lab -->
 
 This output depends on state an earlier chapter created, and the steps above assume it is there

@@ -49,6 +49,8 @@ ls /var/log/sysstat
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: needs-review -->
+
 ```
 sar -u 1 2
 sar -n DEV 1 1

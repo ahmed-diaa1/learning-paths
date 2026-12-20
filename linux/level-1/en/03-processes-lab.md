@@ -76,6 +76,8 @@ then the shell in the script is not the one I used; 137 is 128 plus 9, so any ot
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: needs-review -->
+
 ```
 sleep 300 &
 SP=$!

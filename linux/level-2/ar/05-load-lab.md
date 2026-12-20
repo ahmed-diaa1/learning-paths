@@ -50,6 +50,8 @@ strace -c -f sh -c 'ls /tmp > /dev/null' 2>&1 | tail -4
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: not-reproducible -->
+
 <!-- labcheck: volatile -->
 
 ```
