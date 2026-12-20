@@ -44,6 +44,7 @@ class Lab:
     needs = ()
     needs_network = False
     not_reproducible = False
+    needs_review = False
 
     def __init__(self, path, title, setup, commands, expected, extra_blocks):
         self.path = path
@@ -98,8 +99,8 @@ def parse_lab(path, text):
     declares_volatile = "<!-- labcheck: volatile -->" in text
     needs = re.findall(r"<!-- labcheck: needs (\S+) -->", text)
     needs_network = "<!-- labcheck: needs-network -->" in text
-    not_reproducible = ("<!-- labcheck: not-reproducible -->" in text
-                        or "<!-- labcheck: needs-review -->" in text)
+    not_reproducible = "<!-- labcheck: not-reproducible -->" in text
+    needs_review = "<!-- labcheck: needs-review -->" in text
 
     head = text[: text.index("<details>")]
     setup = steps_blocks(head)
@@ -115,6 +116,7 @@ def parse_lab(path, text):
     lab.needs = needs
     lab.needs_network = needs_network
     lab.not_reproducible = not_reproducible
+    lab.needs_review = needs_review
     return lab
 
 
@@ -447,6 +449,8 @@ def run_lab(lab, isolation, timeout, root, image=None):
     elif status == "mismatch":
         out["diff"] = diff
         out["reason"] = "the recorded output is not what this machine printed"
+        if getattr(lab, "needs_review", False):
+            out["reason"] = "marked needs-review in the file: the recorded output has to be split by hand"
     return out
 
 
