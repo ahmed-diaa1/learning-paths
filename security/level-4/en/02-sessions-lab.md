@@ -58,7 +58,13 @@ last -n 3 2>&1 | head -4
 Real output from the machine I ran it on
 
 ```
-    USER     TTY      FROM             LOGIN@   IDLE   WHAT
+USER     TT       CMD
+sandbox  ?        bwrap --unshare-all --die-with-parent --ro-bind / / --bind /home/sandbox/labcheck-gpuiodqc/tmp /tmp --dev /dev --proc /proc --bind /home/sandbox/labcheck-gpuiodqc /home/sandbox/labcheck-gpuiodqc --chdir /home/sandbox/labcheck-gpuiodqc bash --noprofile --norc -s
+sandbox  ?        bash --noprofile --norc -s
+sandbox  ?        ps -eo user,tty,cmd
+sandbox  ?        head -5
+
+wtmp begins Wed Dec 16 07:23:03 2026
 ```
 
 What it proves: nobody logged in, every process has no terminal, and the record of logins has a beginning you can read  

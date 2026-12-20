@@ -49,6 +49,8 @@ If step 3 fails with no such file, your kernel was built without pressure accoun
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 free -m
 grep -E '^(MemTotal|MemAvailable|SwapTotal|SwapFree)' /proc/meminfo
@@ -57,16 +59,18 @@ cat /proc/pressure/memory
 
 Real output from the machine I ran it on
 
+This output depends on the machine it was recorded on: the numbers, the sizes and the timing change from one host to the next
+
 ```
                total        used        free      shared  buff/cache   available
-Mem:            1993          76        1638           0         278        1730
+Mem:            1992         119        1282           0         590        1637
 Swap:              0           0           0
-MemTotal:        2041292 kB
-MemAvailable:    1772412 kB
+MemTotal:        2040788 kB
+MemAvailable:    1676604 kB
 SwapTotal:             0 kB
 SwapFree:              0 kB
-some avg10=0.00 avg60=0.00 avg300=0.00 total=0
-full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=4602
+full avg10=0.00 avg60=0.00 avg300=0.00 total=12
 ```
 
 What it proves: `free` is a summary of the fields, `available` is the number that answers whether a new program can start, and pressure measures waiting rather than quantity  

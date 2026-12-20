@@ -61,10 +61,10 @@ curl -6 -s -o /dev/null -w '%{http_code}\n' https://example.com/; echo "exit=$?"
 
 ```
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
-eth0             UP             172.20.7.214/16 
-teql0            DOWN           
+tunl0@NONE       DOWN           
+gre0@NONE        DOWN           
 000
-exit=7
+exit=6
 ```
 
 اللي بتثبته إن IPv6 موجود على الجهاز ومش موجود على المسار وإن عنوان الـ loopback مش دليل اتصال وإن `000` هو curl بيقول إن الطلب ما بقاش طلب  

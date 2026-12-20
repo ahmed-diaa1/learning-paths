@@ -69,10 +69,11 @@ sha256sum /tmp/lab/incident/note.txt /tmp/lab/incident/note.txt.copy
 Real output from the machine I ran it on
 
 ```
-/tmp/lab/id_test
-/tmp/lab/id_test.pub
-/tmp/lab/cookies.txt
-2
+/tmp/lab/incident/note.txt.copy
+/tmp/lab/incident/note.txt
+0
+250f62f7427a5f420ea8c98b764390d0c65ee353e143fd07b43adf5beca2ffca  /tmp/lab/incident/note.txt
+250f62f7427a5f420ea8c98b764390d0c65ee353e143fd07b43adf5beca2ffca  /tmp/lab/incident/note.txt.copy
 ```
 
 What it proves: four steps in order produce a record someone else can follow, and preserving a file with its hash is the difference between a story and evidence  

@@ -62,6 +62,8 @@ kill $S $H
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 sleep 60 & S=$!
 cat /proc/$S/oom_score; cat /proc/$S/oom_score_adj; grep VmRSS /proc/$S/status
@@ -79,11 +81,12 @@ kill $S $H
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-666
+667
 0
-VmRSS:	    1676 kB
+VmRSS:	    2012 kB
+allocated
 736
-VmRSS:	  213116 kB
+VmRSS:	  213144 kB
 ```
 
 اللي بتثبته إن النواة بتدي درجة لكل عملية قبل ما تحتاجها وإن الدرجة بتزيد مع الذاكرة وإن `oom_score_adj` هو الرقم اللي انسان يقدر يحطه عشان يحمي خدمة  

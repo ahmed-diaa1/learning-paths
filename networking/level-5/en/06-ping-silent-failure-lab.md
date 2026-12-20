@@ -47,6 +47,10 @@ If step 1 prints an exit code of 0 and a byte count above zero, your ping works 
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: needs /tmp/lab -->
+
+This output depends on state an earlier chapter created, and the steps above assume it is there
+
 ```
 ping -c 1 -W 2 1.1.1.1 > /tmp/lab/ping.out 2>&1; echo "exit=$?"; wc -c < /tmp/lab/ping.out
 cat /proc/sys/net/ipv4/icmp_echo_ignore_all

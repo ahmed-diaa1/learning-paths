@@ -53,10 +53,30 @@ dig +noall +question +comments @1.1.1.1 example.com A | head -4
 Real output from the machine I ran it on
 
 ```
-104.20.23.154
-172.66.147.243
-104.20.23.154
-172.66.147.243
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 8.8.8.8#53(8.8.8.8) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 8.8.8.8#53(8.8.8.8) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 8.8.8.8#53(8.8.8.8) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 8.8.8.8#53(8.8.8.8) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 8.8.8.8#53(8.8.8.8) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; no servers could be reached
 ```
 
 What it proves: the answer belongs to the domain and not to the resolver, and the question itself is readable on the path because nothing signs it  

@@ -51,6 +51,8 @@ If step 2 prints `127.0.0.1:8011` instead, the program chose the loopback and no
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: needs-network -->
+
 ```
 cd /tmp && python3 -m http.server 8011 >/dev/null 2>&1 &
 sleep 1
@@ -62,8 +64,10 @@ pkill -f 'http.server 8011'
 Real output from the machine I ran it on
 
 ```
-LISTEN 0      5            0.0.0.0:8011      0.0.0.0:*    users:(("python3",pid=955,fd=4))
+Terminated
+LISTEN 0      5            0.0.0.0:8011      0.0.0.0:*    users:(("python3",pid=13,fd=3))
 200
+Terminated
 ```
 
 What it proves: a listening port is an address and a number together, the state word says whether it is waiting for connections, and `ss` can name the program holding it  

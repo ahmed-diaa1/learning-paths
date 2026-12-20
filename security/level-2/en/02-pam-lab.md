@@ -67,6 +67,7 @@ common-auth
 auth	[success=1 default=ignore]	pam_unix.so nullok
 auth	requisite			pam_deny.so
 auth	required			pam_permit.so
+4
 ```
 
 What it proves: the login decision is a list of modules applied in order, the control field decides what happens on success and failure, and the policy is data you can read  

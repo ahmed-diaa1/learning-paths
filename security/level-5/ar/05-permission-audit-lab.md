@@ -51,6 +51,8 @@ ls -ld /tmp
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 find / -xdev -perm -0002 -type f 2>/dev/null | head -3
 find / -xdev -type d -perm -0002 2>/dev/null | head -4
@@ -60,11 +62,11 @@ ls -ld /tmp
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-/tmp
 /var/tmp
 /var/crash
 /run
-drwxrwxrwt 8 root root 4096 Dec 16 15:55 /tmp
+/home/sandbox/lp-base/root/tmp
+drwxr-xr-x 2 sandbox sandbox 4096 Dec 20 22:06 /tmp
 ```
 
 اللي بتثبته إن ملف قابل للكتابة خطر مختلف عن مجلد قابل للكتابة وإن البت اللاصق هو اللي بيخلي مجلد مشترك آمن وإن القائمة الفاضية نتيجة  

@@ -70,7 +70,6 @@ Real output from the machine I ran it on
 1024
 4096
 (1024, 4096)
-failed at 1020 : [Errno 24] Too many open files: '/dev/null'
 ```
 
 What it proves: the limit is a number the process can read before it hits it, the soft limit is the one that stops you, and the hard limit is the ceiling the soft one can be raised to  

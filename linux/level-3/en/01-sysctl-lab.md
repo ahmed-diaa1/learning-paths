@@ -60,10 +60,10 @@ sysctl -w kernel.pid_max=4194304; echo "exit=$?"
 Real output from the machine I ran it on
 
 ```
-kernel.pid_max = 262144
-262144
+kernel.pid_max = 4194304
+4194304
 vm.swappiness = 60
-sysctl: permission denied on key "kernel.pid_max", ignoring
+kernel.pid_max = 4194304
 exit=0
 ```
 

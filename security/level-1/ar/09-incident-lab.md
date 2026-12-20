@@ -69,10 +69,11 @@ sha256sum /tmp/lab/incident/note.txt /tmp/lab/incident/note.txt.copy
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-/tmp/lab/id_test
-/tmp/lab/id_test.pub
-/tmp/lab/cookies.txt
-2
+/tmp/lab/incident/note.txt.copy
+/tmp/lab/incident/note.txt
+0
+250f62f7427a5f420ea8c98b764390d0c65ee353e143fd07b43adf5beca2ffca  /tmp/lab/incident/note.txt
+250f62f7427a5f420ea8c98b764390d0c65ee353e143fd07b43adf5beca2ffca  /tmp/lab/incident/note.txt.copy
 ```
 
 اللي بتثبته إن أربع خطوات بالترتيب بتطلع سجل حد تاني يقدر يمشي عليه وإن حفظ ملف مع بصمته هو الفرق بين حكاية ودليل  

@@ -57,6 +57,8 @@ journalctl -n 2 2>&1 | head -2
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
+الناتج ده بيعتمد على الجهاز اللي اتسجل عليه فالأرقام و الأحجام و التوقيت بتختلف من جهاز لجهاز
+
 ```
 alternatives.log
 apt
@@ -64,7 +66,7 @@ bootstrap.log
 btmp
 dpkg.log
 faillog
-951276 /var/log/dpkg.log
+13274 /var/log/dpkg.log
 No journal files were found.
 -- No entries --
 ```

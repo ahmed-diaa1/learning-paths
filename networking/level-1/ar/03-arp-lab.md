@@ -62,8 +62,8 @@ ip neigh show to 1.1.1.1; echo "exit=$?"
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-172.20.0.1 dev eth0 lladdr de:ad:be:ef:ba:be DELAY
-172.20.0.1 dev eth0 lladdr de:ad:be:ef:ba:be DELAY
+Cannot find device "eth0"
+exit=0
 ```
 
 اللي بتثبته إن ARP بيجاوب على سؤال واحد وهو أنهي عنوان هاردوير بيخص العنوان ده على الرابط ده وإنه ما عندوش إجابات غير لأجهزة على نفس الرابط  

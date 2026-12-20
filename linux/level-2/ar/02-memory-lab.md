@@ -49,6 +49,8 @@ cat /proc/pressure/memory
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 free -m
 grep -E '^(MemTotal|MemAvailable|SwapTotal|SwapFree)' /proc/meminfo
@@ -57,16 +59,18 @@ cat /proc/pressure/memory
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
+الناتج ده بيعتمد على الجهاز اللي اتسجل عليه فالأرقام و الأحجام و التوقيت بتختلف من جهاز لجهاز
+
 ```
                total        used        free      shared  buff/cache   available
-Mem:            1993          76        1638           0         278        1730
+Mem:            1992         119        1282           0         590        1637
 Swap:              0           0           0
-MemTotal:        2041292 kB
-MemAvailable:    1772412 kB
+MemTotal:        2040788 kB
+MemAvailable:    1676604 kB
 SwapTotal:             0 kB
 SwapFree:              0 kB
-some avg10=0.00 avg60=0.00 avg300=0.00 total=0
-full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=4602
+full avg10=0.00 avg60=0.00 avg300=0.00 total=12
 ```
 
 اللي بتثبته إن `free` ملخص للحقول وإن `available` هو الرقم اللي بيجاوب هل برنامج جديد يقدر يبدأ وإن الضغط بيقيس الانتظار مش الكمية  

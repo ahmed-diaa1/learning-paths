@@ -60,14 +60,16 @@ Real output from the machine I ran it on
 
 ```
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
-eth0             UP             172.20.7.214/16 
-teql0            DOWN           
 tunl0@NONE       DOWN           
 gre0@NONE        DOWN           
-default via 172.20.0.1 dev eth0 
-172.20.0.0/16 dev eth0 proto kernel scope link src 172.20.7.214 
-1.1.1.1 via 172.20.0.1 dev eth0 src 172.20.7.214 uid 1000 
-    cache 
+gretap0@NONE     DOWN           
+erspan0@NONE     DOWN           
+ip_vti0@NONE     DOWN           
+ip6_vti0@NONE    DOWN           
+sit0@NONE        DOWN           
+ip6tnl0@NONE     DOWN           
+ip6gre0@NONE     DOWN           
+RTNETLINK answers: Network is unreachable
 ```
 
 What it proves: an address is a layer three fact, a route is a decision made before any frame is built, and the kernel will tell you that decision for any destination you name  

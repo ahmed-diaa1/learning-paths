@@ -55,6 +55,12 @@ grep -i 'x-lab' /tmp/lab/req3.txt
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: needs-network -->
+
+<!-- labcheck: needs /tmp/lab -->
+
+الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة
+
 ```
 timeout 5 nc -l -p 8041 > /tmp/lab/req.txt &
 sleep 1

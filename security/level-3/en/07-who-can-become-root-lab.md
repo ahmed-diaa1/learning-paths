@@ -61,8 +61,9 @@ Real output from the machine I ran it on
 
 ```
 sudo:x:27:
-17
-/etc/sudoers.d:
+19
+total 4
+-r--r----- 1 nobody nogroup 1096 Aug  3  2022 README
 ```
 
 What it proves: privilege has a small number of paths, each one is a list, and an empty list is a closed path rather than a missing check  

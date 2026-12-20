@@ -43,14 +43,18 @@ curl -s -o /dev/null -w 'dns=%{time_namelookup} connect=%{time_connect} tls=%{ti
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 curl -s -o /dev/null -w 'dns=%{time_namelookup} connect=%{time_connect} tls=%{time_appconnect} first=%{time_starttransfer} total=%{time_total}\n' https://example.com/
 ```
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
+الناتج ده بيعتمد على الجهاز اللي اتسجل عليه فالأرقام و الأحجام و التوقيت بتختلف من جهاز لجهاز
+
 ```
-dns=0.000831 connect=0.006188 tls=0.043840 first=0.056371 total=0.056422
+dns=0.000000 connect=0.000000 tls=0.000000 first=0.000000 total=0.000044
 ```
 
 اللي بتثبته إن الصفحة البطيئة مجموع أجزاء مسمّاة وإن كل جزء بيخص طبقة مختلفة وإن أكبر مسافة بتقولك تبص على أنهي طبقة  

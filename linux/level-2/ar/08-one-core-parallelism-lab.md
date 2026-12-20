@@ -49,6 +49,8 @@ time (for i in 1 2 3 4; do sh -c 'i=0; while [ $i -lt 150000 ]; do i=$((i+1)); d
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 nproc
 time (for i in 1 2 3 4; do sh -c 'i=0; while [ $i -lt 150000 ]; do i=$((i+1)); done'; done)
@@ -59,11 +61,13 @@ time (for i in 1 2 3 4; do sh -c 'i=0; while [ $i -lt 150000 ]; do i=$((i+1)); d
 
 ```
 1
-real	0m0.463s
-user	0m0.458s
-sys	0m0.004s
-real	0m0.464s
-user	0m0.458s
+
+real	0m2.459s
+user	0m0.771s
+sys	0m0.000s
+
+real	0m1.896s
+user	0m0.768s
 sys	0m0.004s
 ```
 

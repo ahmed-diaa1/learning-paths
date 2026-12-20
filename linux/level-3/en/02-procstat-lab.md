@@ -52,6 +52,8 @@ If step 3 prints a number you cannot explain, print both samples side by side an
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 head -1 /proc/stat
 sleep 1
@@ -61,12 +63,14 @@ grep -E '^(ctxt|btime|processes)' /proc/stat
 
 Real output from the machine I ran it on
 
+This output depends on the machine it was recorded on: the numbers, the sizes and the timing change from one host to the next
+
 ```
-cpu  239 0 156 92703 246 0 6 42 0 0
-cpu  239 0 156 92812 246 0 6 42 0 0
-ctxt 140647
-btime 1797410251
-processes 2126
+cpu  4064 0 3418 5023 83 0 2 7 0 0
+cpu  4107 0 3460 5039 83 0 2 7 0 0
+ctxt 2148818
+btime 1797797047
+processes 21595
 ```
 
 What it proves: the first line of `proc/stat` is a running total of ticks, so the only way to get a rate is two samples, and the other counters count events instead of time  

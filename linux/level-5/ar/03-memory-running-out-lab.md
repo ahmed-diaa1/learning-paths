@@ -53,6 +53,8 @@ cat /proc/pressure/memory
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 grep -E '^(MemTotal|MemAvailable)' /proc/meminfo
 sleep 60 & S=$!; cat /proc/$S/oom_score_adj; kill $S
@@ -61,12 +63,14 @@ cat /proc/pressure/memory
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
+الناتج ده بيعتمد على الجهاز اللي اتسجل عليه فالأرقام و الأحجام و التوقيت بتختلف من جهاز لجهاز
+
 ```
-MemTotal:        2041292 kB
-MemAvailable:    1773876 kB
+MemTotal:        2040788 kB
+MemAvailable:    1628512 kB
 0
-some avg10=0.00 avg60=0.00 avg300=0.00 total=0
-full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=4602
+full avg10=0.00 avg60=0.00 avg300=0.00 total=12
 ```
 
 اللي بتثبته إن الذاكرة المتاحة توقع والضغط قياس انتظار وإن `oom_score_adj` هو الرقم الوحيد اللي انسان بيحطه ليقرر مين محمي  

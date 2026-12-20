@@ -58,6 +58,8 @@ If step 2 shows no line at all, the connection closed before you looked, and a l
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 python3 -c "
 import socket, time
@@ -72,9 +74,17 @@ ls -l /proc/$P/exe
 
 Real output from the machine I ran it on
 
+This output depends on state an earlier chapter created, and the steps above assume it is there
+
 ```
-ESTAB 0      0               172.20.64.121:50352      172.66.147.243:443   users:(("python3",pid=1566,fd=4))
-lrwxrwxrwx 1 sandbox sandbox 0 Dec 16 15:57 /proc/1566/exe -> /usr/bin/python3.10
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "/usr/lib/python3.10/socket.py", line 824, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/lib/python3.10/socket.py", line 955, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+ls: cannot access '/proc/11/exe': No such file or directory
 ```
 
 What it proves: a socket row carries the address, the port, the state and the owner, and the owner is a process you can then read from its own directory  

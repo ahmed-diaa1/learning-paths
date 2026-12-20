@@ -65,8 +65,15 @@ ip route | head -1
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-eth0             UP             172.20.64.121/16 
-default via 172.20.0.1 dev eth0 
+tunl0@NONE       DOWN           
+gre0@NONE        DOWN           
+gretap0@NONE     DOWN           
+erspan0@NONE     DOWN           
+ip_vti0@NONE     DOWN           
+ip6_vti0@NONE    DOWN           
+sit0@NONE        DOWN           
+ip6tnl0@NONE     DOWN           
+ip6gre0@NONE     DOWN           
 ```
 
 اللي بتثبته إن جهازك شايل عنوان خاص وإن ليه طريق خروج واحد وإن الترجمة اللي بتخلي خدمة تبان من بره عايشة على جهاز مش جهازك  

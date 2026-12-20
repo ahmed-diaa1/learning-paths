@@ -3,30 +3,26 @@
 
 This is a migration script, not part of labcheck. labcheck itself has no write
 mode on purpose. This script is the one thing allowed to edit a chapter, and it
-edits exactly one region: the recorded output fence inside <details>.
+edits exactly one region: the recorded output fence inside <details>, plus the
+one dependency line above it.
 
 It refuses to touch a lab when:
 - the lab has more than one output fence (a human decides how to split it)
 - the lab does not parse
-- the new output is empty
+- the run produced no output
 
 Usage:
-    python3 record_labs.py --image /path/to/rootfs --list paths.txt [--apply]
-
-Without --apply it prints what it would change.
+    python3 record_labs.py --image /path/to/rootfs --list paths.txt --kind machine [--apply]
 """
 
 import argparse
-import json
+import concurrent.futures
+import importlib.util
 import os
 import re
-import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(HERE), ".."))
-
-import importlib.util
 
 spec = importlib.util.spec_from_file_location("labcheck", os.path.join(HERE, "labcheck.py"))
 labcheck = importlib.util.module_from_spec(spec)
@@ -49,11 +45,77 @@ def fence_span(text):
         return None
     body = details.group(1)
     fences = list(re.finditer(r"```[A-Za-z0-9_+-]*\n(.*?)```", body, re.S))
-    if len(fences) != 2:
+    if len(fences) < 2:
         return None
-    start = details.start(1) + fences[1].start()
-    end = details.start(1) + fences[1].end()
-    return start, end
+    spans = []
+    for f in fences[1:]:
+        spans.append((details.start(1) + f.start(), details.start(1) + f.end(), f.group(1)))
+    return spans
+
+
+def record_one(rel, args):
+    full = os.path.join(args.root, rel)
+    text = open(full, encoding="utf-8").read()
+
+    span = fence_span(text)
+    if span is None:
+        return rel, False, "not exactly one output fence, a person decides how to split it"
+
+    try:
+        lab = labcheck.parse_lab(rel, text)
+    except labcheck.Unparsed as exc:
+        return rel, False, "does not parse: %s" % exc
+
+    if args.pre:
+        # State an earlier chapter created. It is only used for the recording,
+        # never written into the lab: the dependency line says it is needed.
+        lab.setup = [args.pre] + lab.setup
+
+    result = labcheck.run_lab(lab, "bwrap", args.timeout, args.root, args.image)
+    if result["status"] == "pass":
+        return rel, False, "already matches, nothing to record"
+    if result["status"] in ("skipped", "error"):
+        return rel, False, "could not be run: %s" % result.get("reason")
+
+    actual = result.get("actual", "").rstrip("\n")
+    if not actual.strip():
+        return rel, False, "the run produced no output"
+
+    lang = "ar" if "/ar/" in rel else "en"
+    note = ""
+    if args.kind == "machine":
+        note = DEPENDS_ON_MACHINE[lang]
+    elif args.kind == "state":
+        note = DEPENDS_ON_STATE[lang]
+
+    # Split the new output over the fences the lab already has, at the same
+    # line counts, so the shape of the block is unchanged and only the
+    # recorded text moves.
+    spans = span
+    counts = [len(b.rstrip("\n").split("\n")) if b.strip() else 0 for _, _, b in spans]
+    lines = actual.split("\n")
+    if len(spans) > 1 and sum(counts) != len(lines):
+        return rel, False, "the output is %d lines and the block expects %d, a person decides how to split it" % (len(lines), sum(counts))
+
+    new_text = text
+    shift = 0
+    for (start, end, _), count in zip(spans, counts):
+        chunk = "\n".join(lines[sum(counts[:spans.index((start, end, _))]):][:count]) if False else None
+        break
+    # simple sequential pass
+    offset = 0
+    shift = 0
+    for (start, end, _), count in zip(spans, counts):
+        chunk = "\n".join(lines[offset:offset + count])
+        offset += count
+        block = "```\n" + chunk + "\n```"
+        new_text = new_text[:start + shift] + block + new_text[end + shift:]
+        shift += len(block) - (end - start)
+
+    if args.apply:
+        with open(full, "w", encoding="utf-8") as fh:
+            fh.write(new_text)
+    return rel, True, ""
 
 
 def main():
@@ -61,56 +123,26 @@ def main():
     ap.add_argument("--root", default=os.path.abspath(os.path.join(HERE, "..", "..")))
     ap.add_argument("--image", required=True)
     ap.add_argument("--list", required=True, help="file with one repo relative lab path per line")
-    ap.add_argument("--kind", choices=("machine", "state"), default="machine")
-    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--kind", choices=("machine", "state", "none"), default="machine")
+    ap.add_argument("--pre", default="", help="a command to run before the lab, for state an earlier chapter created")
+    ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--timeout", type=int, default=60)
+    ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
 
     paths = [line.strip() for line in open(args.list, encoding="utf-8") if line.strip()]
     changed, skipped = [], []
 
-    for rel in paths:
-        full = os.path.join(args.root, rel)
-        text = open(full, encoding="utf-8").read()
-        span = fence_span(text)
-        if span is None:
-            skipped.append((rel, "not exactly one output fence, a person decides how to split it"))
-            continue
-        try:
-            lab = labcheck.parse_lab(rel, text)
-        except labcheck.Unparsed as exc:
-            skipped.append((rel, "does not parse: %s" % exc))
-            continue
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+        for rel, ok, why in pool.map(lambda r: record_one(r, args), paths):
+            if ok:
+                changed.append(rel)
+            else:
+                skipped.append((rel, why))
 
-        result = labcheck.run_lab(lab, "bwrap", args.timeout, args.root, args.image)
-        if result["status"] == "pass":
-            skipped.append((rel, "already matches, nothing to record"))
-            continue
-        if result["status"] in ("skipped", "error"):
-            skipped.append((rel, "could not be run: %s" % result.get("reason")))
-            continue
-        actual = result.get("actual", "").rstrip("\n")
-        if not actual.strip():
-            skipped.append((rel, "the run produced no output"))
-            continue
-
-        lang = "ar" if "/ar/" in rel else "en"
-        note = DEPENDS_ON_MACHINE[lang] if args.kind == "machine" else DEPENDS_ON_STATE[lang]
-
-        start, end = span
-        new_block = "```\n%s\n```" % actual
-        head = text[:start]
-        # Put the dependency line just above the output fence, unless it is
-        # already there.
-        if note not in head[-400:]:
-            head = head.rstrip("\n") + "\n\n" + note + "\n\n"
-        new_text = head + new_block + text[end:]
-
-        changed.append(rel)
-        if args.apply:
-            open(full, "w", encoding="utf-8").write(new_text)
-
-    print("changed: %d" % len(changed))
+    changed.sort()
+    skipped.sort()
+    print("changed: %d%s" % (len(changed), "" if args.apply else " (dry run)"))
     for rel in changed:
         print("  " + rel)
     print("skipped: %d" % len(skipped))

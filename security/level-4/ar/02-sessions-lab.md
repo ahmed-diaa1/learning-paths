@@ -58,7 +58,13 @@ last -n 3 2>&1 | head -4
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-    USER     TTY      FROM             LOGIN@   IDLE   WHAT
+USER     TT       CMD
+sandbox  ?        bwrap --unshare-all --die-with-parent --ro-bind / / --bind /home/sandbox/labcheck-xp1tb3we/tmp /tmp --dev /dev --proc /proc --bind /home/sandbox/labcheck-xp1tb3we /home/sandbox/labcheck-xp1tb3we --chdir /home/sandbox/labcheck-xp1tb3we bash --noprofile --norc -s
+sandbox  ?        bash --noprofile --norc -s
+sandbox  ?        ps -eo user,tty,cmd
+sandbox  ?        head -5
+
+wtmp begins Wed Dec 16 07:23:03 2026
 ```
 
 اللي بتثبته إن محدش داخل وإن كل عملية ملهاش terminal وإن سجل الدخول ليه بداية تقدر تقراها  

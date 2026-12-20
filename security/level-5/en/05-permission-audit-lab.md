@@ -51,6 +51,8 @@ If step 3 shows `/tmp` without the `t`, that is the finding, and it matters more
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 find / -xdev -perm -0002 -type f 2>/dev/null | head -3
 find / -xdev -type d -perm -0002 2>/dev/null | head -4
@@ -60,11 +62,11 @@ ls -ld /tmp
 Real output from the machine I ran it on
 
 ```
-/tmp
 /var/tmp
 /var/crash
 /run
-drwxrwxrwt 8 root root 4096 Dec 16 15:55 /tmp
+/home/sandbox/lp-base/root/tmp
+drwxr-xr-x 2 sandbox sandbox 4096 Dec 20 22:06 /tmp
 ```
 
 What it proves: a writable file is a different risk from a writable directory, the sticky bit is what makes a shared directory safe, and an empty list is a result  

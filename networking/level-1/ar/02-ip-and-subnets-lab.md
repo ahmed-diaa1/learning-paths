@@ -71,8 +71,7 @@ ip route get 1.1.1.1
 ```
 network 192.168.10.0 broadcast 192.168.10.63 hosts 62
 mask 255.255.255.192 prefix 26
-1.1.1.1 via 172.20.0.1 dev eth0 src 172.20.7.214 uid 1000 
-    cache 
+RTNETLINK answers: Network is unreachable
 ```
 
 اللي بتثبته إن القناع هو اللي بيحول العنوان لشبكة وإن الحساب ينفع تتأكد منه وإن الجهاز بيجاوب نفس السؤال بطريقته من جدول التوجيه  

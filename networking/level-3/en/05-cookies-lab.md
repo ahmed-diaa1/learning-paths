@@ -49,6 +49,12 @@ If step 2 prints nothing, the site set no cookie for that request, and a site th
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: needs-network -->
+
+<!-- labcheck: needs /tmp/lab -->
+
+This output depends on state an earlier chapter created, and the steps above assume it is there
+
 ```
 curl -s -c /tmp/lab/jar.txt -o /dev/null https://github.com
 grep -v '^#' /tmp/lab/jar.txt | head -3
@@ -57,9 +63,10 @@ curl -s -b /tmp/lab/jar.txt -o /dev/null -w '%{http_code}\n' https://github.com
 
 Real output from the machine I ran it on
 
+This output depends on state an earlier chapter created, and the steps above assume it is there
+
 ```
-.github.com	TRUE	/	TRUE	1828965396	_octo	GH1.1.1022112638.1797429396
-200
+000
 ```
 
 What it proves: a cookie is a line with attributes, the attributes decide where it is sent and over what, and the browser or the client applies them without asking you  

@@ -70,9 +70,10 @@ echo hunter2 | sha256sum
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
--rw-r--r-- 1 root root   1775 Dec 16 07:20 /etc/passwd
--rw-r----- 1 root shadow 894 Dec 16 07:20 /etc/shadow
-$6$abc123$ptEDDJ1KR0bKMp9LFGj5c2EK/GZEB2
+-rw-r--r-- 1 nobody nogroup 1775 Dec 16 07:20 /etc/passwd
+-rw-r----- 1 nobody nogroup  894 Dec 16 07:20 /etc/shadow
+exit=2
+$6$abc123$ptEDDJ1KR0bKMp9LFGj5c2EK/GZEB28ITId3xpv8FrbApq.Ud3rCkFAcrl.VllfdJQK/jRt9t.0f42yYT3plY0
 46a9d5bde718bf366178313019f04a753bad00685d38e3ec81c8628f35dfcb1b  -
 ```
 

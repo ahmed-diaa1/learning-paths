@@ -51,7 +51,8 @@ findmnt -no TARGET,FSTYPE,OPTIONS /tmp 2>/dev/null || echo "no separate mount fo
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-/               ext4   rw,noatime,discard,prjquota
+/      ext4   ro,nosuid,nodev,noatime,discard,prjquota
+/tmp   ext4   rw,nosuid,nodev,noatime,discard,prjquota
 ```
 
 اللي بتثبته إن التركيب بيحدد الممكن للشجرة كلها وإن أوضاع الملفات بتحدد مين بس جوه اللي التركيب سمح بيه  

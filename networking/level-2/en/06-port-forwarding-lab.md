@@ -65,8 +65,15 @@ ip route | head -1
 Real output from the machine I ran it on
 
 ```
-eth0             UP             172.20.64.121/16 
-default via 172.20.0.1 dev eth0 
+tunl0@NONE       DOWN           
+gre0@NONE        DOWN           
+gretap0@NONE     DOWN           
+erspan0@NONE     DOWN           
+ip_vti0@NONE     DOWN           
+ip6_vti0@NONE    DOWN           
+sit0@NONE        DOWN           
+ip6tnl0@NONE     DOWN           
+ip6gre0@NONE     DOWN           
 ```
 
 What it proves: your machine holds a private address, it has exactly one way out, and the translation that makes a service visible from outside lives on a device that is not your machine  

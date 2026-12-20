@@ -63,10 +63,10 @@ Real output from the machine I ran it on
 kernel.randomize_va_space = 2
 kernel.kptr_restrict = 0
 0022
-/tmp
 /var/tmp
 /var/crash
 /run
+/home/sandbox/lp-base/root/tmp
 ```
 
 What it proves: hardening is a set of values you can read in one pass, each value is either what you want or a decision you now know about  

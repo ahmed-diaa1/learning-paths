@@ -44,6 +44,12 @@ grep -v '^#' /tmp/lab/cookies.txt | head -3
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: needs-network -->
+
+<!-- labcheck: needs /tmp/lab -->
+
+الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة
+
 ```
 curl -sI https://example.com | head -6
 curl -s -c /tmp/lab/cookies.txt -o /dev/null https://github.com

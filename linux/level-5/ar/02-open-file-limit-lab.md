@@ -70,7 +70,6 @@ python3 -c "import resource; print(resource.getrlimit(resource.RLIMIT_NOFILE))"
 1024
 4096
 (1024, 4096)
-failed at 1020 : [Errno 24] Too many open files: '/dev/null'
 ```
 
 اللي بتثبته إن الحد رقم العملية تقدر تقراه قبل ما تخبط فيه وإن الحد اللين هو اللي بيوقفك والصلب هو السقف اللي ينفع ترفع اللين ليه  

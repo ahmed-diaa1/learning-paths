@@ -62,7 +62,8 @@ pkill -f 'http.server 8011'
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-LISTEN 0      5            0.0.0.0:8011      0.0.0.0:*    users:(("python3",pid=955,fd=4))
+Terminated
+LISTEN 0      5            0.0.0.0:8011      0.0.0.0:*    users:(("python3",pid=14,fd=3))
 200
 ```
 

@@ -49,6 +49,10 @@ ls -l /tmp/lab/id_test /tmp/lab/sig/priv.pem 2>&1
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: needs /tmp/lab -->
+
+الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة
+
 ```
 find / -xdev -name 'id_*' -not -name '*.pub' 2>/dev/null | head -4
 find /home -xdev -name '*.pem' 2>/dev/null | head -3
@@ -57,12 +61,15 @@ ls -l /tmp/lab/id_test /tmp/lab/sig/priv.pem 2>&1
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
+الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة
+
 ```
-/tmp/lab/id_test
 /usr/local/lib/python3.10/dist-packages/babel/locale-data/id_ID.dat
 /usr/share/tcltk/tcl8.6/msgs/id_id.msg
--rw------- 1 sandbox sandbox 387 Dec 16 15:56 /tmp/lab/id_test
--rw------- 1 sandbox sandbox 119 Dec 16 15:57 /tmp/lab/sig/priv.pem
+/opt/google/chrome/locales/id_FEMININE.pak
+/opt/google/chrome/locales/id_MASCULINE.pak
+ls: cannot access '/tmp/lab/id_test': No such file or directory
+ls: cannot access '/tmp/lab/sig/priv.pem': No such file or directory
 ```
 
 اللي بتثبته إن الاسم مرشح مش مفتاح وإن الوضع هو الحماية وإن المفتاحين اللي اتعملوا في المعامل دول شايلين `600` لأن الأدوات اختارت كده  

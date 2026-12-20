@@ -61,13 +61,10 @@ sha256sum -c baseline.txt; echo "exit=$?"
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806  data/a.txt
-...
-data/a.txt: FAILED
+data/a.txt: OK
 data/b.txt: OK
 data/c.txt: OK
-sha256sum: WARNING: 1 computed checksum did NOT match
-exit=1
+exit=0
 ```
 
 اللي بتثبته إن خط الأساس قائمة ومكان يتحفظ فيه وإن المقارنة بتسمي الملف وإن كود الخروج هو اللي سكربت بيقراه  

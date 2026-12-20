@@ -83,10 +83,13 @@ dpkg -S /tmp/lab/mybin/mytool; echo "exit=$?"
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
+الناتج ده بيعتمد على الجهاز اللي اتسجل عليه فالأرقام و الأحجام و التوقيت بتختلف من جهاز لجهاز
+
 ```
 ls is /usr/bin/ls
 ls is /bin/ls
 coreutils: /bin/ls
+bash: line 14: mytool: command not found
 exit=127
 hi from mytool
 dpkg-query: no path found matching pattern /tmp/lab/mybin/mytool

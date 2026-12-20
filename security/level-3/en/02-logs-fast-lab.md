@@ -57,8 +57,10 @@ grep 'status installed' /var/log/dpkg.log | tail -1
 
 Real output from the machine I ran it on
 
+This output depends on the machine it was recorded on: the numbers, the sizes and the timing change from one host to the next
+
 ```
--rw-r--r-- 1 root root 951276 Dec 12 05:07 /var/log/dpkg.log
+-rw-r--r-- 1 nobody nogroup 951276 Dec 12 05:07 /var/log/dpkg.log
 1779
 2026-12-12 03:07:56 status installed man-db:amd64 2.10.2-1
 ```

@@ -53,6 +53,8 @@ wait $L
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 time sleep 1
 sh -c 'i=0; while [ $i -lt 300000 ]; do i=$((i+1)); done' &

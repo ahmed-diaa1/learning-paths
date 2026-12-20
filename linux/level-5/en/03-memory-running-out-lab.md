@@ -53,6 +53,8 @@ If `avg300` in step 3 is above zero while the memory figures look comfortable, s
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 grep -E '^(MemTotal|MemAvailable)' /proc/meminfo
 sleep 60 & S=$!; cat /proc/$S/oom_score_adj; kill $S
@@ -61,12 +63,14 @@ cat /proc/pressure/memory
 
 Real output from the machine I ran it on
 
+This output depends on the machine it was recorded on: the numbers, the sizes and the timing change from one host to the next
+
 ```
-MemTotal:        2041292 kB
-MemAvailable:    1773876 kB
+MemTotal:        2040788 kB
+MemAvailable:    1628512 kB
 0
-some avg10=0.00 avg60=0.00 avg300=0.00 total=0
-full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=4602
+full avg10=0.00 avg60=0.00 avg300=0.00 total=12
 ```
 
 What it proves: available memory is a prediction and pressure is a measurement of waiting, and `oom_score_adj` is the one number a person sets to decide who is protected  

@@ -51,6 +51,12 @@ grep -iE 'content-length|content-type' /tmp/lab/req2.txt
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: needs-network -->
+
+<!-- labcheck: needs /tmp/lab -->
+
+الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة
+
 ```
 timeout 5 nc -l -p 8042 > /tmp/lab/req2.txt &
 sleep 1

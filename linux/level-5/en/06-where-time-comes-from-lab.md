@@ -59,6 +59,8 @@ If your two lines agree, the shell is reading the zone from the file, and that i
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 date; date -u
 cat /proc/uptime
@@ -69,10 +71,10 @@ cat /etc/timezone; date +%Z
 Real output from the machine I ran it on
 
 ```
-Wed Dec 16 10:57:01 EET 2026
-Wed Dec 16 08:57:01 UTC 2026
-1169.98 1261.24
-btime 1797410251
+Sun Dec 20 22:05:54 EET 2026
+Sun Dec 20 20:05:54 UTC 2026
+107.57 48.13
+btime 1797797047
 Etc/UTC
 EET
 ```

@@ -44,6 +44,12 @@ If step 1 shows no security headers at all, that is the finding, and the chapter
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: needs-network -->
+
+<!-- labcheck: needs /tmp/lab -->
+
+This output depends on state an earlier chapter created, and the steps above assume it is there
+
 ```
 curl -sI https://example.com | head -6
 curl -s -c /tmp/lab/cookies.txt -o /dev/null https://github.com

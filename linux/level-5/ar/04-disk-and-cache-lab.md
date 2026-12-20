@@ -55,6 +55,10 @@ rm -f /tmp/lab/cache.bin /tmp/lab/direct.bin
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: needs /tmp/lab -->
+
+الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة
+
 ```
 time dd if=/dev/zero of=/tmp/lab/cache.bin bs=1M count=64
 time dd if=/dev/zero of=/tmp/lab/direct.bin bs=1M count=64 oflag=direct
@@ -63,20 +67,28 @@ grep -E '^(nr_dirty|nr_writeback|pgpgout)' /proc/vmstat
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
-```
-67108864 bytes (67 MB, 64 MiB) copied, 0.0160115 s, 4.2 GB/s
+الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة
 
-real	0m0.017s
+```
+64+0 records in
+64+0 records out
+67108864 bytes (67 MB, 64 MiB) copied, 0.0334482 s, 2.0 GB/s
+
+real	0m0.036s
 user	0m0.000s
 sys	0m0.017s
-67108864 bytes (67 MB, 64 MiB) copied, 0.0388249 s, 1.7 GB/s
+64+0 records in
+64+0 records out
+67108864 bytes (67 MB, 64 MiB) copied, 0.0454294 s, 1.5 GB/s
 
-real	0m0.040s
+real	0m0.047s
 user	0m0.000s
-sys	0m0.006s
-nr_dirty 5
-nr_writeback 1
-pgpgout 153104
+sys	0m0.009s
+nr_dirty 32909
+nr_writeback 0
+nr_dirty_threshold 75515
+nr_dirty_background_threshold 37711
+pgpgout 736760
 ```
 
 اللي بتثبته إن الكتابة السريعة كلام عن الكاش وإن نفس البايتات بتاخد مرتين ونص لما لازم تنزل على القرص وإن العدادات بتقول لسه ما نزلش قد إيه  

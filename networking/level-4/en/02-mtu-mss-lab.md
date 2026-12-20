@@ -59,8 +59,8 @@ ip link show eth0 | grep -o 'mtu [0-9]*' | awk '{printf "mtu=%s mss=%s\n", $2, $
 Real output from the machine I ran it on
 
 ```
-2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
-mtu=1500 mss=1460
+Device "eth0" does not exist.
+Device "eth0" does not exist.
 ```
 
 What it proves: the MTU is a property of the interface, the MSS is derived from it by subtracting the headers, and the proof needs a packet that is allowed to fail rather than silently fragment  

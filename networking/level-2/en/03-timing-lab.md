@@ -43,14 +43,18 @@ If your `dns` is the largest number, the name is your problem and nothing after 
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 curl -s -o /dev/null -w 'dns=%{time_namelookup} connect=%{time_connect} tls=%{time_appconnect} first=%{time_starttransfer} total=%{time_total}\n' https://example.com/
 ```
 
 Real output from the machine I ran it on
 
+This output depends on the machine it was recorded on: the numbers, the sizes and the timing change from one host to the next
+
 ```
-dns=0.000831 connect=0.006188 tls=0.043840 first=0.056371 total=0.056422
+dns=0.000000 connect=0.000000 tls=0.000000 first=0.000000 total=0.000044
 ```
 
 What it proves: a slow page is a sum of named parts, each part belongs to a different layer, and the largest gap tells you which layer to look at  

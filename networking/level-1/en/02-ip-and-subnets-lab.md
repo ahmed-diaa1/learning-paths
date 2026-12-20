@@ -71,8 +71,7 @@ Real output from the machine I ran it on
 ```
 network 192.168.10.0 broadcast 192.168.10.63 hosts 62
 mask 255.255.255.192 prefix 26
-1.1.1.1 via 172.20.0.1 dev eth0 src 172.20.7.214 uid 1000 
-    cache 
+RTNETLINK answers: Network is unreachable
 ```
 
 What it proves: the mask is what turns an address into a network, the arithmetic is checkable, and the machine answers the same question its own way through the routing table  

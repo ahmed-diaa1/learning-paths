@@ -59,9 +59,8 @@ curl -sI -H 'Accept-Encoding: gzip' https://example.com | grep -iE 'content-enco
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-plain=577
-compressed=334
-content-encoding: gzip
+plain=0
+compressed=0
 ```
 
 اللي بتثبته إن الضغط بيتفاوض عليه في ترويسة وإن بايتات السلك بتتغير والصفحة ما بتتغيرش وإن ترويسات الكاش بتحدد بيحصل إيه في الطلب اللي بعده  

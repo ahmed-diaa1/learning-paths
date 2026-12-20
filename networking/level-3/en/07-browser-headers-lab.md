@@ -55,6 +55,12 @@ If step 2 prints nothing, the listener was not ready when the request arrived; t
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: needs-network -->
+
+<!-- labcheck: needs /tmp/lab -->
+
+This output depends on state an earlier chapter created, and the steps above assume it is there
+
 ```
 timeout 5 nc -l -p 8041 > /tmp/lab/req.txt &
 sleep 1

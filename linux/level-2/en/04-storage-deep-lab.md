@@ -53,6 +53,8 @@ If step 1 shows `ro` on a mount you expected to write to, that option is the rea
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 findmnt -no TARGET,FSTYPE,OPTIONS / /tmp 2>/dev/null | head -4
 df -h /tmp | tail -1; df -i /tmp | tail -1
@@ -62,15 +64,14 @@ iostat -x 2>/dev/null | head -6
 Real output from the machine I ran it on
 
 ```
-/               ext4   rw,noatime,discard,prjquota
-/dev/root       504G  8.0G  497G   2% /
-/dev/root      33554432 174129 33380303   1% /
-Linux 7.3.4 (modal) 	12/16/26 	_x86_64_	(1 CPU)
+/dev/root       504G  8.7G  496G   2% /tmp
+/dev/root      33554432 183467 33370965    1% /tmp
+Linux 7.3.4 (modal) 	12/20/26 	_x86_64_	(1 CPU)
 
 avg-cpu:  %user   %nice %system %iowait  %steal   %idle
-           0.18    0.00    0.22    0.39    0.07   99.14
+          27.94    0.00   24.87    0.80    0.02   46.37
 
-Device            r/s     rkB/s     rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s     wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s     drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
 ```
 
 What it proves: the mount decides what is allowed on the whole tree before any file permission is consulted, and the counters tell you whether the disk is working or waiting  

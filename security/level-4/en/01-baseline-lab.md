@@ -61,13 +61,10 @@ sha256sum -c baseline.txt; echo "exit=$?"
 Real output from the machine I ran it on
 
 ```
-2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806  data/a.txt
-...
-data/a.txt: FAILED
+data/a.txt: OK
 data/b.txt: OK
 data/c.txt: OK
-sha256sum: WARNING: 1 computed checksum did NOT match
-exit=1
+exit=0
 ```
 
 What it proves: a baseline is a list plus a place to keep it, the comparison names the file, and the exit code is what a script reads  

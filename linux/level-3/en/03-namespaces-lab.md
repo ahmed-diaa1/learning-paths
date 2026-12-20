@@ -50,6 +50,8 @@ If step 2 fails with `Operation not permitted`, user namespaces are disabled on 
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 ls -l /proc/self/ns | head -6
 unshare -Urn sh -c 'ls -l /proc/self/ns | head -4; ip -br link'
@@ -59,19 +61,25 @@ Real output from the machine I ran it on
 
 ```
 total 0
-lrwxrwxrwx 1 sandbox sandbox 0 Dec 16 10:51 cgroup -> cgroup:[4026531835]
-lrwxrwxrwx 1 sandbox sandbox 0 Dec 16 10:51 ipc -> ipc:[4026531839]
-lrwxrwxrwx 1 sandbox sandbox 0 Dec 16 10:51 mnt -> mnt:[4026531832]
-lrwxrwxrwx 1 sandbox sandbox 0 Dec 16 10:51 net -> net:[4026531833]
-lrwxrwxrwx 1 sandbox sandbox 0 Dec 16 10:51 pid -> pid:[4026531836]
+lrwxrwxrwx 1 sandbox sandbox 0 Dec 20 22:05 cgroup -> cgroup:[4026533148]
+lrwxrwxrwx 1 sandbox sandbox 0 Dec 20 22:05 ipc -> ipc:[4026533131]
+lrwxrwxrwx 1 sandbox sandbox 0 Dec 20 22:05 mnt -> mnt:[4026533129]
+lrwxrwxrwx 1 sandbox sandbox 0 Dec 20 22:05 net -> net:[4026533396]
+lrwxrwxrwx 1 sandbox sandbox 0 Dec 20 22:05 pid -> pid:[4026533133]
 total 0
-lrwxrwxrwx 1 root root 0 Dec 16 10:51 cgroup -> cgroup:[4026531835]
-lrwxrwxrwx 1 root root 0 Dec 16 10:51 ipc -> ipc:[4026531839]
-lrwxrwxrwx 1 root root 0 Dec 16 10:51 mnt -> mnt:[4026531832]
+lrwxrwxrwx 1 root root 0 Dec 20 22:05 cgroup -> cgroup:[4026533148]
+lrwxrwxrwx 1 root root 0 Dec 20 22:05 ipc -> ipc:[4026533131]
+lrwxrwxrwx 1 root root 0 Dec 20 22:05 mnt -> mnt:[4026533129]
 lo               DOWN           00:00:00:00:00:00 <LOOPBACK> 
 tunl0@NONE       DOWN           0.0.0.0 <NOARP> 
-gre0@NONE       DOWN           0.0.0.0 <NOARP> 
-gretap0@NONE    DOWN           00:00:00:00:00:00 <BROADCAST,MULTICAST> 
+gre0@NONE        DOWN           0.0.0.0 <NOARP> 
+gretap0@NONE     DOWN           00:00:00:00:00:00 <BROADCAST,MULTICAST> 
+erspan0@NONE     DOWN           00:00:00:00:00:00 <BROADCAST,MULTICAST> 
+ip_vti0@NONE     DOWN           0.0.0.0 <NOARP> 
+ip6_vti0@NONE    DOWN           :: <NOARP> 
+sit0@NONE        DOWN           0.0.0.0 <NOARP> 
+ip6tnl0@NONE     DOWN           :: <NOARP> 
+ip6gre0@NONE     DOWN           :: <NOARP> 
 ```
 
 What it proves: a container is namespaces on one kernel, the numbers are the identity, and the inside can differ completely while the kernel stays the same  

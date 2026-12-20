@@ -94,6 +94,10 @@ If step 4 does not print the parameter error, your shell is not running the scri
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: needs /tmp/lab -->
+
+This output depends on state an earlier chapter created, and the steps above assume it is there
+
 ```
 ./count.sh /tmp/lab/access.log; echo "exit=$?"
 ./count.sh /tmp/lab/missing.log; echo "exit=$?"

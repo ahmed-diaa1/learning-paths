@@ -51,6 +51,10 @@ If step 2 prints no number 3, the `exec` failed, and the usual cause is a direct
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: needs /tmp/lab -->
+
+This output depends on state an earlier chapter created, and the steps above assume it is there
+
 ```
 sh -c 'exec 3> /tmp/lab/out.txt; ls -l /proc/self/fd'
 ulimit -n; ulimit -Hn
@@ -58,13 +62,15 @@ ulimit -n; ulimit -Hn
 
 Real output from the machine I ran it on
 
+This output depends on state an earlier chapter created, and the steps above assume it is there
+
 ```
 total 0
-lr-x------ 1 sandbox sandbox 64 Dec 16 10:48 0 -> /dev/null
-l-wx------ 1 sandbox sandbox 64 Dec 16 10:48 1 -> pipe:[12662]
-l-wx------ 1 sandbox sandbox 64 Dec 16 10:48 2 -> pipe:[12662]
-l-wx------ 1 sandbox sandbox 64 Dec 16 10:48 3 -> /tmp/lab/out.txt
-lr-x------ 1 sandbox sandbox 64 Dec 16 10:48 4 -> /proc/2046/fd
+lr-x------ 1 sandbox sandbox 64 Dec 20 22:09 0 -> pipe:[283814]
+l-wx------ 1 sandbox sandbox 64 Dec 20 22:09 1 -> pipe:[283815]
+l-wx------ 1 sandbox sandbox 64 Dec 20 22:09 2 -> pipe:[283815]
+l-wx------ 1 sandbox sandbox 64 Dec 20 22:09 3 -> /tmp/lab/out.txt
+lr-x------ 1 sandbox sandbox 64 Dec 20 22:09 4 -> /proc/9/fd
 1024
 4096
 ```

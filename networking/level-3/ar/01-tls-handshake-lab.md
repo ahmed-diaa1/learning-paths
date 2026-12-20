@@ -49,6 +49,8 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: needs-network -->
+
 ```
 openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | grep -E '^New,|Server Temp Key|subject=' | head -3
 ```

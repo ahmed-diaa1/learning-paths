@@ -67,11 +67,23 @@ curl -sS -m 3 http://10.255.255.1/; echo "exit=$?"
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 11441
-getent exit=2
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for nonexistent-xyz-12345.example failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for nonexistent-xyz-12345.example failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for nonexistent-xyz-12345.example failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for nonexistent-xyz-12345.example failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for nonexistent-xyz-12345.example failed: network unreachable.
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for nonexistent-xyz-12345.example failed: network unreachable.
+;; UDP setup with 8.8.8.8#53(8.8.8.8) for nonexistent-xyz-12345.example failed: network unreachable.
+;; no servers could be reached
+exit=2
 curl: (7) Failed to connect to 127.0.0.1 port 9999 after 0 ms: Connection refused
 exit=7
-curl: (28) Connection timed out after 3000 milliseconds
+curl: (7) Couldn't connect to server
+exit=7
 ```
 
 اللي بتثبته إن نص الخطأ وكود الخروج بيسمّوا الطبقة وإن المرفوض والساكت نتيجتين مختلفتين وإن الساكت هو الوحيد اللي الوقت فيه هو الدليل  

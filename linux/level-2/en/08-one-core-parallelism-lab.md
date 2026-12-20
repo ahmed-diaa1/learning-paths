@@ -49,6 +49,8 @@ If the parallel run is much faster on a one processor machine, the loop is so sh
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 nproc
 time (for i in 1 2 3 4; do sh -c 'i=0; while [ $i -lt 150000 ]; do i=$((i+1)); done'; done)
@@ -59,12 +61,14 @@ Real output from the machine I ran it on
 
 ```
 1
-real	0m0.463s
-user	0m0.458s
-sys	0m0.004s
-real	0m0.464s
-user	0m0.458s
-sys	0m0.004s
+
+real	0m2.354s
+user	0m0.760s
+sys	0m0.000s
+
+real	0m2.036s
+user	0m0.760s
+sys	0m0.008s
 ```
 
 What it proves: concurrency is not speed, four jobs on one processor finish in the same total time as one after another, and only more processors or less work changes that  

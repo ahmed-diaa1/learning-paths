@@ -43,15 +43,19 @@ curl -s -o /dev/null -w 'connects=%{num_connects} total=%{time_total}\n' https:/
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 curl -s -o /dev/null -o /dev/null -w 'connects=%{num_connects} total=%{time_total}\n' https://example.com/ https://example.com/
 ```
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
+الناتج ده بيعتمد على الجهاز اللي اتسجل عليه فالأرقام و الأحجام و التوقيت بتختلف من جهاز لجهاز
+
 ```
-connects=1 total=0.054270
-connects=0 total=0.010288
+connects=0 total=0.000036
+connects=0 total=0.000027
 ```
 
 اللي بتثبته إن الاتصال مورد ينفع يتعاد استخدامه وإن المصافحة تكلفة حقيقية بتتدفع مرة وإن عدد الاتصالات الجديدة هو الرقم اللي بيوري هل إعادة الاستخدام حصلت  

@@ -43,6 +43,8 @@ To see the flag for real you need a server you control that returns a large answ
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: needs-network -->
+
 ```
 dig +bufsize=512 +ignore example.com | grep -E 'flags:' | head -1
 dig +bufsize=512 example.com | grep -E 'EDNS' | head -1

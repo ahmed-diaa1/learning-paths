@@ -58,8 +58,28 @@ dig +short @1.1.1.1 example.com A
 Real output from the machine I ran it on
 
 ```
-172.66.147.243
-104.20.23.154
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; UDP setup with 8.8.8.8#53(8.8.8.8) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; no servers could be reached
 ```
 
 What it proves: a name maps to a set, the order is decided by whoever answers, and the cache time is the number that decides how long a wrong answer can persist  

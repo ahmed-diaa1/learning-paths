@@ -42,6 +42,8 @@ time (for i in 1 2 3 4 5; do curl -s -o /dev/null https://example.com/ & done; w
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 time (for i in 1 2 3 4 5; do curl -s -o /dev/null https://example.com/; done)
 time (for i in 1 2 3 4 5; do curl -s -o /dev/null https://example.com/ & done; wait)
@@ -50,12 +52,13 @@ time (for i in 1 2 3 4 5; do curl -s -o /dev/null https://example.com/ & done; w
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-real	0m0.303s
-user	0m0.169s
-sys	0m0.019s
-real	0m0.215s
-user	0m0.172s
-sys	0m0.020s
+real	0m0.105s
+user	0m0.023s
+sys	0m0.000s
+
+real	0m0.049s
+user	0m0.015s
+sys	0m0.006s
 ```
 
 اللي بتثبته إن التزامن هنا انتظارات متداخلة وإن ساعة الحيط هي اللي انسان بيحس بيها وإن أرقام المعالج ما بتتحركش لأن مفيش حاجة كانت بتحسب  

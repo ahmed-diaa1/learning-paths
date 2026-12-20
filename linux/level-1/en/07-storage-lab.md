@@ -75,6 +75,10 @@ If `df` does not move in step 2, your `/tmp` may be a memory filesystem, and the
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: needs /tmp/lab -->
+
+This output depends on state an earlier chapter created, and the steps above assume it is there
+
 ```
 df -h /tmp | tail -1; df -i /tmp | tail -1
 fallocate -l 200M /tmp/lab/big.bin && du -sh /tmp/lab/big.bin && df -h /tmp | tail -1

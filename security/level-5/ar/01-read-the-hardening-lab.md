@@ -63,10 +63,10 @@ find / -xdev -type d -perm -0002 2>/dev/null | head -4
 kernel.randomize_va_space = 2
 kernel.kptr_restrict = 0
 0022
-/tmp
 /var/tmp
 /var/crash
 /run
+/home/sandbox/lp-base/root/tmp
 ```
 
 اللي بتثبته إن التقوية مجموعة قيم تقدر تقراها في مرة واحدة وإن كل قيمة إما اللي انت عايزه أو قرار انت بقيت عارفه  

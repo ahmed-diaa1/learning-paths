@@ -58,9 +58,7 @@ ip route get 8.8.8.8
 Real output from the machine I ran it on
 
 ```
-default via 172.20.0.1 dev eth0 
-172.20.0.0/16 dev eth0 proto kernel scope link src 172.20.64.121 
-8.8.8.8 via 172.20.0.1 dev eth0 src 172.20.64.121 uid 1000 
+RTNETLINK answers: Network is unreachable
 ```
 
 What it proves: routing is a lookup that happens before anything is sent, a destination on your own link needs no gateway, and the source address is chosen by the kernel from the route  

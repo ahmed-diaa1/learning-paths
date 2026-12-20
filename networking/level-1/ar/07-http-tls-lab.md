@@ -49,6 +49,8 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: needs-network -->
+
 ```
 curl -sI https://example.com | head -5
 openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | grep -E 'subject=|issuer=|Protocol|Cipher' | head -4

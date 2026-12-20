@@ -67,8 +67,8 @@ Real output from the machine I ran it on
 7.3.4
 x86_64
 1
-model name	: Intel(R) Xeon(R) 6975P-C
-rw,noatime,discard,prjquota
+model name	: Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz
+ro,nosuid,nodev,noatime,discard,prjquota
 ```
 
 What it proves: the version, the architecture, the processor count and the mount options are all facts the kernel publishes, not things you infer  

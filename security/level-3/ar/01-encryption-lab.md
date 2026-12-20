@@ -52,6 +52,8 @@ openssl enc -d -aes-256-cbc -pbkdf2 -in enc.bin -pass pass:wrong 2>&1 | head -2
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 openssl enc -aes-256-cbc -pbkdf2 -salt -in plain.txt -out enc.bin -pass pass:hunter2
 openssl enc -d -aes-256-cbc -pbkdf2 -in enc.bin -pass pass:hunter2
@@ -60,10 +62,12 @@ openssl enc -d -aes-256-cbc -pbkdf2 -in enc.bin -pass pass:wrong 2>&1 | head -2
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
+الناتج ده بيعتمد على الجهاز اللي اتسجل عليه فالأرقام و الأحجام و التوقيت بتختلف من جهاز لجهاز
+
 ```
 secret line
 bad decrypt
-80BB5B1FE97F0000:error:1C800064:Provider routines:ossl_cipher_unpadblock:bad decrypt:../providers/implementations/ciphers/ciphercommon_block.c:129:
+80EB80A8267F0000:error:1C800064:Provider routines:ossl_cipher_unpadblock:bad decrypt:../providers/implementations/ciphers/ciphercommon_block.c:124:
 ```
 
 اللي بتثبته إن النص المشفر أطول من العادي بالتصميم وإن كلمة المرور الصح بترجع نفس البايتات وإن الغلط بتتكشف بفحص الحشو مش بمعرفة كلمة المرور  

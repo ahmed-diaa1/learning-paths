@@ -43,14 +43,18 @@ for i in 1 2 3 4 5; do curl -s -o /dev/null -w '%{time_total}\n' https://example
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 for i in 1 2 3 4 5; do curl -s -o /dev/null -w '%{time_total}\n' https://example.com/; done | sort -n | awk '{a[NR]=$1} END {printf "worst=%s median=%s\n", a[NR], a[int((NR+1)/2)]}'
 ```
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
+الناتج ده بيعتمد على الجهاز اللي اتسجل عليه فالأرقام و الأحجام و التوقيت بتختلف من جهاز لجهاز
+
 ```
-worst=0.055488 median=0.054278
+worst=0.000051 median=0.000044
 ```
 
 اللي بتثبته إن القياس الواحد حكاية وخمسة بيدوك وسط وأسوأ وإن أول واحد فيهم مش اللي تنقله  

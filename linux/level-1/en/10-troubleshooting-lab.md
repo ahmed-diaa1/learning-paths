@@ -94,8 +94,8 @@ python3 svc.py & sleep 1; ss -ltn | grep 18080
 Real output from the machine I ran it on
 
 ```
-LISTEN 0      5          127.0.0.1:18080      0.0.0.0:*    users:(("python3",pid=1810,fd=4))
-svc exit=1
+LISTEN 0      5          127.0.0.1:18080      0.0.0.0:*    users:(("python3",pid=15,fd=3))
+exit=1
 Traceback (most recent call last):
   File "/tmp/lab/svc/svc.py", line 3, in <module>
     s.bind(("127.0.0.1", 18080))

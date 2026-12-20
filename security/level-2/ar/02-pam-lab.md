@@ -67,6 +67,7 @@ common-auth
 auth	[success=1 default=ignore]	pam_unix.so nullok
 auth	requisite			pam_deny.so
 auth	required			pam_permit.so
+4
 ```
 
 اللي بتثبته إن قرار الدخول قائمة وحدات بتتطبق بالترتيب وإن حقل التحكم بيحدد بيحصل إيه عند النجاح والفشل وإن السياسة بيانات تقدر تقراها  

@@ -43,14 +43,18 @@ If your first number is not the largest, your resolver or your client kept a con
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 for i in 1 2 3 4 5; do curl -s -o /dev/null -w '%{time_total}\n' https://example.com/; done | sort -n | awk '{a[NR]=$1} END {printf "worst=%s median=%s\n", a[NR], a[int((NR+1)/2)]}'
 ```
 
 Real output from the machine I ran it on
 
+This output depends on the machine it was recorded on: the numbers, the sizes and the timing change from one host to the next
+
 ```
-worst=0.055488 median=0.054278
+worst=0.000049 median=0.000046
 ```
 
 What it proves: a measurement is a sample, five samples give a middle and a worst, and the reduction is a command rather than a feeling  

@@ -62,6 +62,8 @@ If your two scores are identical, your kernel was built without the memory part 
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 sleep 60 & S=$!
 cat /proc/$S/oom_score; cat /proc/$S/oom_score_adj; grep VmRSS /proc/$S/status
@@ -81,9 +83,10 @@ Real output from the machine I ran it on
 ```
 666
 0
-VmRSS:	    1676 kB
+VmRSS:	    2020 kB
+allocated
 736
-VmRSS:	  213116 kB
+VmRSS:	  213204 kB
 ```
 
 What it proves: the kernel scores every process before it needs to, the score grows with memory, and `oom_score_adj` is the number a person can set to protect a service  

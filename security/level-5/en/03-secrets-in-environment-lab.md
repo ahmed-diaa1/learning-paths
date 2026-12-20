@@ -51,6 +51,8 @@ If step 1 prints nothing, your shell is not passing the variable down, which is 
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 MY_TOKEN=abc123 sh -c 'tr "\0" "\n" < /proc/$$/environ | grep MY_TOKEN'
 sh -c 'MY_SECRET=xyz tr "\0" "\n" < /proc/$$/environ | grep -c MY_SECRET'
@@ -59,10 +61,12 @@ ls -l /proc/self/environ
 
 Real output from the machine I ran it on
 
+This output depends on the machine it was recorded on: the numbers, the sizes and the timing change from one host to the next
+
 ```
 MY_TOKEN=abc123
 0
--r-------- 1 sandbox sandbox 0 Dec 16 15:58 /proc/self/environ
+-r-------- 1 sandbox sandbox 0 Dec 20 22:06 /proc/self/environ
 ```
 
 What it proves: the environment is a file any process of yours can read, a variable set for one command lives only there, and the file's mode is the only boundary  

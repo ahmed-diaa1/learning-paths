@@ -69,12 +69,8 @@ ssh-keygen -l -f /tmp/lab/ssh/id_test.pub
 
 ```
 Generating public/private ed25519 key pair.
-Your identification has been saved in /tmp/lab/id_test
-Your public key has been saved in /tmp/lab/id_test.pub
-The key fingerprint is:
--rw------- 1 sandbox sandbox 387 Dec 16 15:56 /tmp/lab/id_test
--rw-r--r-- 1 sandbox sandbox  85 Dec 16 15:56 /tmp/lab/id_test.pub
-256 SHA256:hI3fbn1mN4ojnIAaIY6Jbfrwj9hpfVjOgO0jEMdI+3I lab (ED25519)
+/tmp/lab/ssh/id_test already exists.
+Overwrite (y/n)? 
 ```
 
 اللي بتثبته إن المفتاح الخاص هو السر ووضعه هو الوحيد بينه وبين أي حساب تاني على الجهاز وإن العام بيطلع للناس وإن البصمة اسم قصير للنص العام  

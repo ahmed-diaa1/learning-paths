@@ -81,10 +81,11 @@ uid=1000(sandbox) gid=1000(sandbox) groups=1000(sandbox)
 sandbox
 sandbox
 sudo:x:27:
--rw-r----- 1 root shadow 894 Dec 16 07:20 /etc/shadow
+-rw-r----- 1 nobody nogroup 894 Dec 16 07:20 /etc/shadow
+sudo: /etc/sudo.conf is owned by uid 65534, should be 0
 sudo: The "no new privileges" flag is set, which prevents sudo from running as root.
 sudo: If sudo is running in a container, you may need to adjust the container configuration to disable the flag.
-sudo exit=1
+exit=1
 ```
 
 اللي بتثبته إن هويتك رقم واسم وإن الصلاحية مجموعة وإن ملف البصمات مقفول عليك وإن sudo برنامج ليه قواعد مش سحر  

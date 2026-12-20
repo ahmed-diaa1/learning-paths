@@ -58,9 +58,10 @@ awk '/^Tcp:/ {if (++n==1) {for(i=2;i<=NF;i++) h[i]=$i} else {for(i=2;i<=NF;i++) 
 Real output from the machine I ran it on
 
 ```
-ActiveOpens=25
-InSegs=262
-RetransSegs=5
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ActiveOpens=0
+InSegs=0
+RetransSegs=0
 ```
 
 What it proves: two families of counters describe two layers, both are cumulative, and only the difference between two readings means anything  

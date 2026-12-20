@@ -43,6 +43,8 @@ dig +bufsize=512 example.com | grep -E 'EDNS' | head -1
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: needs-network -->
+
 ```
 dig +bufsize=512 +ignore example.com | grep -E 'flags:' | head -1
 dig +bufsize=512 example.com | grep -E 'EDNS' | head -1

@@ -48,6 +48,8 @@ If step 2 shows a certificate for a completely different site, you have found a 
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: needs-network -->
+
 ```
 openssl s_client -connect 104.20.23.154:443 -servername wrong.example.com </dev/null 2>/dev/null | grep -E 'subject=|issuer=' | head -2
 curl -sI --resolve example.com:443:104.20.23.154 https://example.com/ | head -2

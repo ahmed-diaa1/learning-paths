@@ -57,6 +57,8 @@ journalctl -n 2 2>&1 | head -2
 
 Real output from the machine I ran it on
 
+This output depends on the machine it was recorded on: the numbers, the sizes and the timing change from one host to the next
+
 ```
 alternatives.log
 apt
@@ -64,7 +66,7 @@ bootstrap.log
 btmp
 dpkg.log
 faillog
-951276 /var/log/dpkg.log
+13274 /var/log/dpkg.log
 No journal files were found.
 -- No entries --
 ```

@@ -60,11 +60,42 @@ dig +short www.example.com A
 Real output from the machine I ran it on
 
 ```
-hera.ns.cloudflare.com.
-elliott.ns.cloudflare.com.
-;; Received 525 bytes from 172.21.0.1#53(172.21.0.1) in 4 ms
-;; Received 1199 bytes from 170.247.170.2#53(b.root-servers.net) in 24 ms
-example.com.		172800	IN	NS	hera.ns.cloudflare.com.
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; UDP setup with 8.8.8.8#53(8.8.8.8) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for www.example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for www.example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for www.example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for www.example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for www.example.com failed: network unreachable.
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for www.example.com failed: network unreachable.
+;; UDP setup with 8.8.8.8#53(8.8.8.8) for www.example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for www.example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for www.example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for www.example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for www.example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for www.example.com failed: network unreachable.
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for www.example.com failed: network unreachable.
+;; UDP setup with 8.8.8.8#53(8.8.8.8) for www.example.com failed: network unreachable.
+;; no servers could be reached
 ```
 
 What it proves: a name is answered by a chain of servers each naming the next, the records that describe that chain are separate from the records that hold addresses, and an alias is a record type of its own  

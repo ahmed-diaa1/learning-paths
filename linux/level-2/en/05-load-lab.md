@@ -50,6 +50,8 @@ If `strace` is not installed, `vmstat` alone still answers the question the chap
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 cat /proc/loadavg; nproc
 vmstat 1 3 | tail -3
@@ -59,14 +61,15 @@ strace -c -f sh -c 'ls /tmp > /dev/null' 2>&1 | tail -4
 Real output from the machine I ran it on
 
 ```
-0.14 0.05 0.02 1/79
+1.66 0.60 0.21 9/518 12
 1
- 0  0      0 1677392  70004 215268    0    0   335    25  146  172  0  0 99  0  0
- 0  0      0 1677392  70004 215276    0    0     0     0  109  112  0  0 100  0  0
- 0  0      0 1677392  70012 215268    0    0     0   332  116  129  0  0 100  0  0
+ 9  0      0 1300124 153636 449424    0    0  2668   107 6194 15557 29 24 45  1  0
+ 5  0      0 1300124 153636 449424    0    0     0    28 1855 1649 99  1  0  0  0
+ 3  0      0 1300124 153636 449424    0    0     0     0 1278 1788 98  2  0  0  0
+  0.00    0.000000           0         1           statx
   0.00    0.000000           0         2           rseq
 ------ ----------- ----------- --------- --------- ----------------
-100.00    0.000000           0       152        18 total
+100.00    0.000096           0       215        27 total
 ```
 
 What it proves: load is a count of work, `r` and `b` and `wa` say what kind of work, and the system call count says what a command really did  

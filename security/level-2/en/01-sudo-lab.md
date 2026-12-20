@@ -59,11 +59,13 @@ id; getent group sudo
 Real output from the machine I ran it on
 
 ```
--r--r----- 1 root root 1671 Aug  3  2022 /etc/sudoers
+-r--r----- 1 nobody nogroup 1671 Aug  3  2022 /etc/sudoers
 
 /etc/sudoers.d:
+total 4
+-r--r----- 1 nobody nogroup 1096 Aug  3  2022 README
+sudo: /etc/sudo.conf is owned by uid 65534, should be 0
 sudo: The "no new privileges" flag is set, which prevents sudo from running as root.
-sudo: If sudo is running in a container, you may need to adjust the container configuration to disable the flag.
 uid=1000(sandbox) gid=1000(sandbox) groups=1000(sandbox)
 sudo:x:27:
 ```

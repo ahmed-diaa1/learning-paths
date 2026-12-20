@@ -52,6 +52,8 @@ That is the chapter's first lesson, and the second one is in the pressure file, 
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 cat /proc/self/cgroup
 ls /sys/fs/cgroup | head -6
@@ -59,6 +61,8 @@ cat /sys/fs/cgroup/memory.pressure
 ```
 
 Real output from the machine I ran it on
+
+This output depends on the machine it was recorded on: the numbers, the sizes and the timing change from one host to the next
 
 ```
 0::/
@@ -68,8 +72,8 @@ cgroup.max.descendants
 cgroup.pressure
 cgroup.procs
 cgroup.stat
-some avg10=0.00 avg60=0.00 avg300=0.00 total=0
-full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=4602
+full avg10=0.00 avg60=0.00 avg300=0.00 total=12
 ```
 
 What it proves: the cgroup is a directory tree of permissions over resources, the files that exist tell you what is being metered, and a missing file is itself an answer  

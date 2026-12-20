@@ -71,6 +71,8 @@ That is why you check step 4 before you kill, on every machine that has no servi
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 setsid sh /tmp/lab/svc.sh &
 echo $! > /tmp/lab/svc.pid
@@ -85,16 +87,18 @@ ls /proc/$(cat /tmp/lab/svc.pid)
 
 Real output from the machine I ran it on
 
+This output depends on the machine it was recorded on: the numbers, the sizes and the timing change from one host to the next
+
 ```
-   PID   PPID CMD
-  2024   2022 sh /tmp/lab/svc.sh
-10:48:09
-10:48:10
-10:48:11
+    PID    PPID CMD
+     21       2 sh /tmp/lab/svc.sh
+22:06:06
+22:06:07
+22:06:09
 sh /tmp/lab/svc.sh 
-   PID TTY          TIME CMD
+    PID TTY          TIME CMD
 exit=1
-ls: cannot access '/proc/2024': No such file or directory
+ls: cannot access '/proc/21': No such file or directory
 ```
 
 What it proves: a service is a process that does not need a terminal, a pid file is a note to yourself and not proof, and `proc` is how you check the note  

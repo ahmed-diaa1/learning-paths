@@ -64,6 +64,8 @@ kill $S
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 sleep 30 &
 S=$!
@@ -76,10 +78,12 @@ kill $S
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
+الناتج ده بيعتمد على الجهاز اللي اتسجل عليه فالأرقام و الأحجام و التوقيت بتختلف من جهاز لجهاز
+
 ```
-lrwxrwxrwx 1 sandbox sandbox 0 Dec 16 10:57 /proc/2707/exe -> /usr/bin/sleep
-565390af2000-565390af4000 r--p 00000000 fe:00 4809                       /usr/bin/sleep
-565390af4000-565390af8000 r-xp 00002000 fe:00 4809                       /usr/bin/sleep
+lrwxrwxrwx 1 sandbox sandbox 0 Dec 20 22:06 /proc/8/exe -> /usr/bin/sleep
+55a87c648000-55a87c64a000 r--p 00000000 fe:00 15073                      /usr/bin/sleep
+55a87c64a000-55a87c64e000 r-xp 00002000 fe:00 15073                      /usr/bin/sleep
 rchar: 4208
 wchar: 0
 syscr: 10
@@ -87,7 +91,7 @@ syscw: 0
 read_bytes: 0
 write_bytes: 0
 cancelled_write_bytes: 0
-700 419 396 4 0 89 0
+805 505 478 4 0 89 0
 ```
 
 اللي بتثبته إن كل أداة بتوصف عملية هي بتقرا الملفات دي وإن الملفات بتجاوب على أسئلة الأدوات مش بتوريها افتراضياً  

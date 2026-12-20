@@ -94,6 +94,10 @@ cat /tmp/lab/beat.log
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: needs /tmp/lab -->
+
+الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة
+
 ```
 ./count.sh /tmp/lab/access.log; echo "exit=$?"
 ./count.sh /tmp/lab/missing.log; echo "exit=$?"

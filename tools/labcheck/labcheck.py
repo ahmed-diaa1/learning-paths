@@ -37,6 +37,13 @@ SENTINEL = "__LABCHECK_ANSWER_START__"
 
 
 class Lab:
+    # Some labs print values that change between runs: a pid, a memory figure,
+    # a load average. A lab can declare that with an HTML comment in the file,
+    # and the checker then compares shape rather than values and says so.
+    declares_volatile = False
+    needs = ()
+    needs_network = False
+
     def __init__(self, path, title, setup, commands, expected, extra_blocks):
         self.path = path
         self.title = title
@@ -87,6 +94,10 @@ def parse_lab(path, text):
     # directories and files the answer block assumes. A reader runs them in the
     # same terminal, so the checker runs them in the same shell before the
     # answer block, and only compares what comes after the sentinel.
+    declares_volatile = "<!-- labcheck: volatile -->" in text
+    needs = re.findall(r"<!-- labcheck: needs (\S+) -->", text)
+    needs_network = "<!-- labcheck: needs-network -->" in text
+
     head = text[: text.index("<details>")]
     setup = steps_blocks(head)
 
@@ -96,7 +107,11 @@ def parse_lab(path, text):
             title = line[2:].strip()
             break
 
-    return Lab(path, title, setup, commands, expected, len(blocks) - 1)
+    lab = Lab(path, title, setup, commands, expected, len(blocks) - 1)
+    lab.declares_volatile = declares_volatile
+    lab.needs = needs
+    lab.needs_network = needs_network
+    return lab
 
 
 STEPS_HEADINGS = ("steps", "الخطوات", "خطوات")
@@ -309,6 +324,13 @@ def clean_env(workdir, image=None):
 
 def run_lab(lab, isolation, timeout, root, image=None):
     """Run one lab's command block and compare it with the recorded output."""
+    if getattr(lab, "needs_network", False):
+        return {
+            "path": lab.path, "title": lab.title, "status": "skipped",
+            "reason": "this lab talks to a host on the network, which the sandbox does not provide",
+            "isolation": isolation, "duration_ms": 0, "exit": None,
+        }
+
     started = time.time()
     # Not under /tmp: /tmp is replaced inside the sandbox, so the work
     # directory has to live somewhere that survives that.
@@ -327,6 +349,9 @@ def run_lab(lab, isolation, timeout, root, image=None):
         if not lab.commands.endswith("\n"):
             fh.write("\n")
     os.chmod(script, 0o700)
+
+    for need in getattr(lab, "needs", ()):
+        os.makedirs(os.path.join(workdir, "tmp", need.lstrip("/")), exist_ok=True)
 
     argv = build_command(isolation, script, workdir, image)
     with open(script, encoding="utf-8") as fh:
@@ -396,6 +421,8 @@ def run_lab(lab, isolation, timeout, root, image=None):
     actual = actual.lstrip("\n")
 
     status, diff, pairs = compare(lab.expected, actual)
+    if status == "volatile" and lab.declares_volatile:
+        status = "pass-volatile"
     out = {
         "path": lab.path, "title": lab.title, "status": status,
         "isolation": isolation, "duration_ms": duration, "exit": code,
@@ -416,7 +443,7 @@ def run_lab(lab, isolation, timeout, root, image=None):
 
 # ---------------------------------------------------------------- reporting
 
-ORDER = ("mismatch", "error", "unparsed", "volatile", "environment", "skipped", "pass")
+ORDER = ("mismatch", "error", "unparsed", "volatile", "environment", "skipped", "pass-volatile", "pass")
 
 
 def summarise(results):
@@ -445,6 +472,7 @@ def render_text(results, root, isolation, elapsed, image=None):
         ("mismatch", "stale output"),
         ("volatile", "same shape, different values"),
         ("environment", "differs only in owner and group columns"),
+        ("pass-volatile", "declared volatile: values change between runs, shape matches"),
         ("error", "could not be checked"),
         ("unparsed", "shape this parser does not handle"),
         ("skipped", "skipped"),

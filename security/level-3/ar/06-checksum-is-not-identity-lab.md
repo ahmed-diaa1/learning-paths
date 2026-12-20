@@ -66,8 +66,8 @@ openssl pkeyutl -verify -pubin -inkey pub.pem -rawin -in msg.txt -sigfile sig.bi
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
--rw-r--r-- 1 sandbox sandbox 64 Dec 16 15:57 sig.bin
-Signature Verified Successfully
+05e3255edffe8f8a800371b60628d04410c2a86de382e96c14654575d90ad8b3  msg.txt
+Signature Verification Failure
 Signature Verification Failure
 exit=1
 ```

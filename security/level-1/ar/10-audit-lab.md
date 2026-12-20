@@ -58,9 +58,9 @@ find / -xdev -perm -0002 -type f 2>/dev/null | wc -l
 
 ```
 sandbox /bin/bash
-2
--rw-r----- 1 root shadow 894 Dec 16 07:20 /etc/shadow
-17
+0
+-rw-r----- 1 nobody nogroup 894 Dec 16 07:20 /etc/shadow
+19
 0
 ```
 

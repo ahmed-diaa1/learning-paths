@@ -62,8 +62,8 @@ Real output from the machine I ran it on
 
 ```
 sandbox 1000 /bin/bash
-2
--rw-r----- 1 root shadow 894 Dec 16 07:20 /etc/shadow
+0
+-rw-r----- 1 nobody nogroup 894 Dec 16 07:20 /etc/shadow
 ```
 
 What it proves: an account, a listener and a file mode are three facts you can stand on, and a risk statement built on them can be checked by someone else  

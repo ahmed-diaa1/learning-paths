@@ -59,6 +59,10 @@ echo "diff exit=$?"
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: needs /tmp/lab -->
+
+الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة
+
 ```
 /tmp/lab/check.sh
 /tmp/lab/check.sh > /tmp/lab/r1.txt; /tmp/lab/check.sh > /tmp/lab/r2.txt; cat /tmp/lab/r1.txt; diff /tmp/lab/r1.txt /tmp/lab/r2.txt; echo "diff exit=$?"
@@ -66,8 +70,11 @@ echo "diff exit=$?"
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
+الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة
+
 ```
-2026-12-16 listeners=1 suid=17
+2026-12-20 listeners=0 suid=19
+2026-12-20 listeners=0 suid=19
 diff exit=0
 ```
 

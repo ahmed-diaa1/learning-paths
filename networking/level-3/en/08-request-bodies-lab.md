@@ -51,6 +51,12 @@ If you post a file instead with `--data-binary @file`, the `Content-Type` change
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: needs-network -->
+
+<!-- labcheck: needs /tmp/lab -->
+
+This output depends on state an earlier chapter created, and the steps above assume it is there
+
 ```
 timeout 5 nc -l -p 8042 > /tmp/lab/req2.txt &
 sleep 1

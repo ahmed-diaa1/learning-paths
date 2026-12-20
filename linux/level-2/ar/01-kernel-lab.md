@@ -67,8 +67,8 @@ findmnt -no OPTIONS /
 7.3.4
 x86_64
 1
-model name	: Intel(R) Xeon(R) 6975P-C
-rw,noatime,discard,prjquota
+model name	: Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz
+ro,nosuid,nodev,noatime,discard,prjquota
 ```
 
 اللي بتثبته إن الإصدار والنوع وعدد المعالجات وخيارات التركيب كلها حقائق النواة بتنشرها مش حاجة انت تستنتجها  

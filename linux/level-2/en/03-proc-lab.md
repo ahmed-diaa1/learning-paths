@@ -52,6 +52,8 @@ If step 1 shows `State: Z`, the process is a zombie waiting for its parent to co
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 sleep 60 &
 SP=$!
@@ -65,15 +67,14 @@ Real output from the machine I ran it on
 
 ```
 Name:	sleep
-State:	S (sleeping)
+State:	R (running)
 Groups:	1000 
-VmRSS:	    1680 kB
+VmRSS:	    1084 kB
 Threads:	1
 total 0
-lr-x------ 1 sandbox sandbox 64 Dec 16 10:47 0 -> /dev/null
-l-wx------ 1 sandbox sandbox 64 Dec 16 10:47 1 -> pipe:[12458]
-l-wx------ 1 sandbox sandbox 64 Dec 16 10:47 2 -> pipe:[12458]
-0::/
+lr-x------ 1 sandbox sandbox 64 Dec 20 22:05 0 -> /dev/null
+l-wx------ 1 sandbox sandbox 64 Dec 20 22:05 1 -> pipe:[85360]
+l-wx------ 1 sandbox sandbox 64 Dec 20 22:05 2 -> pipe:[85360]
 Max open files            1024                 4096                 files     
 ```
 

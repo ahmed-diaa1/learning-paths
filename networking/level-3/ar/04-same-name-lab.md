@@ -58,8 +58,28 @@ dig +short @1.1.1.1 example.com A
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-172.66.147.243
-104.20.23.154
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; UDP setup with 8.8.8.8#53(8.8.8.8) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; no servers could be reached
 ```
 
 اللي بتثبته إن الاسم بيتحول لمجموعة وإن الترتيب بيحدده اللي بيجاوب وإن وقت التخزين هو الرقم اللي بيحدد جواب غلط يعيش قد إيه  

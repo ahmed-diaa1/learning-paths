@@ -61,10 +61,10 @@ Real output from the machine I ran it on
 
 ```
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
-eth0             UP             172.20.7.214/16 
-teql0            DOWN           
+tunl0@NONE       DOWN           
+gre0@NONE        DOWN           
 000
-exit=7
+exit=6
 ```
 
 What it proves: IPv6 exists on the machine and not on the path, the loopback address is not evidence of connectivity, and `000` is curl saying the request never became a request  

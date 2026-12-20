@@ -51,7 +51,8 @@ findmnt -no TARGET,FSTYPE,OPTIONS /tmp 2>/dev/null || echo "no separate mount fo
 Real output from the machine I ran it on
 
 ```
-/               ext4   rw,noatime,discard,prjquota
+/      ext4   ro,nosuid,nodev,noatime,discard,prjquota
+/tmp   ext4   rw,nosuid,nodev,noatime,discard,prjquota
 ```
 
 What it proves: the mount decides what is possible for the whole tree, and the file modes only decide who, inside what the mount already allows  

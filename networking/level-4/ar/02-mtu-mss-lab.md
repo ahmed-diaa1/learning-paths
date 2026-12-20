@@ -59,8 +59,8 @@ ip link show eth0 | grep -o 'mtu [0-9]*' | awk '{printf "mtu=%s mss=%s\n", $2, $
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
-mtu=1500 mss=1460
+Device "eth0" does not exist.
+Device "eth0" does not exist.
 ```
 
 اللي بتثبته إن الـ MTU خاصية الواجهة وإن الـ MSS بيتحسب منه بطرح الترويسات وإن الإثبات محتاج باكيت مسموح له يفشل بدل ما يتقسم في السكوت  

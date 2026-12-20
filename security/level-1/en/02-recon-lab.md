@@ -61,13 +61,17 @@ Real output from the machine I ran it on
 
 ```
 7.3.4
-eth0             UP             172.20.64.121/16 
-drwxr-x--- 5 sandbox sandbox 4096 Dec 16 10:38 /home/sandbox
-total 32
-drwxr-x--- 5 sandbox sandbox 4096 Dec 16 10:38 .
-drwxr-xr-x 4 root    root   4096 Dec 16 07:20 ..
--rw-r--r-- 1 sandbox sandbox  220 Jan  6  2022 .bash_logout
--rw-r--r-- 1 sandbox sandbox 3771 Jan  6  2022 .bashrc
+tunl0@NONE       DOWN           
+gre0@NONE        DOWN           
+gretap0@NONE     DOWN           
+erspan0@NONE     DOWN           
+ip_vti0@NONE     DOWN           
+ip6_vti0@NONE    DOWN           
+sit0@NONE        DOWN           
+ip6tnl0@NONE     DOWN           
+ip6gre0@NONE     DOWN           
+ls: cannot access '/home/lab': No such file or directory
+ls: cannot access '/home/lab': No such file or directory
 ```
 
 What it proves: everything here is something a stranger collects first, and each line is either a fact you accept or a fact you change  

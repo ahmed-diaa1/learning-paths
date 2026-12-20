@@ -51,6 +51,8 @@ ls -l /proc/self/environ
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 MY_TOKEN=abc123 sh -c 'tr "\0" "\n" < /proc/$$/environ | grep MY_TOKEN'
 sh -c 'MY_SECRET=xyz tr "\0" "\n" < /proc/$$/environ | grep -c MY_SECRET'
@@ -59,10 +61,12 @@ ls -l /proc/self/environ
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
+الناتج ده بيعتمد على الجهاز اللي اتسجل عليه فالأرقام و الأحجام و التوقيت بتختلف من جهاز لجهاز
+
 ```
 MY_TOKEN=abc123
 0
--r-------- 1 sandbox sandbox 0 Dec 16 15:58 /proc/self/environ
+-r-------- 1 sandbox sandbox 0 Dec 20 22:06 /proc/self/environ
 ```
 
 اللي بتثبته إن البيئة ملف أي عملية بتاعتك تقدر تقراه وإن متغير محطوط لأمر واحدة بيعيش هناك بس وإن وضع الملف هو الحد الوحيد  

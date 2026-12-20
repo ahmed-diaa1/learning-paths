@@ -64,6 +64,8 @@ If step 2 shows a path ending in ` (deleted)`, the binary was replaced or remove
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 sleep 30 &
 S=$!
@@ -76,10 +78,12 @@ kill $S
 
 Real output from the machine I ran it on
 
+This output depends on the machine it was recorded on: the numbers, the sizes and the timing change from one host to the next
+
 ```
-lrwxrwxrwx 1 sandbox sandbox 0 Dec 16 10:57 /proc/2707/exe -> /usr/bin/sleep
-565390af2000-565390af4000 r--p 00000000 fe:00 4809                       /usr/bin/sleep
-565390af4000-565390af8000 r-xp 00002000 fe:00 4809                       /usr/bin/sleep
+lrwxrwxrwx 1 sandbox sandbox 0 Dec 20 22:06 /proc/8/exe -> /usr/bin/sleep
+55e4a259f000-55e4a25a1000 r--p 00000000 fe:00 15073                      /usr/bin/sleep
+55e4a25a1000-55e4a25a5000 r-xp 00002000 fe:00 15073                      /usr/bin/sleep
 rchar: 4208
 wchar: 0
 syscr: 10
@@ -87,7 +91,7 @@ syscw: 0
 read_bytes: 0
 write_bytes: 0
 cancelled_write_bytes: 0
-700 419 396 4 0 89 0
+805 505 478 4 0 89 0
 ```
 
 What it proves: every tool that describes a process is reading these files, and the files answer questions the tools do not show by default  

@@ -71,6 +71,8 @@ ls /proc/$(cat /tmp/lab/svc.pid)
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 setsid sh /tmp/lab/svc.sh &
 echo $! > /tmp/lab/svc.pid
@@ -85,16 +87,18 @@ ls /proc/$(cat /tmp/lab/svc.pid)
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
+الناتج ده بيعتمد على الجهاز اللي اتسجل عليه فالأرقام و الأحجام و التوقيت بتختلف من جهاز لجهاز
+
 ```
-   PID   PPID CMD
-  2024   2022 sh /tmp/lab/svc.sh
-10:48:09
-10:48:10
-10:48:11
+    PID    PPID CMD
+     23       2 sh /tmp/lab/svc.sh
+22:06:06
+22:06:07
+22:06:08
 sh /tmp/lab/svc.sh 
-   PID TTY          TIME CMD
+    PID TTY          TIME CMD
 exit=1
-ls: cannot access '/proc/2024': No such file or directory
+ls: cannot access '/proc/23': No such file or directory
 ```
 
 اللي بتثبته إن الخدمة عملية مش محتاجة terminal وإن ملف pid مذكرة لنفسك مش دليل وإن `proc` هو اللي بيتأكد من المذكرة  

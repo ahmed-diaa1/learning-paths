@@ -49,6 +49,10 @@ If step 3 shows your key as `-rw-r--r--`, the security level one lab has a step 
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: needs /tmp/lab -->
+
+This output depends on state an earlier chapter created, and the steps above assume it is there
+
 ```
 find / -xdev -name 'id_*' -not -name '*.pub' 2>/dev/null | head -4
 find /home -xdev -name '*.pem' 2>/dev/null | head -3
@@ -57,12 +61,15 @@ ls -l /tmp/lab/id_test /tmp/lab/sig/priv.pem 2>&1
 
 Real output from the machine I ran it on
 
+This output depends on state an earlier chapter created, and the steps above assume it is there
+
 ```
-/tmp/lab/id_test
 /usr/local/lib/python3.10/dist-packages/babel/locale-data/id_ID.dat
 /usr/share/tcltk/tcl8.6/msgs/id_id.msg
--rw------- 1 sandbox sandbox 387 Dec 16 15:56 /tmp/lab/id_test
--rw------- 1 sandbox sandbox 119 Dec 16 15:57 /tmp/lab/sig/priv.pem
+/opt/google/chrome/locales/id_FEMININE.pak
+/opt/google/chrome/locales/id_MASCULINE.pak
+ls: cannot access '/tmp/lab/id_test': No such file or directory
+ls: cannot access '/tmp/lab/sig/priv.pem': No such file or directory
 ```
 
 What it proves: a name is a candidate and not a key, the mode is the protection, and both of the keys made in these labs carry `600` because the tools chose that  

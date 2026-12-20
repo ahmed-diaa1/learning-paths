@@ -59,6 +59,10 @@ If your two runs differ, something on the machine changed between them, which is
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: needs /tmp/lab -->
+
+This output depends on state an earlier chapter created, and the steps above assume it is there
+
 ```
 /tmp/lab/check.sh
 /tmp/lab/check.sh > /tmp/lab/r1.txt; /tmp/lab/check.sh > /tmp/lab/r2.txt; cat /tmp/lab/r1.txt; diff /tmp/lab/r1.txt /tmp/lab/r2.txt; echo "diff exit=$?"
@@ -66,8 +70,11 @@ If your two runs differ, something on the machine changed between them, which is
 
 Real output from the machine I ran it on
 
+This output depends on state an earlier chapter created, and the steps above assume it is there
+
 ```
-2026-12-16 listeners=1 suid=17
+2026-12-20 listeners=0 suid=19
+2026-12-20 listeners=0 suid=19
 diff exit=0
 ```
 

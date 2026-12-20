@@ -42,6 +42,8 @@ If your parallel run is barely faster, the site is answering from one place at a
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 time (for i in 1 2 3 4 5; do curl -s -o /dev/null https://example.com/; done)
 time (for i in 1 2 3 4 5; do curl -s -o /dev/null https://example.com/ & done; wait)
@@ -50,12 +52,13 @@ time (for i in 1 2 3 4 5; do curl -s -o /dev/null https://example.com/ & done; w
 Real output from the machine I ran it on
 
 ```
-real	0m0.303s
-user	0m0.169s
-sys	0m0.019s
-real	0m0.215s
-user	0m0.172s
-sys	0m0.020s
+real	0m0.068s
+user	0m0.013s
+sys	0m0.008s
+
+real	0m0.035s
+user	0m0.010s
+sys	0m0.010s
 ```
 
 What it proves: concurrency here is overlapping waits, the wall clock is what a person experiences, and the processor figures barely move because nothing was computing  

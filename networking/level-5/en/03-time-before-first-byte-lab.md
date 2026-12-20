@@ -50,6 +50,8 @@ If step 2 is faster than step 1, your resolver was cold and the root walk warmed
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 time dig +short example.com
 time dig +trace example.com > /dev/null
@@ -59,13 +61,31 @@ time curl -sS -m 3 http://10.255.255.1/
 Real output from the machine I ran it on
 
 ```
-real	0m0.019s
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; UDP setup with 8.8.8.8#53(8.8.8.8) for example.com failed: network unreachable.
+;; no servers could be reached
+
+real	0m0.026s
 user	0m0.007s
-sys	0m0.001s
-real	0m0.089s
-user	0m0.008s
 sys	0m0.000s
-curl: (28) Connection timed out after 3000 milliseconds
+
+real	0m0.051s
+user	0m0.007s
+sys	0m0.000s
+curl: (7) Couldn't connect to server
+
+real	0m0.023s
+user	0m0.003s
+sys	0m0.001s
 ```
 
 What it proves: a cached answer and a walked answer differ by the work behind them, and a timeout measures your limit rather than the network  

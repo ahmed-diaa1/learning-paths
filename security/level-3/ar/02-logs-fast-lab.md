@@ -57,8 +57,10 @@ grep 'status installed' /var/log/dpkg.log | tail -1
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
+الناتج ده بيعتمد على الجهاز اللي اتسجل عليه فالأرقام و الأحجام و التوقيت بتختلف من جهاز لجهاز
+
 ```
--rw-r--r-- 1 root root 951276 Dec 12 05:07 /var/log/dpkg.log
+-rw-r--r-- 1 nobody nogroup 951276 Dec 12 05:07 /var/log/dpkg.log
 1779
 2026-12-12 03:07:56 status installed man-db:amd64 2.10.2-1
 ```

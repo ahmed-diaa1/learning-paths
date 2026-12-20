@@ -49,6 +49,12 @@ curl -s -b /tmp/lab/jar.txt -o /dev/null -w '%{http_code}\n' https://github.com
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: needs-network -->
+
+<!-- labcheck: needs /tmp/lab -->
+
+الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة
+
 ```
 curl -s -c /tmp/lab/jar.txt -o /dev/null https://github.com
 grep -v '^#' /tmp/lab/jar.txt | head -3
@@ -57,9 +63,10 @@ curl -s -b /tmp/lab/jar.txt -o /dev/null -w '%{http_code}\n' https://github.com
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
+الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة
+
 ```
-.github.com	TRUE	/	TRUE	1828965396	_octo	GH1.1.1022112638.1797429396
-200
+000
 ```
 
 اللي بتثبته إن الكوكي سطر بخصائص وإن الخصائص بتحدد فين بتتبعت وعلى إيه وإن المتصفح أو العميل بيطبقها من غير ما يسألك  

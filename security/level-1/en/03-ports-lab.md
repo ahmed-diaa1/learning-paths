@@ -71,8 +71,10 @@ pkill -f 'http.server 8021'
 Real output from the machine I ran it on
 
 ```
-2
-LISTEN 0      5            0.0.0.0:8021      0.0.0.0:*    users:(("python3",pid=...,fd=4))
+0
+LISTEN 0      5            0.0.0.0:8021      0.0.0.0:*    users:(("python3",pid=20,fd=3))
+1
+Terminated
 ```
 
 What it proves: a listener is a program holding a port, the count is a fact you can compare before and after, and `-p` is what turns a port into a name  

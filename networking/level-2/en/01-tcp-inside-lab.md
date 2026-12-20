@@ -51,11 +51,13 @@ awk '/^Tcp:/ {if (++n==1) {for(i=2;i<=NF;i++) h[i]=$i} else {for(i=2;i<=NF;i++) 
 
 Real output from the machine I ran it on
 
+This output depends on the machine it was recorded on: the numbers, the sizes and the timing change from one host to the next
+
 ```
-ActiveOpens=25
-InSegs=262
-OutSegs=300
-RetransSegs=5
+ActiveOpens=0
+InSegs=0
+OutSegs=0
+RetransSegs=0
 ```
 
 What it proves: the kernel keeps the same counters a packet analyser would count for you, they are cumulative since boot, and the only useful reading is the difference between two moments  

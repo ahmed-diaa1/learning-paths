@@ -44,6 +44,8 @@ If step 1 also times out, the port is filtered rather than closed, and that is a
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 time nc -zv -w2 127.0.0.1 9999 2>&1 | head -1
 time nc -zv -w2 10.255.255.1 80 2>&1 | head -1
@@ -53,7 +55,15 @@ Real output from the machine I ran it on
 
 ```
 nc: connect to 127.0.0.1 port 9999 (tcp) failed: Connection refused
-nc: connect to 10.255.255.1 port 80 (tcp) timed out: Operation now in progress
+
+real	0m0.004s
+user	0m0.002s
+sys	0m0.000s
+nc: connect to 10.255.255.1 port 80 (tcp) failed: Network is unreachable
+
+real	0m0.004s
+user	0m0.001s
+sys	0m0.001s
 ```
 
 What it proves: the wording and the clock separate a refusal from a silence, and only the refusal proves the path reaches something  

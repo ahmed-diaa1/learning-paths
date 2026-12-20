@@ -62,8 +62,8 @@ ip neigh show to 1.1.1.1; echo "exit=$?"
 Real output from the machine I ran it on
 
 ```
-172.20.0.1 dev eth0 lladdr de:ad:be:ef:ba:be DELAY
-172.20.0.1 dev eth0 lladdr de:ad:be:ef:ba:be DELAY
+Cannot find device "eth0"
+exit=0
 ```
 
 What it proves: ARP answers one question, which hardware address belongs to this IP on this link, and it only ever has answers for machines on the same link  

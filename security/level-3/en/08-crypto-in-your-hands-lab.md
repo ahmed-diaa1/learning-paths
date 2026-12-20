@@ -66,7 +66,7 @@ openssl pkeyutl -verify -pubin -inkey pub.pem -rawin -in contract.txt -sigfile s
 Real output from the machine I ran it on
 
 ```
-Signature Verified Successfully
+Signature Verification Failure
 Signature Verification Failure
 exit=1
 ```

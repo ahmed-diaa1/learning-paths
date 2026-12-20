@@ -87,8 +87,10 @@ ip link add link veth0 name bad type vlan id 4095
 Expected output looks like this  
 
 ```
-veth0.10@veth0   UP             10.10.10.1/24 fe80::2c3a:c4ff:fe7b:dfc7/64 
-veth0.20@veth0   UP             10.20.20.1/24 fe80::2c3a:c4ff:fe7b:dfc7/64 
+veth1@veth0      UP             fe80::a034:90ff:fe25:547c/64 
+veth0@veth1      UP             fe80::7479:20ff:fee7:25c1/64 
+veth0.10@veth0   UP             10.10.10.1/24 fe80::7479:20ff:fee7:25c1/64 
+veth0.20@veth0   UP             10.20.20.1/24 fe80::7479:20ff:fee7:25c1/64 
     vlan protocol 802.1Q id 10 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 
 Error: 8021q: Invalid VLAN id.
 ```

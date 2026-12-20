@@ -52,6 +52,8 @@ curl -s -o /dev/null -w 'dns=%{time_namelookup} connect=%{time_connect} tls=%{ti
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 dig +short example.com A
 time nc -zv -w2 example.com 443 2>&1 | head -1
@@ -61,9 +63,24 @@ curl -s -o /dev/null -w 'dns=%{time_namelookup} connect=%{time_connect} tls=%{ti
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-172.66.147.243
-104.20.23.154
-dns=0.000831 connect=0.006188 tls=0.043840 first=0.056371 total=0.056422
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; UDP setup with 8.8.8.8#53(8.8.8.8) for example.com failed: network unreachable.
+;; no servers could be reached
+nc: getaddrinfo for host "example.com" port 443: Temporary failure in name resolution
+
+real	0m0.005s
+user	0m0.002s
+sys	0m0.000s
+dns=0.000000 connect=0.000000 tls=0.000000 first=0.000000 total=0.000055
 ```
 
 اللي بتثبته إن حالة واحدة وأربع قياسات وجواب مكتوب بيسمي طبقة مش رأي  

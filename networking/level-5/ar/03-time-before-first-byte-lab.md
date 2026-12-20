@@ -50,6 +50,8 @@ time curl -sS -m 3 http://10.255.255.1/
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 time dig +short example.com
 time dig +trace example.com > /dev/null
@@ -59,13 +61,31 @@ time curl -sS -m 3 http://10.255.255.1/
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-real	0m0.019s
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; UDP setup with 8.8.8.8#53(8.8.8.8) for example.com failed: network unreachable.
+;; no servers could be reached
+
+real	0m0.038s
 user	0m0.007s
-sys	0m0.001s
-real	0m0.089s
-user	0m0.008s
 sys	0m0.000s
-curl: (28) Connection timed out after 3000 milliseconds
+
+real	0m0.042s
+user	0m0.007s
+sys	0m0.000s
+curl: (7) Couldn't connect to server
+
+real	0m0.008s
+user	0m0.000s
+sys	0m0.004s
 ```
 
 اللي بتثبته إن الجواب من الكاش والجواب الممشي بيفرقوا بالشغل اللي وراهم وإن الـ timeout بيقيس حدك انت مش الشبكة  

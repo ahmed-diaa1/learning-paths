@@ -52,6 +52,8 @@ ss -ltn | head -3
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 ss -ltn | grep -c LISTEN
 cd /tmp && python3 -m http.server 8031 >/dev/null 2>&1 &
@@ -62,8 +64,8 @@ ss -ltnp | grep 8031
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-2
-LISTEN 0      5            0.0.0.0:8031      0.0.0.0:*    users:(("python3",pid=...,fd=4))
+1
+LISTEN 0      5            0.0.0.0:8031      0.0.0.0:*    users:(("python3",pid=7,fd=3))
 ```
 
 اللي بتثبته إن الجدول قائمة حقائق وإن المالك قائمة تانية ممكن يكون مسموح لك تقراها أو لأ وإن عمود العنوان بيحدد مين يقدر يوصله  

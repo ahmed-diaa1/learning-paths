@@ -52,6 +52,8 @@ cat /sys/fs/cgroup/memory.pressure
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 cat /proc/self/cgroup
 ls /sys/fs/cgroup | head -6
@@ -59,6 +61,8 @@ cat /sys/fs/cgroup/memory.pressure
 ```
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
+
+الناتج ده بيعتمد على الجهاز اللي اتسجل عليه فالأرقام و الأحجام و التوقيت بتختلف من جهاز لجهاز
 
 ```
 0::/
@@ -68,8 +72,8 @@ cgroup.max.descendants
 cgroup.pressure
 cgroup.procs
 cgroup.stat
-some avg10=0.00 avg60=0.00 avg300=0.00 total=0
-full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=4602
+full avg10=0.00 avg60=0.00 avg300=0.00 total=12
 ```
 
 اللي بتثبته إن الـ cgroup شجرة مجلدات فيها صلاحيات على الموارد وإن الملفات اللي موجودة بتقولك إيه اللي بيتقاس وإن الملف الغايب في نفسه جواب  

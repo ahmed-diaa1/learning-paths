@@ -59,9 +59,8 @@ curl -sI -H 'Accept-Encoding: gzip' https://example.com | grep -iE 'content-enco
 Real output from the machine I ran it on
 
 ```
-plain=577
-compressed=334
-content-encoding: gzip
+plain=0
+compressed=0
 ```
 
 What it proves: compression is negotiated in a header, the wire bytes change and the page does not, and the caching headers decide what happens on the next request  

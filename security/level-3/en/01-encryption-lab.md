@@ -52,6 +52,8 @@ If step 3 prints something instead of failing, your `openssl` is old enough to s
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 openssl enc -aes-256-cbc -pbkdf2 -salt -in plain.txt -out enc.bin -pass pass:hunter2
 openssl enc -d -aes-256-cbc -pbkdf2 -in enc.bin -pass pass:hunter2
@@ -60,10 +62,12 @@ openssl enc -d -aes-256-cbc -pbkdf2 -in enc.bin -pass pass:wrong 2>&1 | head -2
 
 Real output from the machine I ran it on
 
+This output depends on the machine it was recorded on: the numbers, the sizes and the timing change from one host to the next
+
 ```
 secret line
 bad decrypt
-80BB5B1FE97F0000:error:1C800064:Provider routines:ossl_cipher_unpadblock:bad decrypt:../providers/implementations/ciphers/ciphercommon_block.c:129:
+808BD03A8B7F0000:error:1C800064:Provider routines:ossl_cipher_unpadblock:bad decrypt:../providers/implementations/ciphers/ciphercommon_block.c:124:
 ```
 
 What it proves: the cipher text is longer than the plain text by design, the right password gives back the same bytes, and the wrong one is caught by a padding check rather than by knowing the password  

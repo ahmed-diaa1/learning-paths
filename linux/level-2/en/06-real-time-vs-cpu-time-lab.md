@@ -53,6 +53,8 @@ If step 3 prints nothing, the loop finished before you read it; raise the count
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 time sleep 1
 sh -c 'i=0; while [ $i -lt 300000 ]; do i=$((i+1)); done' &
@@ -61,11 +63,13 @@ L=$!; sleep 0.2; awk '{print "utime="$14, "stime="$15}' /proc/$L/stat; wait $L
 
 Real output from the machine I ran it on
 
+This output depends on the machine it was recorded on: the numbers, the sizes and the timing change from one host to the next
+
 ```
 real	0m1.001s
-user	0m0.001s
-sys	0m0.000s
-utime=20 stime=0
+user	0m0.000s
+sys	0m0.001s
+utime=13 stime=0
 ```
 
 What it proves: real time is the clock on the wall and processor time is work done, and a program can spend a second of one and none of the other  

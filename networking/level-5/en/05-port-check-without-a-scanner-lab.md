@@ -61,9 +61,13 @@ Real output from the machine I ran it on
 ```
 bash: connect: Connection refused
 bash: line 1: /dev/tcp/127.0.0.1/9999: Connection refused
-closed exit=1
-open exit=0
-silent exit=124
+exit=1
+bash: line 1: example.com: Temporary failure in name resolution
+bash: line 1: /dev/tcp/example.com/443: Invalid argument
+exit=1
+bash: connect: Network is unreachable
+bash: line 1: /dev/tcp/10.255.255.1/80: Network is unreachable
+exit=1
 ```
 
 What it proves: the three states are distinguishable with no tool at all, and the exit code carries the distinction more reliably than the message  

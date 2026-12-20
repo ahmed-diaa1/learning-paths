@@ -56,6 +56,10 @@ sh -c 'sleep 30 & p=$!; kill -9 "$p"; wait "$p"; echo "exit=$?"'
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: needs /tmp/lab -->
+
+الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة
+
 ```
 kill -l | head -3
 printf '#!/bin/sh\ntrap "echo caught TERM; exit 0" TERM\nsleep 5 &\nwait\n' > /tmp/lab/trap.sh
@@ -65,12 +69,15 @@ sh -c 'sleep 30 & p=$!; kill -9 "$p"; wait "$p"; echo "exit=$?"'
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
+الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة
+
 ```
  1) SIGHUP	 2) SIGINT	 3) SIGQUIT	 4) SIGILL	 5) SIGTRAP
  6) SIGABRT	 7) SIGBUS	 8) SIGFPE	 9) SIGKILL	10) SIGUSR1
 11) SIGSEGV	12) SIGUSR2	13) SIGPIPE	14) SIGALRM	15) SIGTERM
 caught TERM
 exit=0
+Killed
 exit=137
 ```
 

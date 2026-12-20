@@ -57,11 +57,22 @@ dig example.com | grep -A2 'ANSWER SECTION' | head -3
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-; <<>> DiG 9.18.39-0ubuntu0.22.04.8-Ubuntu <<>> +trace example.com
-;; global options: +cmd
-.			515070	IN	NS	a.root-servers.net.
-hera.ns.cloudflare.com.
-elliott.ns.cloudflare.com.
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 172.21.0.1#53(172.21.0.1) for example.com failed: network unreachable.
+;; UDP setup with 1.1.1.1#53(1.1.1.1) for example.com failed: network unreachable.
+;; UDP setup with 8.8.8.8#53(8.8.8.8) for example.com failed: network unreachable.
+;; no servers could be reached
 ```
 
 اللي بتثبته إن مفيش سيرفر واحد عارف الجواب وإن كل واحد بيسمي اللي بعده وإن كل جواب شايل مدة ينفع يتخزن فيها  

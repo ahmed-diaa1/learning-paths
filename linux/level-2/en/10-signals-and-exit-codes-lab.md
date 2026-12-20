@@ -56,6 +56,10 @@ If step 3 prints `143`, the signal was 15 and not 9; the arithmetic 128 plus the
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: needs /tmp/lab -->
+
+This output depends on state an earlier chapter created, and the steps above assume it is there
+
 ```
 kill -l | head -3
 printf '#!/bin/sh\ntrap "echo caught TERM; exit 0" TERM\nsleep 5 &\nwait\n' > /tmp/lab/trap.sh
@@ -65,12 +69,15 @@ sh -c 'sleep 30 & p=$!; kill -9 "$p"; wait "$p"; echo "exit=$?"'
 
 Real output from the machine I ran it on
 
+This output depends on state an earlier chapter created, and the steps above assume it is there
+
 ```
  1) SIGHUP	 2) SIGINT	 3) SIGQUIT	 4) SIGILL	 5) SIGTRAP
  6) SIGABRT	 7) SIGBUS	 8) SIGFPE	 9) SIGKILL	10) SIGUSR1
 11) SIGSEGV	12) SIGUSR2	13) SIGPIPE	14) SIGALRM	15) SIGTERM
 caught TERM
 exit=0
+Killed
 exit=137
 ```
 

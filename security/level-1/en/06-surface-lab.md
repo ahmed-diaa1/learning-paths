@@ -59,13 +59,15 @@ find / -xdev -perm -0002 -type f 2>/dev/null | head -3
 
 Real output from the machine I ran it on
 
+This output depends on the machine it was recorded on: the numbers, the sizes and the timing change from one host to the next
+
 ```
 /usr/lib/dbus-1.0/dbus-daemon-launch-helper
 /usr/lib/xorg/Xorg.wrap
 /usr/lib/openssh/ssh-keysign
 /usr/bin/chfn
 /usr/bin/chsh
-17
+19
 ```
 
 What it proves: the surface is a list you can enumerate, every entry is a program that runs with more rights than yours, and an empty list is also an answer  

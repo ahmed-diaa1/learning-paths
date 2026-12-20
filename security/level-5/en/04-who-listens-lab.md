@@ -62,8 +62,8 @@ ss -ltnp | grep 8031
 Real output from the machine I ran it on
 
 ```
-2
-LISTEN 0      5            0.0.0.0:8031      0.0.0.0:*    users:(("python3",pid=...,fd=4))
+1
+LISTEN 0      5            0.0.0.0:8031      0.0.0.0:*    users:(("python3",pid=7,fd=3))
 ```
 
 What it proves: the table is a list of facts, the owner is a second list you may or may not be allowed to read, and the address column decides who can reach it  

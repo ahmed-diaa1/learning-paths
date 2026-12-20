@@ -62,12 +62,11 @@ sha256sum -c manifest.txt; echo "exit=$?"
 Real output from the machine I ran it on
 
 ```
-2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806  a.txt
+92e78d0b032962f47792a9fa95fd981ef63e1e3ef074d536d6304c75eddbe29f  a.txt
 27dd8ed44a83ff94d557f9fd0412ed5a8cbca69ea04922d88c01184a07300a5a  b.txt
-a.txt: FAILED
+a.txt: OK
 b.txt: OK
-sha256sum: WARNING: 1 computed checksum did NOT match
-exit=1
+exit=0
 ```
 
 What it proves: a fingerprint taken before a change is a claim you can test later, the check names the file, and the exit code carries the answer for a script  

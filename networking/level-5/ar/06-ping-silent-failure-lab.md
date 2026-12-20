@@ -47,6 +47,10 @@ cat /proc/sys/net/ipv4/icmp_echo_ignore_all
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: needs /tmp/lab -->
+
+الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة
+
 ```
 ping -c 1 -W 2 1.1.1.1 > /tmp/lab/ping.out 2>&1; echo "exit=$?"; wc -c < /tmp/lab/ping.out
 cat /proc/sys/net/ipv4/icmp_echo_ignore_all

@@ -67,13 +67,12 @@ kill $SP
 Name:	sleep
 State:	S (sleeping)
 Groups:	1000 
-VmRSS:	    1680 kB
+VmRSS:	    2016 kB
 Threads:	1
 total 0
-lr-x------ 1 sandbox sandbox 64 Dec 16 10:47 0 -> /dev/null
-l-wx------ 1 sandbox sandbox 64 Dec 16 10:47 1 -> pipe:[12458]
-l-wx------ 1 sandbox sandbox 64 Dec 16 10:47 2 -> pipe:[12458]
-0::/
+lr-x------ 1 sandbox sandbox 64 Dec 20 22:08 0 -> /dev/null
+l-wx------ 1 sandbox sandbox 64 Dec 20 22:08 1 -> pipe:[223732]
+l-wx------ 1 sandbox sandbox 64 Dec 20 22:08 2 -> pipe:[223732]
 Max open files            1024                 4096                 files     
 ```
 

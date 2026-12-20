@@ -58,6 +58,8 @@ kill $P
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 python3 -c "
 import socket, time
@@ -72,9 +74,17 @@ ls -l /proc/$P/exe
 
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
+الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة
+
 ```
-ESTAB 0      0               172.20.64.121:50352      172.66.147.243:443   users:(("python3",pid=1566,fd=4))
-lrwxrwxrwx 1 sandbox sandbox 0 Dec 16 15:57 /proc/1566/exe -> /usr/bin/python3.10
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "/usr/lib/python3.10/socket.py", line 824, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/lib/python3.10/socket.py", line 955, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+ls: cannot access '/proc/11/exe': No such file or directory
 ```
 
 اللي بتثبته إن سطر السوكيت شايل العنوان والمنفذ والحالة والمالك وإن المالك عملية تقدر تقراها من مجلدها  

@@ -43,15 +43,19 @@ If your second line also shows `connects=1`, the server or a proxy closed the co
 <details>
 <summary>Answer</summary>
 
+<!-- labcheck: volatile -->
+
 ```
 curl -s -o /dev/null -o /dev/null -w 'connects=%{num_connects} total=%{time_total}\n' https://example.com/ https://example.com/
 ```
 
 Real output from the machine I ran it on
 
+This output depends on the machine it was recorded on: the numbers, the sizes and the timing change from one host to the next
+
 ```
-connects=1 total=0.054270
-connects=0 total=0.010288
+connects=0 total=0.000040
+connects=0 total=0.000028
 ```
 
 What it proves: a connection is a resource that can be reused, the handshake is a real cost you pay once, and the count of new connections is the number that shows whether reuse happened  

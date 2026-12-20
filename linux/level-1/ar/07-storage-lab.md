@@ -75,6 +75,10 @@ lsof +L1 2>/dev/null | grep hold
 <details>
 <summary>الإجابة</summary>
 
+<!-- labcheck: needs /tmp/lab -->
+
+الناتج ده بيعتمد على حالة الفصل اللي قبله عملها و الخطوات فوق بتفترض إنها موجودة
+
 ```
 df -h /tmp | tail -1; df -i /tmp | tail -1
 fallocate -l 200M /tmp/lab/big.bin && du -sh /tmp/lab/big.bin && df -h /tmp | tail -1

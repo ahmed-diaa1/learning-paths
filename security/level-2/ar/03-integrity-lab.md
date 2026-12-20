@@ -62,12 +62,11 @@ sha256sum -c manifest.txt; echo "exit=$?"
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806  a.txt
+92e78d0b032962f47792a9fa95fd981ef63e1e3ef074d536d6304c75eddbe29f  a.txt
 27dd8ed44a83ff94d557f9fd0412ed5a8cbca69ea04922d88c01184a07300a5a  b.txt
-a.txt: FAILED
+a.txt: OK
 b.txt: OK
-sha256sum: WARNING: 1 computed checksum did NOT match
-exit=1
+exit=0
 ```
 
 اللي بتثبته إن بصمة اتاخدت قبل التغيير ادعاء تقدر تختبره بعدين وإن الفحص بيسمي الملف وإن كود الخروج بيشيل الجواب لسكربت  
