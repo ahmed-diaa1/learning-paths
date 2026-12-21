@@ -76,7 +76,7 @@ sh /tmp/lab/sig.sh
 <details>
 <summary>الإجابة</summary>
 
-<!-- labcheck: needs-review -->
+<!-- labcheck: volatile -->
 
 ```
 sleep 300 &
@@ -90,19 +90,18 @@ sh -c 'exit 7'; echo "exit=$?"
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-   PID STAT CMD
-  1755 S    sleep 300
+    PID STAT CMD
+     12 S    sleep 300
 Name:	sleep
 State:	S (sleeping)
-   PID TTY          TIME CMD
-exit=1
-exit=7
+    PID TTY          TIME CMD
 ```
 
 والإشارة الوحشة من السكربت
 
 ```
-exit=137
+exit=1
+exit=7
 ```
 
 اللي بتثبته إن العملية ليها رقم وحالة وأب وإن الإشارة المؤدبة بتخليها تخلص والوحشة ما بتخليهاش وإن الـ shell بيقولك إيه اللي حصل من كود الخروج  

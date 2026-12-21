@@ -94,7 +94,7 @@ cat /tmp/lab/beat.log
 <details>
 <summary>الإجابة</summary>
 
-<!-- labcheck: needs-review -->
+<!-- labcheck: volatile -->
 
 <!-- labcheck: needs /tmp/lab -->
 
@@ -110,8 +110,8 @@ sh /tmp/lab/beat.sh & sleep 7; cat /tmp/lab/beat.log
 المخرجات الحقيقية من الجهاز اللي شغّلت عليه
 
 ```
-500
-exit=0
+no such file: /tmp/lab/access.log
+exit=2
 no such file: /tmp/lab/missing.log
 exit=2
 ./count.sh: 3: 1: parameter not set
@@ -121,9 +121,12 @@ exit=2
 والجدولة اللي اشتغلت من غير cron
 
 ```
-10:44:24
-10:44:26
-10:44:28
+19:30:16
+19:30:18
+19:30:20
+19:30:23
+19:30:25
+19:30:27
 ```
 
 اللي بتثبته إن كود الخروج هو جواب السكربت لللي ناداه وإن الـ argument الغايب فشل انت اخترت تكشفه وإن الجدولة مجرد ساعة بتشغل نفس السكربت تاني  

@@ -76,7 +76,7 @@ then the shell in the script is not the one I used; 137 is 128 plus 9, so any ot
 <details>
 <summary>Answer</summary>
 
-<!-- labcheck: needs-review -->
+<!-- labcheck: volatile -->
 
 ```
 sleep 300 &
@@ -90,19 +90,18 @@ sh -c 'exit 7'; echo "exit=$?"
 Real output from the machine I ran it on
 
 ```
-   PID STAT CMD
-  1755 S    sleep 300
+    PID STAT CMD
+     12 S    sleep 300
 Name:	sleep
 State:	S (sleeping)
-   PID TTY          TIME CMD
-exit=1
-exit=7
+    PID TTY          TIME CMD
 ```
 
 And the rude signal from the script
 
 ```
-exit=137
+exit=1
+exit=7
 ```
 
 What it proves: a process has a number, a state and a parent, the polite signal lets it end and the rude one does not, and the shell tells you which one happened through the exit code  

@@ -75,7 +75,7 @@ If `df` does not move in step 2, your `/tmp` may be a memory filesystem, and the
 <details>
 <summary>Answer</summary>
 
-<!-- labcheck: needs-review -->
+<!-- labcheck: not-reproducible -->
 
 <!-- labcheck: needs /tmp/lab -->
 

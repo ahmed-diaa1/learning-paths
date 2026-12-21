@@ -49,7 +49,7 @@ If step 3 gives you files, `sar -u -f /var/log/sysstat/sa16` reads the sixteenth
 <details>
 <summary>Answer</summary>
 
-<!-- labcheck: needs-review -->
+<!-- labcheck: not-reproducible -->
 
 ```
 sar -u 1 2
@@ -60,21 +60,42 @@ ls /var/log/sysstat
 Real output from the machine I ran it on
 
 ```
-Linux 7.3.4 (modal) 	12/16/26 	_x86_64_	(1 CPU)
+Linux 7.3.4 (modal) 	12/21/26 	_x86_64_	(1 CPU)
 
-10:53:47        CPU     %user     %nice   %system   %iowait    %steal     %idle
-10:53:48        all      0.00      0.00      0.00      0.00      0.00    100.00
-10:53:49        all      0.00      0.00      0.00      0.00      0.00    100.00
+19:30:55        CPU     %user     %nice   %system   %iowait    %steal     %idle
+19:30:56        all      0.00      0.00      0.00      0.00      0.00    100.00
+19:30:57        all      0.00      0.00      0.00      0.00      0.00    100.00
 Average:        all      0.00      0.00      0.00      0.00      0.00    100.00
+Linux 7.3.4 (modal) 	12/21/26 	_x86_64_	(1 CPU)
+
 ```
 
 And the interfaces
 
 ```
-10:53:49        IFACE   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil
-10:53:50           lo      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
-10:53:50         eth0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
-10:53:50        teql0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+19:30:57        IFACE   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil
+19:30:58           lo      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+19:30:58        tunl0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+19:30:58         gre0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+19:30:58      gretap0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+19:30:58      erspan0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+19:30:58      ip_vti0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+19:30:58     ip6_vti0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+19:30:58         sit0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+19:30:58      ip6tnl0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+19:30:58      ip6gre0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+
+Average:        IFACE   rxpck/s   txpck/s    rxkB/s    txkB/s   rxcmp/s   txcmp/s  rxmcst/s   %ifutil
+Average:           lo      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:        tunl0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:         gre0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      gretap0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      erspan0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      ip_vti0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:     ip6_vti0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:         sit0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      ip6tnl0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+Average:      ip6gre0      0.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
 ```
 
 What it proves: the live reading answers what is happening now, the stored file answers what happened at three in the morning, and only one of those two can settle a complaint about last night  

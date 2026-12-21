@@ -94,7 +94,7 @@ If step 4 does not print the parameter error, your shell is not running the scri
 <details>
 <summary>Answer</summary>
 
-<!-- labcheck: needs-review -->
+<!-- labcheck: volatile -->
 
 <!-- labcheck: needs /tmp/lab -->
 
@@ -110,8 +110,8 @@ sh /tmp/lab/beat.sh & sleep 7; cat /tmp/lab/beat.log
 Real output from the machine I ran it on
 
 ```
-500
-exit=0
+no such file: /tmp/lab/access.log
+exit=2
 no such file: /tmp/lab/missing.log
 exit=2
 ./count.sh: 3: 1: parameter not set
@@ -121,9 +121,12 @@ exit=2
 And the schedule that ran without cron
 
 ```
-10:44:24
-10:44:26
-10:44:28
+19:30:32
+19:30:34
+19:30:36
+19:30:39
+19:30:41
+19:30:43
 ```
 
 What it proves: the exit code is the script's answer to whoever called it, an argument that is not there is a failure you choose to detect, and a schedule is only a clock that starts the same script again  

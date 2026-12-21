@@ -49,7 +49,7 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
 <details>
 <summary>الإجابة</summary>
 
-<!-- labcheck: needs-review -->
+<!-- labcheck: needs-network -->
 
 ```
 openssl s_client -connect example.com:443 -servername example.com -showcerts </dev/null 2>/dev/null | grep -c 'BEGIN CERTIFICATE'
